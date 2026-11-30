@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { Platform, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, themed } from '../../theme/colors';
 import { Skill } from '../../api/learnApi';
@@ -75,6 +75,22 @@ export function SectionTitle({ children, right }: { children: string; right?: Re
   );
 }
 
+/** The reading face used for texts and writing tasks, as on the website. */
+export const SERIF = Platform.OS === 'ios' ? 'Georgia' : 'serif';
+
+/** Progress segments; `marks[i]` colours a checked step green (true) or red (false). */
+export function Steps({ total, index, marks, style }: { total: number; index: number; marks?: (boolean | undefined)[]; style?: ViewStyle }) {
+  return (
+    <View style={[styles.segs, style]}>
+      {Array.from({ length: total }, (_, i) => {
+        const m = marks?.[i];
+        const bg = m === true ? colors.secondary : m === false ? colors.danger : i < index ? colors.primary : i === index ? `${colors.primary}66` : colors.border;
+        return <View key={i} style={[styles.seg, { backgroundColor: bg }]} />;
+      })}
+    </View>
+  );
+}
+
 /** Shared surface for the course screens: flat, hairline border, no drop shadow. */
 export const courseStyles = themed(() =>
   StyleSheet.create({
@@ -86,6 +102,8 @@ export const courseStyles = themed(() =>
 const styles = themed(() =>
   StyleSheet.create({
     badge: { alignItems: 'center', justifyContent: 'center' },
+    segs: { flexDirection: 'row', gap: 2 },
+    seg: { flex: 1, height: 6, borderRadius: 99 },
     track: { backgroundColor: colors.border, overflow: 'visible' },
     mark: { position: 'absolute', width: 2, backgroundColor: colors.textMuted, opacity: 0.6, borderRadius: 1 },
     sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 28, marginBottom: 12 },

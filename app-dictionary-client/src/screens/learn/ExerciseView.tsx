@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, themed } from '../../theme/colors';
 import { speakEnglish } from '../../services/speech';
 import { CheckResult, ItemKind } from '../../api/learnApi';
+import { SERIF } from './learnUi';
 
 export interface ExerciseData {
   id: string;
@@ -33,6 +34,19 @@ const HEADING: Record<ItemKind, string> = {
 };
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/**
+ * Writing tasks arrive as "Instruction: sentence (note)". Pull the three apart, so the instruction
+ * is not read as part of the sentence the learner works on.
+ */
+function splitTask(item: ExerciseData): { task: string; text: string; note: string } | null {
+  if (item.kind !== 'FILL') return null;
+  const m = item.prompt.match(/^([^:?«"]{3,60}):\s+([\s\S]+)$/);
+  if (!m) return null;
+  const note = m[2].match(/^([\s\S]*\S)\s*\(([^()]*)\)\.?$/);
+  const text = (note ? note[1] : m[2]).replace(/\s*->\s*/g, '\n→ ');
+  return { task: m[1], text, note: note ? note[2] : '' };
+}
 
 /** Reading text and listening audio shown above the question. */
 export function Context({ passage, audioText }: { passage?: string | null; audioText?: string | null }) {
@@ -96,7 +110,10 @@ export default function ExerciseView({ item, last, instant, onDone, onChecked }:
     }
   };
 
-  const parts = item.kind === 'CHOICE' || item.kind === 'FILL' ? item.prompt.split('___') : null;
+  const task = splitTask(item);
+  const translate = task?.task === 'Inglizchaga tarjima qiling';
+  const shown = task ? task.text : item.prompt;
+  const parts = item.kind === 'CHOICE' || item.kind === 'FILL' ? shown.split('___') : null;
   const hasBlank = !!parts && parts.length > 1;
   const slotColor = locked ? (feedback!.correct ? colors.secondary : colors.danger) : colors.primary;
 
@@ -104,22 +121,40 @@ export default function ExerciseView({ item, last, instant, onDone, onChecked }:
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={styles.wrap} keyboardShouldPersistTaps="handled">
         <Context passage={item.passage} audioText={item.audioText} />
-        <Text style={styles.tag}>{item.kind === 'FILL' && hasBlank ? "Bo'sh joyni to'ldiring" : HEADING[item.kind]}</Text>
+        {task ? (
+          <View style={styles.task}>
+            <View style={styles.taskIcon}>
+              <Ionicons name={translate ? 'swap-horizontal' : 'create'} size={20} color={colors.indigoText} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.taskTitle}>{task.task}</Text>
+              <Text style={styles.taskSub}>{translate ? "O'zbekchadan inglizchaga" : 'Quyidagi gap bilan ishlang'}</Text>
+            </View>
+          </View>
+        ) : (
+          <Text style={styles.tag}>{item.kind === 'FILL' && hasBlank ? "Bo'sh joyni to'ldiring" : HEADING[item.kind]}</Text>
+        )}
 
         {item.kind === 'ORDER' ? (
-          <Text style={styles.promptSmall}>Quyidagi so'zlardan gap tuzing</Text>
-        ) : item.kind === 'SPEAK' ? null : hasBlank ? (
-          <Text style={styles.prompt}>
-            {parts!.map((p, i) => (
-              <Text key={i}>
-                {p}
-                {i < parts!.length - 1 ? <Text style={[styles.slot, { color: slotColor }]}>{value ? ` ${value} ` : ' ____ '}</Text> : null}
-              </Text>
-            ))}
-          </Text>
-        ) : (
-          <Text style={styles.prompt}>{item.prompt}</Text>
+          <Text style={styles.promptSmall}>{item.prompt === "Gapni to'g'ri tartibga soling" ? "Quyidagi so'zlardan gap tuzing" : item.prompt}</Text>
+        ) : item.kind === 'SPEAK' ? null : (
+          <View style={task ? styles.source : undefined}>
+            <Text style={[styles.prompt, task ? styles.sourceText : null]}>
+              {(parts ?? [shown]).map((p, i, all) => (
+                <Text key={i}>
+                  {p}
+                  {i < all.length - 1 ? <Text style={[styles.slot, { color: slotColor }]}>{value ? ` ${value} ` : ' ____ '}</Text> : null}
+                </Text>
+              ))}
+            </Text>
+          </View>
         )}
+        {task?.note ? (
+          <Text style={styles.note}>
+            <Text style={styles.noteLabel}>Shart: </Text>
+            {task.note}
+          </Text>
+        ) : null}
 
         {item.kind === 'CHOICE' &&
           item.options!.map((opt, i) => {
@@ -154,7 +189,7 @@ export default function ExerciseView({ item, last, instant, onDone, onChecked }:
             editable={!locked}
             autoCapitalize="none"
             autoCorrect={false}
-            placeholder="Javobni yozing…"
+            placeholder={translate ? 'Inglizcha tarjimasini yozing…' : 'Javobni yozing…'}
             placeholderTextColor={colors.textMuted}
             onChangeText={setValue}
             onSubmitEditing={submit}
@@ -240,8 +275,16 @@ const styles = themed(() =>
     audioTitle: { color: colors.text, fontSize: 16, fontWeight: '700' },
     audioHint: { color: colors.textMuted, fontSize: 13, marginTop: 2, lineHeight: 18 },
     passageBox: { maxHeight: 250, backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, padding: 16 },
-    passage: { color: colors.text, fontSize: 16.5, lineHeight: 26 },
-    tag: { color: colors.textMuted, fontWeight: '600', fontSize: 14 },
+    passage: { color: colors.text, fontSize: 16.5, lineHeight: 26, fontFamily: SERIF },
+    tag: { color: colors.indigoText, fontWeight: '700', fontSize: 14 },
+    task: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingBottom: 14, borderBottomWidth: 1, borderBottomColor: colors.border },
+    taskIcon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.indigoBg },
+    taskTitle: { color: colors.indigoText, fontSize: 15, fontWeight: '800' },
+    taskSub: { color: colors.textMuted, fontSize: 13 },
+    source: { padding: 16, borderRadius: 16, borderLeftWidth: 4, borderLeftColor: colors.primary, backgroundColor: colors.indigoBg },
+    sourceText: { fontFamily: SERIF, fontSize: 21, lineHeight: 31, marginBottom: 0 },
+    note: { color: colors.textMuted, fontSize: 14, lineHeight: 20 },
+    noteLabel: { color: colors.text, fontWeight: '800' },
     prompt: { color: colors.text, fontSize: 24, fontWeight: '800', lineHeight: 33, letterSpacing: -0.3, marginBottom: 6 },
     promptSmall: { color: colors.text, fontSize: 20, fontWeight: '700', marginBottom: 6 },
     slot: { fontWeight: '800' },

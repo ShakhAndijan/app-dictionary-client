@@ -11,9 +11,9 @@ import { requestProgressCheck } from '../../services/progressEvents';
 import { shuffleLesson } from '../../utils/shuffleLesson';
 import { LearnStackParamList } from '../../navigation/types';
 import ExerciseView, { Context, ExerciseData } from './ExerciseView';
-import ListeningView, { listeningGroups } from './ListeningView';
+import PageGroupView, { pageGroups } from './PageGroupView';
 import TheoryView, { parseTheory } from './TheoryView';
-import { Bar, IconBadge, PASS_MARK, SKILL_ICON, courseStyles } from './learnUi';
+import { Bar, IconBadge, PASS_MARK, SKILL_ICON, Steps, courseStyles } from './learnUi';
 
 type Props = NativeStackScreenProps<LearnStackParamList, 'LearnPlay'>;
 
@@ -215,12 +215,13 @@ export default function LearnPlayScreen({ route, navigation }: Props) {
     );
   }
 
-  const listening = !exam && stage === 'play' ? listeningGroups(items) : null;
-  if (listening) {
+  // Reading and listening show one text or audio with all its questions, as on the website.
+  const pages = lesson && stage === 'play' ? pageGroups(lesson.skill, items) : null;
+  if (pages) {
     return (
       <View style={styles.flex}>
         {error ? <Text style={[styles.error, { paddingHorizontal: 20, paddingTop: 10 }]}>{error}</Text> : null}
-        <ListeningView code={code} groups={listening} onFinish={finish} />
+        <PageGroupView key={round} code={code} reading={lesson!.skill === 'READING'} groups={pages} onFinish={finish} />
       </View>
     );
   }
@@ -229,13 +230,7 @@ export default function LearnPlayScreen({ route, navigation }: Props) {
   return (
     <View style={styles.flex}>
       <View style={styles.topBar}>
-        <View style={styles.segs}>
-          {items.map((it, i) => {
-            const m = marks[i];
-            const bg = m === true ? colors.secondary : m === false ? colors.danger : i < index ? colors.primary : i === index ? `${colors.primary}66` : colors.border;
-            return <View key={it.id} style={[styles.seg, { backgroundColor: bg }]} />;
-          })}
-        </View>
+        <Steps total={items.length} index={index} marks={marks} style={{ flex: 1 }} />
         <Text style={styles.counter}>
           {index + 1} / {items.length}
         </Text>
@@ -294,8 +289,6 @@ const styles = themed(() =>
     fact: { flexDirection: 'row', alignItems: 'center', gap: 12 },
     factText: { color: colors.text, fontSize: 15, flex: 1, lineHeight: 21 },
     topBar: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 20, paddingTop: 14, paddingBottom: 4 },
-    segs: { flex: 1, flexDirection: 'row', gap: 2 },
-    seg: { flex: 1, height: 6, borderRadius: 99 },
     counter: { color: colors.textMuted, fontWeight: '700', fontSize: 14, fontVariant: ['tabular-nums'] },
     resultHead: { alignItems: 'center', gap: 12, paddingTop: 12 },
     resultIcon: { width: 76, height: 76, borderRadius: 38, alignItems: 'center', justifyContent: 'center' },
