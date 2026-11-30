@@ -7015,7 +7015,8 @@
     "alsoAccept": [
      "doesn't have",
      "does not have",
-     "has not got"
+     "has not got",
+     "has not"
     ]
    },
    {
@@ -7027,7 +7028,8 @@
     "alsoAccept": [
      "don't have",
      "do not have",
-     "have not got"
+     "have not got",
+     "have not"
     ]
    },
    {
@@ -7087,7 +7089,8 @@
     "alsoAccept": [
      "don't have",
      "do not have",
-     "have not got"
+     "have not got",
+     "have not"
     ]
    },
    {
@@ -7116,7 +7119,9 @@
     "alsoAccept": [
      "hasn't got",
      "has not got",
-     "does not have"
+     "does not have",
+     "hasn't",
+     "has not"
     ]
    },
    {
@@ -7148,7 +7153,8 @@
     "alsoAccept": [
      "doesn't have",
      "does not have",
-     "has not got"
+     "has not got",
+     "has not"
     ]
    },
    {
@@ -7160,7 +7166,8 @@
     "alsoAccept": [
      "don't have",
      "do not have",
-     "have not got"
+     "have not got",
+     "have not"
     ]
    },
    {
@@ -7213,7 +7220,8 @@
     "alsoAccept": [
      "don't have",
      "do not have",
-     "have not got"
+     "have not got",
+     "have not"
     ]
    },
    {
@@ -7242,7 +7250,8 @@
     "alsoAccept": [
      "doesn't have",
      "does not have",
-     "has not got"
+     "has not got",
+     "has not"
     ]
    },
    {

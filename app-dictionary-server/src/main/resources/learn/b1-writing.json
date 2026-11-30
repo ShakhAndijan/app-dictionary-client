@@ -4717,7 +4717,10 @@
     "alsoAccept": [
      "He does not have enough money to buy a car",
      "He hasn't got enough money to buy a car",
-     "He has not got enough money to buy a car"
+     "He has not got enough money to buy a car",
+     "He hasn't enough money to buy a car",
+     "He has not enough money to buy a car",
+     "He's not got enough money to buy a car"
     ]
    },
    {
@@ -4749,7 +4752,10 @@
     "alsoAccept": [
      "I do not have enough time to read everything",
      "I haven't got enough time to read everything",
-     "I have not got enough time to read everything"
+     "I have not got enough time to read everything",
+     "I haven't enough time to read everything",
+     "I have not enough time to read everything",
+     "I've not got enough time to read everything"
     ]
    },
    {
@@ -4815,7 +4821,13 @@
      "We haven't got any homework today",
      "We have not got any homework today",
      "today We haven't got any homework",
-     "today We have not got any homework"
+     "today We have not got any homework",
+     "We haven't any homework today",
+     "We have not any homework today",
+     "We've not got any homework today",
+     "today We haven't any homework",
+     "today We have not any homework",
+     "today We've not got any homework"
     ]
    },
    {
@@ -5376,7 +5388,10 @@
     "alsoAccept": [
      "I want to come back. However, I do not have time now",
      "I want to come back. However, I haven't got time now",
-     "I want to come back. However, I have not got time now"
+     "I want to come back. However, I have not got time now",
+     "I want to come back. However, I haven't time now",
+     "I want to come back. However, I have not time now",
+     "I want to come back. However, I've not got time now"
     ]
    },
    {
@@ -7156,7 +7171,10 @@
     "alsoAccept": [
      "If you don't have cash, use a card",
      "If you haven't got cash, use a card",
-     "If you have not got cash, use a card"
+     "If you have not got cash, use a card",
+     "If you haven't cash, use a card",
+     "If you have not cash, use a card",
+     "If you've not got cash, use a card"
     ]
    },
    {

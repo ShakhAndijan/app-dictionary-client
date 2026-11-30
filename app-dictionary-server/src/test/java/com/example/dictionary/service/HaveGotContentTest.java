@@ -44,6 +44,18 @@ class HaveGotContentTest {
     }
 
     @Test
+    void negativesAndQuestionsAlsoWorkWithoutGot() throws Exception {
+        LearnItem passport = item("a1-writing.json", "Mening pasportim yo'q.");
+        for (String typed : new String[]{"i haven't a passport", "I have not a passport", "I've not got a passport",
+                "I haven't got a passport", "I don't have a passport"}) {
+            assertThat(passport.matches(typed)).as(typed).isTrue();
+        }
+        assertThat(passport.matches("I haven't passport")).isFalse();
+        assertThat(item("a1-writing.json", "Sizda ruchka bormi?").matches("Have you a pen?")).isTrue();
+        assertThat(item("a1-writing.json", "Menda o'nta qalam bor.").matches("I've got ten pencils")).isTrue();
+    }
+
+    @Test
     void actionsStillNeedPlainHave() throws Exception {
         LearnItem breakfast = item("a1-grammar.json", "I ___ breakfast at eight.");
         assertThat(breakfast.matches("have")).isTrue();

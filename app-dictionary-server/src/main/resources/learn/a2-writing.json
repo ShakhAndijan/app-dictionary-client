@@ -2806,7 +2806,8 @@
     "answer": "Do you have any allergies",
     "alsoAccept": [
      "Do you've any allergies",
-     "Have you got any allergies"
+     "Have you got any allergies",
+     "Have you any allergies"
     ]
    },
    {
@@ -5805,7 +5806,8 @@
     "answer": "Do you have enough money",
     "alsoAccept": [
      "Do you've enough money",
-     "Have you got enough money"
+     "Have you got enough money",
+     "Have you enough money"
     ]
    },
    {
@@ -5816,7 +5818,10 @@
     "alsoAccept": [
      "We do not have enough time",
      "We haven't got enough time",
-     "We have not got enough time"
+     "We have not got enough time",
+     "We haven't enough time",
+     "We have not enough time",
+     "We've not got enough time"
     ]
    },
    {
@@ -5868,7 +5873,10 @@
     "alsoAccept": [
      "We do not have enough chairs",
      "We haven't got enough chairs",
-     "We have not got enough chairs"
+     "We have not got enough chairs",
+     "We haven't enough chairs",
+     "We have not enough chairs",
+     "We've not got enough chairs"
     ]
    },
    {
@@ -7209,7 +7217,8 @@
     "answer": "Do you have a smaller size",
     "alsoAccept": [
      "Do you've a smaller size",
-     "Have you got a smaller size"
+     "Have you got a smaller size",
+     "Have you a smaller size"
     ]
    },
    {
@@ -7353,7 +7362,8 @@
     "prompt": "Inglizchaga tarjima qiling: Bu mahsulotning kafolati bormi?",
     "answer": "Does this product have a warranty",
     "alsoAccept": [
-     "Has this product got a warranty"
+     "Has this product got a warranty",
+     "Has this product a warranty"
     ]
    },
    {

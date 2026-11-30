@@ -293,7 +293,10 @@
     "alsoAccept": [
      "I do not have a sister",
      "I haven't got a sister",
-     "I have not got a sister"
+     "I have not got a sister",
+     "I haven't a sister",
+     "I have not a sister",
+     "I've not got a sister"
     ]
    },
    {
@@ -818,7 +821,10 @@
     "alsoAccept": [
      "We do not have any rice",
      "We haven't got any rice",
-     "We have not got any rice"
+     "We have not got any rice",
+     "We haven't any rice",
+     "We have not any rice",
+     "We've not got any rice"
     ]
    },
    {
@@ -1813,7 +1819,8 @@
     "prompt": "Inglizchaga tarjima qiling: Sizda ruchka bormi?",
     "answer": "Have you got a pen",
     "alsoAccept": [
-     "Do you have a pen"
+     "Do you have a pen",
+     "Have you a pen"
     ]
    },
    {
@@ -1945,7 +1952,8 @@
     "prompt": "Inglizchaga tarjima qiling: Sizda mashina bormi?",
     "answer": "Have you got a car",
     "alsoAccept": [
-     "Do you have a car"
+     "Do you have a car",
+     "Have you a car"
     ]
    },
    {
@@ -2988,7 +2996,11 @@
     "id": "1",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Menda o'nta qalam bor.",
-    "answer": "I have ten pencils"
+    "answer": "I have ten pencils",
+    "alsoAccept": [
+     "I have got ten pencils",
+     "I've got ten pencils"
+    ]
    },
    {
     "id": "2",
@@ -3036,7 +3048,8 @@
     "prompt": "Inglizchaga tarjima qiling: Sizda pul bormi?",
     "answer": "Do you have any money",
     "alsoAccept": [
-     "Have you got any money"
+     "Have you got any money",
+     "Have you any money"
     ]
    },
    {
@@ -3350,7 +3363,10 @@
     "alsoAccept": [
      "I have not got an eraser",
      "I don't have an eraser",
-     "I do not have an eraser"
+     "I do not have an eraser",
+     "I haven't an eraser",
+     "I have not an eraser",
+     "I've not got an eraser"
     ]
    },
    {
@@ -3476,7 +3492,9 @@
     "alsoAccept": [
      "My parents have not got a dog",
      "My parents don't have a dog",
-     "My parents do not have a dog"
+     "My parents do not have a dog",
+     "My parents haven't a dog",
+     "My parents have not a dog"
     ]
    },
    {
@@ -3596,7 +3614,8 @@
     "prompt": "Inglizchaga tarjima qiling: Sizning uy hayvoningiz bormi?",
     "answer": "Have you got a pet",
     "alsoAccept": [
-     "Do you have a pet"
+     "Do you have a pet",
+     "Have you a pet"
     ]
    },
    {
@@ -3721,7 +3740,10 @@
     "alsoAccept": [
      "I have not got a passport",
      "I don't have a passport",
-     "I do not have a passport"
+     "I do not have a passport",
+     "I haven't a passport",
+     "I have not a passport",
+     "I've not got a passport"
     ]
    },
    {
@@ -3928,7 +3950,8 @@
     "prompt": "Inglizchaga tarjima qiling: Sizning raketkangiz bormi?",
     "answer": "Have you got a racket",
     "alsoAccept": [
-     "Do you have a racket"
+     "Do you have a racket",
+     "Have you a racket"
     ]
    },
    {
@@ -4535,7 +4558,8 @@
     "prompt": "Inglizchaga tarjima qiling: Sizda qoshiq bormi?",
     "answer": "Do you have a spoon",
     "alsoAccept": [
-     "Have you got a spoon"
+     "Have you got a spoon",
+     "Have you a spoon"
     ]
    },
    {
@@ -5097,7 +5121,10 @@
      "We haven't got any lessons on Wednesday",
      "We've got no lessons on Wednesday",
      "We have not got any lessons on Wednesday",
-     "We do not have any lessons on Wednesday"
+     "We do not have any lessons on Wednesday",
+     "We haven't any lessons on Wednesday",
+     "We have not any lessons on Wednesday",
+     "We've not got any lessons on Wednesday"
     ]
    },
    {
@@ -5405,7 +5432,8 @@
     "prompt": "Inglizchaga tarjima qiling: Sizda tuxum bormi?",
     "answer": "Do you have eggs",
     "alsoAccept": [
-     "Have you got eggs"
+     "Have you got eggs",
+     "Have you eggs"
     ]
    },
    {
@@ -5696,7 +5724,8 @@
     "prompt": "Inglizchaga tarjima qiling: Sizda telefon bormi?",
     "answer": "Do you have a phone",
     "alsoAccept": [
-     "Have you got a phone"
+     "Have you got a phone",
+     "Have you a phone"
     ]
    },
    {
@@ -5786,7 +5815,8 @@
     "prompt": "Inglizchaga tarjima qiling: Sizda sho'rva bormi?",
     "answer": "Do you have soup",
     "alsoAccept": [
-     "Have you got soup"
+     "Have you got soup",
+     "Have you soup"
     ]
    },
    {

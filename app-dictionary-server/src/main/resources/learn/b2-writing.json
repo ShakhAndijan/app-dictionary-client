@@ -1475,7 +1475,25 @@
     "alsoAccept": [
      "I've no wallet. Never mind, I will pay",
      "I have no wallet. Never mind, I'll pay",
-     "I've no wallet. Never mind, I'll pay"
+     "I've no wallet. Never mind, I'll pay",
+     "I have got no wallet. Never mind, I will pay",
+     "I don't have any wallet. Never mind, I will pay",
+     "I haven't got any wallet. Never mind, I will pay",
+     "I've got no wallet. Never mind, I will pay",
+     "I have got no wallet. Never mind, I'll pay",
+     "I don't have any wallet. Never mind, I'll pay",
+     "I haven't got any wallet. Never mind, I'll pay",
+     "I've got no wallet. Never mind, I'll pay",
+     "I have not got any wallet. Never mind, I will pay",
+     "I do not have any wallet. Never mind, I will pay",
+     "I have not got any wallet. Never mind, I'll pay",
+     "I do not have any wallet. Never mind, I'll pay",
+     "I haven't any wallet. Never mind, I will pay",
+     "I haven't any wallet. Never mind, I'll pay",
+     "I have not any wallet. Never mind, I will pay",
+     "I've not got any wallet. Never mind, I will pay",
+     "I have not any wallet. Never mind, I'll pay",
+     "I've not got any wallet. Never mind, I'll pay"
     ]
    },
    {
@@ -5336,7 +5354,10 @@
     "alsoAccept": [
      "We don't have much time to drink coffee",
      "We haven't got much time to drink coffee",
-     "We have not got much time to drink coffee"
+     "We have not got much time to drink coffee",
+     "We haven't much time to drink coffee",
+     "We have not much time to drink coffee",
+     "We've not got much time to drink coffee"
     ]
    },
    {
@@ -5485,7 +5506,10 @@
     "alsoAccept": [
      "I don't have any information about this problem",
      "I haven't got any information about this problem",
-     "I have not got any information about this problem"
+     "I have not got any information about this problem",
+     "I haven't any information about this problem",
+     "I have not any information about this problem",
+     "I've not got any information about this problem"
     ]
    },
    {
@@ -5574,7 +5598,13 @@
      "He hasn't got many friends, so he is lonely",
      "He has not got many friends, so he is lonely",
      "He hasn't got many friends, so he's lonely",
-     "He has not got many friends, so he's lonely"
+     "He has not got many friends, so he's lonely",
+     "He hasn't many friends, so he is lonely",
+     "He has not many friends, so he is lonely",
+     "He's not got many friends, so he is lonely",
+     "He hasn't many friends, so he's lonely",
+     "He has not many friends, so he's lonely",
+     "He's not got many friends, so he's lonely"
     ]
    }
   ]
@@ -7395,7 +7425,10 @@
     "alsoAccept": [
      "I don't have much money",
      "I haven't got much money",
-     "I have not got much money"
+     "I have not got much money",
+     "I haven't much money",
+     "I have not much money",
+     "I've not got much money"
     ]
    },
    {

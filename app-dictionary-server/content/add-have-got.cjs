@@ -83,7 +83,9 @@ I do not have any information about this problem
 He does not have many friends, so he is lonely
 I have a friend who lives in Tashkent
 I do not have much money
-I have a little time`.split('\n');
+I have a little time
+I have ten pencils
+I have no wallet. Never mind, I will pay`.split('\n');
 
 // Gap-fill sentences with possession: prompt -> other correct ways to fill the gap.
 const POS = ['have'];
@@ -146,6 +148,20 @@ function others(s) {
   return [];
 }
 
+// Without "got" the negative and the question are still correct (British): "I haven't a passport", "Have you a pen?".
+// "I've not got" is the other short negative. Built last, because others() must not read the bare forms.
+const BARE = /\b(haven't|hasn't|have not|has not)\b(?! got)|^(Have|Has) (you|this product) (?!got\b)/;
+function bare(s) {
+  const out = [];
+  if (/\b(haven't|hasn't|have not|has not) got\b/.test(s)) {
+    out.push(s.replace(/\b(haven't|hasn't|have not|has not) got\b/, '$1'));
+    const short = s.replace(/\b(I|[Yy]ou|[Ww]e|[Tt]hey|[Hh]e|[Ss]he|[Ii]t) (have|has) not got\b/, (m, who, verb) => `${who}${verb === 'have' ? "'ve" : "'s"} not got`);
+    if (short !== s) out.push(short);
+  }
+  if (/^(Have|Has) (you|this product) got /.test(s)) out.push(s.replace(' got ', ' '));
+  return out;
+}
+
 const norm = (s) => s.toLowerCase().replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim();
 const found = new Set();
 let changed = 0;
@@ -161,12 +177,13 @@ for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
       if (SENTENCES.includes(item.answer)) {
         found.add(item.answer);
         // Variants of variants too, so a second run has nothing left to add.
-        extra = [item.answer, ...(item.alsoAccept || [])];
+        extra = [item.answer, ...(item.alsoAccept || [])].filter((e) => !BARE.test(e));
         for (let pass = 0; pass < 3; pass += 1) extra = [...new Set([...extra, ...extra.flatMap(others)])];
         if (!item.alsoAccept?.length && extra.length === 1) throw new Error(`no other form for: ${item.answer}`);
+        extra = [...extra, ...extra.flatMap(bare)];
       } else if (GAPS[item.prompt] && /\b(have|has)(n't)?\b/.test(item.answer)) {
         found.add(item.prompt);
-        extra = GAPS[item.prompt];
+        extra = [...GAPS[item.prompt], ...GAPS[item.prompt].flatMap(bare)];
       } else continue;
       const seen = new Set([item.answer, ...(item.alsoAccept || [])].map(norm));
       const add = extra.filter((e) => !seen.has(norm(e)) && seen.add(norm(e)));
