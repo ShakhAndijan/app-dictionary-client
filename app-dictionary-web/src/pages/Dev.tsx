@@ -12,6 +12,7 @@ import {
   errorMessage,
   errorStatus,
 } from '../api';
+import '../devModule.css';
 import { Button, Card, Notice, PageHeader, ProgressBar, Spinner } from '../ui';
 import { requestProgressCheck, shuffleLesson } from '../util';
 import { GameResult } from './StudyGames';
@@ -537,22 +538,58 @@ export function DevModulePage() {
     );
   }
   // The first lesson not passed yet is the one to continue with.
-  const nextCode = lessons.find((l) => !l.passed)?.code;
+  const nextLesson = lessons.find((l) => !l.passed);
+  const passed = lessons.filter((l) => l.passed).length;
+  const percent = Math.round((passed / lessons.length) * 100);
+  const scores = lessons.flatMap((l) => (l.bestScore === null ? [] : [l.bestScore]));
+  const average = scores.length ? Math.round(scores.reduce((x, y) => x + y, 0) / scores.length) : null;
+  const items = lessons.reduce((n, l) => n + l.itemCount, 0);
+  const labs = lessons.reduce((n, l) => n + l.labCount, 0);
+  const labsDone = lessons.reduce((n, l) => n + l.labsDone, 0);
+  const open = (code: string) => navigate(`/frontend/lesson/${code}`);
 
   return (
-    <div className="dv">
-      <header className="dv-hero rise" style={{ ['--tone' as string]: level.tone, ['--tone2' as string]: level.tone2 }}>
+    <div className="dv dm" style={{ ['--tone' as string]: level.tone, ['--tone2' as string]: level.tone2 }}>
+      <header className="dm-hero rise">
         <button className="gp-back" onClick={() => navigate('/frontend')} aria-label="Orqaga">←</button>
-        <div className="dv-hero-txt">
-          <div className="eyebrow">{level.title} · {meta.title}</div>
-          <h1 className="dx-title">{meta.icon} {meta.title}</h1>
-          <p>{meta.sub}</p>
+        <div className="dm-top">
+          <span className="dm-ico" aria-hidden="true">{meta.icon}</span>
+          <div className="dm-name">
+            <div className="eyebrow">{level.title} darajasi</div>
+            <h1>{meta.title}</h1>
+            <p>{meta.sub}</p>
+          </div>
+          <div className="dm-ring" style={{ ['--p' as string]: percent }} role="img" aria-label={`${percent}% o'zlashtirildi`}>
+            <b>{percent}<small>%</small></b>
+          </div>
         </div>
+
+        <dl className="dm-stats">
+          <div><dt>Darslar</dt><dd>{passed}<small>/{lessons.length}</small></dd></div>
+          <div><dt>O'rtacha natija</dt><dd>{average === null ? '—' : <>{average}<small>%</small></>}</dd></div>
+          <div><dt>Mashqlar</dt><dd>{items}</dd></div>
+          {labs > 0 && <div><dt>Laboratoriya</dt><dd>{labsDone}<small>/{labs}</small></dd></div>}
+        </dl>
+
+        <div className="dm-segments" aria-hidden="true">
+          {lessons.map((l) => (
+            <i key={l.code} className={l.passed ? 'on' : l.code === nextLesson?.code ? 'now' : ''} />
+          ))}
+        </div>
+
+        <button className="dm-cta" onClick={() => open((nextLesson ?? lessons[0]).code)}>
+          <span>
+            <small>{!nextLesson ? "Hammasi o'zlashtirildi" : passed === 0 ? 'Birinchi dars' : 'Keyingi dars'}</small>
+            <b>{nextLesson ? nextLesson.title : 'Boshidan takrorlash'}</b>
+          </span>
+          <i aria-hidden="true">→</i>
+        </button>
       </header>
+
       {error && <Notice>{error}</Notice>}
-      <ol className="dv-lessons">
+      <ol className="dm-grid">
         {lessons.map((l, i) => (
-          <LessonRow key={l.code} l={l} delay={i} next={l.code === nextCode} tone={level.tone} onOpen={() => navigate(`/frontend/lesson/${l.code}`)} />
+          <LessonCard key={l.code} l={l} index={i} next={l.code === nextLesson?.code} onOpen={() => open(l.code)} />
         ))}
       </ol>
       <ExamCard ov={ov} onGo={() => navigate('/frontend/exam')} />
@@ -560,20 +597,32 @@ export function DevModulePage() {
   );
 }
 
-function LessonRow({ l, next, delay, tone, onOpen }: { l: DevLessonSummary; next: boolean; delay: number; tone: string; onOpen: () => void }) {
+// The glow on a card follows the cursor.
+function trackGlow(e: React.PointerEvent<HTMLElement>) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+}
+
+function LessonCard({ l, next, index, onOpen }: { l: DevLessonSummary; next: boolean; index: number; onOpen: () => void }) {
   return (
-    <li className="rise" style={{ ['--d' as string]: `${Math.min(delay, 10) * 0.03}s` }}>
-      <button className={`dv-lesson ${l.passed ? 'passed' : ''} ${next ? 'next' : ''}`} style={{ ['--tone' as string]: tone }} onClick={onOpen}>
-        <span className="dv-lesson-no">{l.passed ? '✓' : delay + 1}</span>
-        <span className="dv-lesson-txt">
-          <b>{l.title}</b>
-          {l.intro && <small>{l.intro}</small>}
+    <li className="rise" style={{ ['--d' as string]: `${Math.min(index, 10) * 0.04}s` }}>
+      <button className={`dm-card ${l.passed ? 'passed' : ''} ${next ? 'next' : ''}`} onClick={onOpen} onPointerMove={trackGlow}>
+        <span className="dm-card-top">
+          <span className="dm-no">{String(index + 1).padStart(2, '0')}</span>
+          {l.bestScore !== null ? (
+            <em className={`dm-pill ${l.passed ? 'ok' : 'low'}`}>{l.passed ? '✓ ' : ''}{l.bestScore}%</em>
+          ) : (
+            next && <em className="dm-pill now">Navbatda</em>
+          )}
         </span>
-        <span className="dv-lesson-meta">
-          {l.bestScore !== null && <em className={l.passed ? 'ok' : 'low'}>{l.bestScore}%</em>}
-          <i>{l.itemCount} mashq{l.labCount > 0 ? ` · 🧪 ${l.labsDone}/${l.labCount}` : ''}</i>
+        <b>{l.title}</b>
+        {l.intro && <small>{l.intro}</small>}
+        <span className="dm-card-foot">
+          <i>{l.itemCount} mashq</i>
+          {l.labCount > 0 && <i>🧪 {l.labsDone}/{l.labCount}</i>}
+          <span className="dm-go" aria-hidden="true">→</span>
         </span>
-        <span className="dv-lesson-go">{next ? 'Davom etish' : '→'}</span>
       </button>
     </li>
   );
