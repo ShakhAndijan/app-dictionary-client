@@ -28926,210 +28926,210 @@
    {
     "id": "1",
     "kind": "FILL",
-    "prompt": "This is ___ bag.",
+    "prompt": "This is ___ bag. (I)",
     "answer": "my",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "2",
     "kind": "FILL",
-    "prompt": "This bag is ___.",
+    "prompt": "This bag is ___. (I)",
     "answer": "mine",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "3",
     "kind": "FILL",
-    "prompt": "Is this ___ pen?",
+    "prompt": "Is this ___ pen? (you)",
     "answer": "your",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "4",
     "kind": "FILL",
-    "prompt": "Is this pen ___?",
+    "prompt": "Is this pen ___? (you)",
     "answer": "yours",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "5",
     "kind": "FILL",
-    "prompt": "___ name is Anna.",
+    "prompt": "___ name is Anna. (she)",
     "answer": "Her",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "6",
     "kind": "FILL",
-    "prompt": "That car is ___.",
+    "prompt": "That car is ___. (he)",
     "answer": "his",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "7",
     "kind": "FILL",
-    "prompt": "These are ___ books.",
+    "prompt": "These are ___ books. (we)",
     "answer": "our",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "8",
     "kind": "FILL",
-    "prompt": "The books are ___.",
+    "prompt": "The books are ___. (we)",
     "answer": "ours",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "9",
     "kind": "FILL",
-    "prompt": "___ house is big.",
+    "prompt": "___ house is big. (they)",
     "answer": "Their",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "10",
     "kind": "FILL",
-    "prompt": "The house is ___.",
+    "prompt": "The house is ___. (they)",
     "answer": "theirs",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "11",
     "kind": "FILL",
-    "prompt": "This is ___ bike.",
+    "prompt": "This is ___ bike. (she)",
     "answer": "her",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "12",
     "kind": "FILL",
-    "prompt": "The bike is ___.",
+    "prompt": "The bike is ___. (she)",
     "answer": "hers",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "13",
     "kind": "FILL",
-    "prompt": "Whose bag is this? It's ___.",
+    "prompt": "Whose bag is this? It's ___. (I)",
     "answer": "mine",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "14",
     "kind": "FILL",
-    "prompt": "He loves ___ mother.",
+    "prompt": "He loves ___ mother. (he)",
     "answer": "his",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "15",
     "kind": "FILL",
-    "prompt": "Is this ___ coat?",
+    "prompt": "Is this ___ coat? (I)",
     "answer": "my",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "16",
     "kind": "FILL",
-    "prompt": "This pen is ___.",
+    "prompt": "This pen is ___. (I)",
     "answer": "mine",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "17",
     "kind": "FILL",
-    "prompt": "She forgot ___ keys.",
+    "prompt": "She forgot ___ keys. (she)",
     "answer": "her",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "18",
     "kind": "FILL",
-    "prompt": "These keys are ___.",
+    "prompt": "These keys are ___. (she)",
     "answer": "hers",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "19",
     "kind": "FILL",
-    "prompt": "___ teacher is very kind.",
+    "prompt": "___ teacher is very kind. (we)",
     "answer": "Our",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "20",
     "kind": "FILL",
-    "prompt": "The red car is ___.",
+    "prompt": "The red car is ___. (we)",
     "answer": "ours",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "21",
     "kind": "FILL",
-    "prompt": "Is that ___ umbrella?",
+    "prompt": "Is that ___ umbrella? (you)",
     "answer": "your",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "22",
     "kind": "FILL",
-    "prompt": "Is the umbrella ___?",
+    "prompt": "Is the umbrella ___? (you)",
     "answer": "yours",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "23",
     "kind": "FILL",
-    "prompt": "___ shirt is white.",
+    "prompt": "___ shirt is white. (he)",
     "answer": "His",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "24",
     "kind": "FILL",
-    "prompt": "They love ___ children.",
+    "prompt": "They love ___ children. (they)",
     "answer": "their",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "25",
     "kind": "FILL",
-    "prompt": "The children are ___.",
+    "prompt": "The children are ___. (they)",
     "answer": "theirs",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "26",
     "kind": "FILL",
-    "prompt": "That is not my pen. ___ is blue.",
+    "prompt": "That is not my pen. ___ is blue. (I)",
     "answer": "Mine",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "27",
     "kind": "FILL",
-    "prompt": "I like ___ new shoes.",
+    "prompt": "I like ___ new shoes. (you)",
     "answer": "your",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "28",
     "kind": "FILL",
-    "prompt": "Can I use ___ phone?",
+    "prompt": "Can I use ___ phone? (you)",
     "answer": "your",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "29",
     "kind": "FILL",
-    "prompt": "This isn't my book. It's ___.",
+    "prompt": "This isn't my book. It's ___. (she)",
     "answer": "hers",
     "explain": "my + ot, mine - otsiz."
    },
    {
     "id": "30",
     "kind": "FILL",
-    "prompt": "Whose coat is this? It's ___.",
+    "prompt": "Whose coat is this? It's ___. (you)",
     "answer": "yours",
     "explain": "my + ot, mine - otsiz."
    }

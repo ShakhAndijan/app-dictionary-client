@@ -375,20 +375,20 @@ There [are] some apples on the tree. | is, am
 There [aren't] any eggs in the fridge. | isn't, no
 
 # 44 | my / mine, your / yours | Egalik: my, your, his, her, our, their ot oldidan keladi (my bag). mine, yours, his, hers, ours, theirs mustaqil keladi (The bag is mine). | my + ot, mine - otsiz.
-This is [my] bag. | mine, me
-This bag is [mine]. | my, me
-Is this [your] pen? | yours, you
-Is this pen [yours]? | your, you
-[Her] name is Anna. | She, Hers
-That car is [his]. | he, him
-These are [our] books. | ours, us
-The books are [ours]. | our, us
-[Their] house is big. | Theirs, They
-The house is [theirs]. | their, them
-This is [her] bike. | hers, she
-The bike is [hers]. | her, she
-Whose bag is this? It's [mine]. | my, me
-He loves [his] mother. | him, he
+This is [my] bag. | mine, me ~ I
+This bag is [mine]. | my, me ~ I
+Is this [your] pen? | yours, you ~ you
+Is this pen [yours]? | your, you ~ you
+[Her] name is Anna. | She, Hers ~ she
+That car is [his]. | he, him ~ he
+These are [our] books. | ours, us ~ we
+The books are [ours]. | our, us ~ we
+[Their] house is big. | Theirs, They ~ they
+The house is [theirs]. | their, them ~ they
+This is [her] bike. | hers, she ~ she
+The bike is [hers]. | her, she ~ she
+Whose bag is this? It's [mine]. | my, me ~ I
+He loves [his] mother. | him, he ~ he
 
 # 65 | Vaqt predloglari: at / on / in | at - aniq vaqt (at seven), on - kun va sana (on Monday, on 5 May), in - oy, yil, fasl, kunning qismi (in May, in 2020, in summer, in the morning). | at + soat, on + kun / sana, in + oy / yil / fasl.
 I get up [at] seven o'clock. | on, in

@@ -142,7 +142,7 @@ module.exports = [
     ["Bayram stolida meva yo'q.", "There is no fruit on the party table."],
     ["Menga bu sovg'a juda yoqadi.", "I like this present very much."],
     ["Ular bayramga erta kelishadi.", "They come to the party early."],
-    ["Opamning tug'ilgan kuni qachon?", "When is your sister's birthday?"],
+    ["Opamning tug'ilgan kuni qachon?", "When is my sister's birthday?"],
     ["Mening yangi o'yinchog'im bor.", "I have got a new toy."],
     ["Bayram juda quvnoq edi.", "The party was very fun."],
     ["Biz tort ustiga sham qo'yamiz.", "We put candles on the cake."],

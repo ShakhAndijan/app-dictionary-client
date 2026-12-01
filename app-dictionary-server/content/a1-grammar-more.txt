@@ -485,26 +485,26 @@ There [are] seven days in a week. | is, am
 There [isn't] a chair for me. | aren't, not
 
 + 44
-Is this [my] coat? | mine, me
-This pen is [mine]. | my, me
-She forgot [her] keys. | hers, she
-These keys are [hers]. | her, she
-[Our] teacher is very kind. | Ours, We
-The red car is [ours]. | our, us
-Is that [your] umbrella? | yours, you
-Is the umbrella [yours]? | your, you
-[His] shirt is white. | He, Him
-They love [their] children. | theirs, them
-The children are [theirs]. | their, them
-That is not my pen. [Mine] is blue. | My, Me
-I like [your] new shoes. | yours, you
-Can I use [your] phone? | yours, you
-This isn't my book. It's [hers]. | her, she
-Whose coat is this? It's [yours]. | your, you
-The dog is wagging [its] tail. | it, his
-Where is [my] bag? | mine, me
-This house is [ours]. | our, us
-[My] parents live in Samarkand. | Mine, I
+Is this [my] coat? | mine, me ~ I
+This pen is [mine]. | my, me ~ I
+She forgot [her] keys. | hers, she ~ she
+These keys are [hers]. | her, she ~ she
+[Our] teacher is very kind. | Ours, We ~ we
+The red car is [ours]. | our, us ~ we
+Is that [your] umbrella? | yours, you ~ you
+Is the umbrella [yours]? | your, you ~ you
+[His] shirt is white. | He, Him ~ he
+They love [their] children. | theirs, them ~ they
+The children are [theirs]. | their, them ~ they
+That is not my pen. [Mine] is blue. | My, Me ~ I
+I like [your] new shoes. | yours, you ~ you
+Can I use [your] phone? | yours, you ~ you
+This isn't my book. It's [hers]. | her, she ~ she
+Whose coat is this? It's [yours]. | your, you ~ you
+The dog is wagging [its] tail. | it, his ~ it
+Where is [my] bag? | mine, me ~ I
+This house is [ours]. | our, us ~ we
+[My] parents live in Samarkand. | Mine, I ~ I
 
 + 65
 The lesson starts [at] nine o'clock. | on, in
