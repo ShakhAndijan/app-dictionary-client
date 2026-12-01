@@ -63,7 +63,7 @@ class DevCourseIntegrationTest {
                         .content("{\"level\":\"JUNIOR\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.level").value("JUNIOR"))
-                .andExpect(jsonPath("$.total").value(128))
+                .andExpect(jsonPath("$.total").value(144))
                 .andExpect(jsonPath("$.passed").value(0))
                 .andExpect(jsonPath("$.examUnlocked").value(false));
 
@@ -76,7 +76,7 @@ class DevCourseIntegrationTest {
         assertTrue(!lesson.contains("\"answer\""));
 
         List<JsonNode> all = new java.util.ArrayList<>();
-        for (String f : new String[]{"dev/frontend-internet-junior.json", "dev/frontend-html-junior.json", "dev/frontend-css-junior.json", "dev/frontend-javascript-junior.json", "dev/frontend-git-junior.json", "dev/frontend-npm-junior.json", "dev/frontend-react-junior.json", "dev/frontend-tailwind-junior.json"}) {
+        for (String f : new String[]{"dev/frontend-internet-junior.json", "dev/frontend-html-junior.json", "dev/frontend-css-junior.json", "dev/frontend-javascript-junior.json", "dev/frontend-git-junior.json", "dev/frontend-npm-junior.json", "dev/frontend-react-junior.json", "dev/frontend-tailwind-junior.json", "dev/frontend-typescript-junior.json"}) {
             new ObjectMapper().readTree(new ClassPathResource(f).getInputStream()).forEach(all::add);
         }
         Map<String, String> answers = new HashMap<>();
@@ -109,8 +109,23 @@ class DevCourseIntegrationTest {
                     .andExpect(jsonPath("$.score").value(100));
         }
 
+        // Questions alone do not finish a lesson that has coding labs.
+        String quizOnly = mockMvc.perform(get("/api/dev/overview").header("Authorization", auth))
+                .andExpect(jsonPath("$.examUnlocked").value(false))
+                .andReturn().getResponse().getContentAsString();
+        int passedByQuiz = JsonPath.read(quizOnly, "$.passed");
+        assertTrue(passedByQuiz < 144);
+        mockMvc.perform(get("/api/dev/exam").header("Authorization", auth)).andExpect(status().isConflict());
+
+        for (JsonNode l : all) {
+            for (JsonNode lab : l.path("labs")) {
+                mockMvc.perform(post("/api/dev/lessons/" + l.get("code").asText() + "/labs/" + lab.get("id").asText() + "/done")
+                        .header("Authorization", auth)).andExpect(status().isOk());
+            }
+        }
+
         mockMvc.perform(get("/api/dev/overview").header("Authorization", auth))
-                .andExpect(jsonPath("$.passed").value(128))
+                .andExpect(jsonPath("$.passed").value(144))
                 .andExpect(jsonPath("$.percent").value(100))
                 .andExpect(jsonPath("$.examUnlocked").value(true));
 

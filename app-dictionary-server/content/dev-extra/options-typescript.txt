@@ -1,0 +1,57 @@
+12.8 ~ T extends never ? true : false ~ never extends T ? (T extends never ? true : false) : false ~ T extends unknown ? false : true
+13.5 ~ Aynan Theme tipining o'zi ~ any, chunki tekshiruv yo'q ~ unknown bo'lib qoladi
+13.6 ~ satisfies tipni umuman tekshirmaydi ~ satisfies runtime da ham ishlaydi ~ Hech qanday farqi yo'q
+13.8 ~ keyof typeof R ~ typeof R ~ Record<keyof typeof R, string>
+14.1 ~ JSX.Element ~ HTMLElement | string ~ React.ReactElement[]
+14.2 ~ useState(null) ~ useState<User>(null) ~ useState<any>(undefined as any)
+14.3 ~ setList faqat son qabul qiladi ~ Massiv state bo'la olmaydi ~ Xato bermaydi
+14.4 ~ React.MouseEvent<HTMLInputElement> ~ Event ~ React.KeyboardEvent<HTMLInputElement>
+14.5 ~ useRef<HTMLInputElement>() ~ useRef(HTMLInputElement) ~ useState<HTMLInputElement | null>()
+14.7 ~ HTMLButtonElement ~ React.ReactNode<'button'> ~ React.HTMLAttributes<HTMLDivElement>
+15.2 ~ typeof User ~ z.type(User) ~ ReturnType<typeof User>
+15.6 ~ VERSION ni yaratadi ~ VERSION ga bo'sh satr beradi ~ Runtime da VERSION ni tekshirib, bo'lmasa xato beradi
+15.7 ~ @types/svg paketi ~ tsconfig da strict: false ~ SVG faylini .ts kengaytmasiga o'zgartirish
+15.8 ~ Paket juda kichik bo'lsa ~ Faqat Node da ishlatilsa ~ Loyihada strict rejim o'chirib qo'yilgan bo'lsa
+16.1 ~ any, chunki u hamma narsani oladi ~ as User bilan darhol ~ object
+16.6 ~ Obyekt kalitlarini olish uchun ~ Funksiya natijasini olish uchun ~ Sonni tipga aylantirib, massiv uzunligini olish uchun
+16.8 ~ Hech qanday farqi yo'q ~ unknown versiya tezroq ishlaydi ~ Generic versiya runtime da tipni tekshiradi
+16.9 ~ Runtime tekshiruv kerak bo'lsa ~ Tipni kengaytirish kerak bo'lsa ~ any ni yashirib, xatolarni o'chirish kerak bo'lgan hollarda
+1.1 ~ Brauzer TS ni o'zi to'g'ridan-to'g'ri bajaradi ~ Maxsus TS plagini kerak bo'ladi ~ Faqat Node.js da ishlay oladi
+1.8 ~ Faylni tezroq yozish kerak bo'lganda ~ Xatolarni yashirish uchun ~ Kodni kichraytirish uchun
+2.4 ~ const v: any = 5; v.toFixed(); ~ const v: number = 5; v.toFixed(); ~ const v: object = {}; v.toString();
+2.8 ~ any ~ object ~ Function
+3.3 ~ string ~ string | null ~ string | null | void
+3.5 ~ Point tipida z maydoni bo'lishi shart ~ draw faqat massiv oladi ~ y maydoni yetishmaydi
+3.6 ~ z maydoni kompilyatsiyada avtomatik o'chirib yuboriladi ~ draw any qabul qiladi ~ TS uni ko'rmay qoladi
+3.9 ~ Object.freeze qilib, o'zgartirishni to'xtatadi ~ Qiymatni nusxalab saqlaydi ~ Maydonni yashiradi
+4.1 ~ x.toString() ~ String(x) ~ console.log(x, typeof x)
+4.3 ~ string[] ~ ('sm' | 'md')[] ~ readonly ('sm' | 'md')[]
+4.7 ~ null ~ '' ~ 'undefined'
+5.8 ~ if (v) ~ !!v ~ v !== undefined && v !== ''
+5.9 ~ string[] ~ null ~ object | string[]
+6.3 ~ message hamma variantda bor ~ switch tiplarni butunlay o'chiradi ~ message any tipda
+6.4 ~ Hamma variant ko'rilganda ~ switch ichida return yozilmagan bo'lsa ~ Hech qachon
+6.5 ~ name: string ~ size?: number ~ id: number | string | undefined
+6.7 ~ status bo'yicha belgili union ~ Har holat uchun alohida tip ~ never bilan tekshirilgan switch va default
+7.1 ~ number ~ number | null ~ number | null | undefined
+7.3 ~ (number, number) => number ~ function(a, b): number ~ (a: number, b: number): number => number
+7.4 ~ push hech narsa qaytarmaydi ~ forEach har qanday any ni qabul qiladi ~ Strelka funksiyalar umuman tekshirilmaydi
+7.8 ~ label maydonli oddiy obyekt ~ Satr qaytaruvchi massiv ~ Faqat strelka funksiya, xususiyatsiz
+8.1 ~ Har doim unknown bo'ladi ~ Qo'lda yozish majburiy, aks holda xato ~ any bo'lib qoladi
+8.4 ~ c satr bo'lsa ~ obj const bilan e'lon qilinsa ~ Hech qachon
+8.7 ~ Promise ning nomi ~ Xato (reject) qiymatining tipi ~ Default qiymat
+8.8 ~ Ishlaydi, T avtomatik kengayadi ~ Runtime xato ~ T string ga o'zgaradi
+9.2 ~ Runtime da, satr qaytaradi ~ Har chaqiruvda qaytadan hisoblanadi ~ Faqat as const bilan
+9.5 ~ '/' | '/about' ~ string ~ typeof ROUTES['home']
+9.7 ~ keyof typeof ROLES ~ typeof ROLES ~ (keyof typeof ROLES)[number]
+9.8 ~ string ~ never ~ string | number | symbol
+10.2 ~ Faqat password maydonini qoldiradi ~ password ni ixtiyoriy qiladi ~ password ni readonly qiladi
+10.5 ~ OK, en ixtiyoriy ~ OK, en bo'sh satr bo'lib qoladi ~ Runtime xato
+11.2 ~ Maydonni butunlay o'chirib tashlaydi ~ Maydonni readonly qiladi ~ undefined qo'shadi
+11.3 ~ Hamma maydon readonly ~ Hamma maydon ixtiyoriy bo'lib qoladi ~ Kalitlar o'chadi
+11.4 ~ Kalit never tipli bo'lib qoladi ~ Xato beradi ~ Kalit any bo'ladi
+11.5 ~ { age: () => number } ~ { getage: number } ~ { getAge: () => () => number }
+11.6 ~ address maydoni ixtiyoriy qilib yozilgan ~ city any tipda ~ Readonly runtime da ishlaydi
+11.7 ~ { 'a' | 'b': number } ~ number[] ~ { K: number; [k: string]: number }
+11.9 ~ Primitiv qiymatlarni natijadan o'chirish uchun ~ Massivlarni taqiqlash uchun ~ Kalitlarni qayta nomlash uchun
+12.5 ~ Istalgan tip ichida, cheklovsiz yozish mumkin ~ Faqat funksiya parametrida ~ Faqat interface ichida

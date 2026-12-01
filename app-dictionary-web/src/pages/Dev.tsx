@@ -93,7 +93,7 @@ interface ModuleMeta {
 }
 
 // Modules with written lessons; every other plan module only shows its topic names for now.
-const READY = new Set(['internet', 'html', 'css', 'javascript', 'git', 'npm', 'react', 'tailwind']);
+const READY = new Set(['internet', 'html', 'css', 'javascript', 'git', 'npm', 'react', 'tailwind', 'typescript']);
 const MODULES: ModuleMeta[] = PLAN.map((m) => ({
   key: m.key,
   icon: m.icon,
@@ -539,6 +539,7 @@ export function DevModulePage() {
   }
   // The first lesson not passed yet is the one to continue with.
   const nextLesson = lessons.find((l) => !l.passed);
+  const labsLeft = !!nextLesson && onlyLabsLeft(nextLesson, ov.passMark);
   const passed = lessons.filter((l) => l.passed).length;
   const percent = Math.round((passed / lessons.length) * 100);
   const scores = lessons.flatMap((l) => (l.bestScore === null ? [] : [l.bestScore]));
@@ -579,7 +580,7 @@ export function DevModulePage() {
 
         <button className="dm-cta" onClick={() => open((nextLesson ?? lessons[0]).code)}>
           <span>
-            <small>{!nextLesson ? "Hammasi o'zlashtirildi" : passed === 0 ? 'Birinchi dars' : 'Keyingi dars'}</small>
+            <small>{!nextLesson ? "Hammasi o'zlashtirildi" : labsLeft ? 'Laboratoriya qoldi' : passed === 0 ? 'Birinchi dars' : 'Keyingi dars'}</small>
             <b>{nextLesson ? nextLesson.title : 'Boshidan takrorlash'}</b>
           </span>
           <i aria-hidden="true">→</i>
@@ -589,7 +590,7 @@ export function DevModulePage() {
       {error && <Notice>{error}</Notice>}
       <ol className="dm-grid">
         {lessons.map((l, i) => (
-          <LessonCard key={l.code} l={l} index={i} next={l.code === nextLesson?.code} onOpen={() => open(l.code)} />
+          <LessonCard key={l.code} l={l} passMark={ov.passMark} index={i} next={l.code === nextLesson?.code} onOpen={() => open(l.code)} />
         ))}
       </ol>
       <ExamCard ov={ov} onGo={() => navigate('/frontend/exam')} />
@@ -604,14 +605,19 @@ function trackGlow(e: React.PointerEvent<HTMLElement>) {
   e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
 }
 
-function LessonCard({ l, next, index, onOpen }: { l: DevLessonSummary; next: boolean; index: number; onOpen: () => void }) {
+/** The questions are passed, but the lesson still waits for its coding labs. */
+function onlyLabsLeft(l: DevLessonSummary, passMark: number) {
+  return !l.passed && l.bestScore !== null && l.bestScore >= passMark;
+}
+
+function LessonCard({ l, passMark, next, index, onOpen }: { l: DevLessonSummary; passMark: number; next: boolean; index: number; onOpen: () => void }) {
   return (
     <li className="rise" style={{ ['--d' as string]: `${Math.min(index, 10) * 0.04}s` }}>
       <button className={`dm-card ${l.passed ? 'passed' : ''} ${next ? 'next' : ''}`} onClick={onOpen} onPointerMove={trackGlow}>
         <span className="dm-card-top">
           <span className="dm-no">{String(index + 1).padStart(2, '0')}</span>
           {l.bestScore !== null ? (
-            <em className={`dm-pill ${l.passed ? 'ok' : 'low'}`}>{l.passed ? '✓ ' : ''}{l.bestScore}%</em>
+            <em className={`dm-pill ${l.passed ? 'ok' : 'low'}`}>{l.passed ? '✓ ' : ''}{l.bestScore}%{onlyLabsLeft(l, passMark) ? ' · lab qoldi' : ''}</em>
           ) : (
             next && <em className="dm-pill now">Navbatda</em>
           )}
@@ -651,6 +657,7 @@ export function DevLessonPage() {
   if (!lesson) return error ? <Notice>{error}</Notice> : <Spinner />;
   const exit = () => navigate(`/frontend/${lesson.module}`);
   const labsDone = lesson.labsDone.length;
+  const labsLeft = lesson.labs.filter((b) => !lesson.labsDone.includes(b.id)).length;
 
   const restart = () => {
     setRound((r) => r + 1);
@@ -729,7 +736,9 @@ export function DevLessonPage() {
             tone="quiz"
             icon="🎯"
             title="Mashqlar"
-            text="Mavzuni tushundingizmi? 70% va undan yuqori natija darsni o'zlashtiradi."
+            text={lesson.labs.length > 0
+              ? "Mavzuni tushundingizmi? Darsni o'zlashtirish uchun mashqlardan kamida 70% olib, barcha laboratoriyalarni yeching."
+              : "Mavzuni tushundingizmi? 70% va undan yuqori natija darsni o'zlashtiradi."}
             figure={String(lesson.items.length)}
             figureLabel="ta mashq"
             action="Mashqlarni boshlash"
@@ -746,13 +755,13 @@ export function DevLessonPage() {
     return (
       <>
         <GameResult
-          icon={result.passed ? '🏆' : '📚'}
-          title={result.passed ? "Dars o'zlashtirildi!" : "Yana urinib ko'ring"}
+          icon={!result.passed ? '📚' : labsLeft > 0 ? '🧪' : '🏆'}
+          title={!result.passed ? "Yana urinib ko'ring" : labsLeft > 0 ? 'Test topshirildi, laboratoriya qoldi' : "Dars o'zlashtirildi!"}
           value={result.score}
           valueSuffix="%"
           unit={`${result.total} ta mashqdan ${result.correct} tasi to'g'ri`}
           tone={result.passed ? '#10b981' : '#f59e0b'}
-          celebrate={result.passed}
+          celebrate={result.passed && labsLeft === 0}
           againLabel="Qayta bajarish"
           exitLabel="Darslarga qaytish"
           stats={[

@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/build-react-lab.mjs",
+    "predev": "node scripts/build-react-lab.mjs && node scripts/build-ts-lab.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/build-react-lab.mjs",
+    "prebuild": "node scripts/build-react-lab.mjs && node scripts/build-ts-lab.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },

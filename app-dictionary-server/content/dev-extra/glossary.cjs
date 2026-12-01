@@ -39,6 +39,11 @@ module.exports = {
   repository: 'ombor', commit: 'saqlangan holat', branch: 'shoxcha', merge: 'birlashtirish', rebase: 'asosini ko\'chirish', conflict: "to'qnashuv", remote: 'masofadagi ombor', push: 'serverga yuborish', pull: 'serverdan olib birlashtirish',
   fetch: 'yuklab olish', clone: "to'liq nusxa olish", fork: "o'z hisobingizga nusxa", stash: 'vaqtincha olib qo\'yish', tag: 'teg, belgi', checkout: "o'tish", 'staging area': 'tayyorlov zonasi', 'working directory': 'ish papkasi',
   'pull request': "o'zgarishni qabul qilish so'rovi", 'code review': "kodni ko'rib chiqish", release: 'chiqarilgan versiya', revert: 'teskari commit', reset: 'orqaga qaytarish', 'cherry-pick': 'bitta commitni tanlab olish',
+  // typescript
+  'template literal type': 'shablon satr tipi', 'type annotation': 'tip izohi', inference: 'tipni avtomatik aniqlash', union: 'birlashma tip', intersection: 'kesishma tip', narrowing: 'tipni toraytirish',
+  'type guard': "tip qo'riqchisi", generic: 'umumlashgan tip', generics: 'umumlashgan tiplar', tuple: "qat'iy tartibli massiv", 'literal type': 'aniq qiymat tipi',
+  'type alias': 'tip taxallusi', interface: 'interfeys', enum: "sanab o'tiladigan tip", compiler: 'kompilyator', 'utility type': 'yordamchi tip', 'mapped type': 'aylantirilgan tip',
+  'conditional type': 'shartli tip', overload: 'qayta yuklash', constraint: 'cheklov', 'declaration file': 'deklaratsiya fayli', 'type assertion': 'tipni majburlash', 'strict mode': "qat'iy rejim",
   // common
   bug: 'dasturdagi xato', debug: 'xatoni izlash', default: 'standart holat', error: 'xato', log: "yozuv jurnali", update: 'yangilash', file: 'fayl', config: 'sozlamalar',
 };

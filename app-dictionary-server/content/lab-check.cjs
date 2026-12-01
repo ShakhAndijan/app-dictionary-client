@@ -54,6 +54,22 @@ async function runReact(lab, code) {
   return run.tests.map((t) => ({ ok: t.ok, msg: t.error ? 'threw ' + t.error : 'got ' + t.got + ' expected ' + t.expected }));
 }
 
+// TypeScript labs: the same compiler bundle the browser uses (node scripts/build-ts-lab.mjs).
+let tsRun = null;
+async function runTs(lab, code) {
+  if (!tsRun) {
+    const c = vm.createContext({ setTimeout, clearTimeout, setInterval, clearInterval, queueMicrotask, structuredClone, AbortController, URL, URLSearchParams, TextEncoder, TextDecoder });
+    vm.runInContext(fs.readFileSync('E:/frontend/app-dictionary/app-dictionary-web/src/pages/tsLab.gen.js', 'utf8'), c);
+    tsRun = (job) => c.__runTsLab(job);
+  }
+  const run = await Promise.race([
+    tsRun({ setup: lab.setup || '', code, tests: lab.tests }),
+    new Promise((res) => setTimeout(() => res({ error: 'timeout', tests: [] }), 5000)),
+  ]);
+  if (run.error) return lab.tests.map(() => ({ ok: false, msg: run.error }));
+  return run.tests.map((t) => ({ ok: t.ok, msg: t.error ? 'error ' + t.error : 'got ' + t.got + ' expected ' + t.expected }));
+}
+
 async function runTests(code, tests) {
   const out = [];
   for (const [call, expect] of tests) {
@@ -84,13 +100,13 @@ module.exports = async function checkLabs(lessonLabs) {
     for (const lab of labs) {
       n += 1;
       const tag = `lesson ${lesson} lab ${lab.id} (${lab.title})`;
-      const sol = lab.kind === 'react' ? await runReact(lab, lab.solution) : await runTests(prog(lab, lab.solution), lab.tests.map((t) => [t.call, t.expect]));
+      const sol = lab.kind === 'ts' ? await runTs(lab, lab.solution) : lab.kind === 'react' ? await runReact(lab, lab.solution) : await runTests(prog(lab, lab.solution), lab.tests.map((t) => [t.call, t.expect]));
       const fails = sol.map((r, i) => (r.ok ? null : `${lab.tests[i].call}: ${r.msg}`)).filter(Boolean);
       if (fails.length) {
         bad += 1;
         console.error(`SOLUTION FAILS ${tag}\n   ${fails.join('\n   ')}`);
       }
-      const st = lab.kind === 'react' ? await runReact(lab, lab.starter || '') : await runTests(prog(lab, lab.starter || ''), lab.tests.map((t) => [t.call, t.expect]));
+      const st = lab.kind === 'ts' ? await runTs(lab, lab.starter || '') : lab.kind === 'react' ? await runReact(lab, lab.starter || '') : await runTests(prog(lab, lab.starter || ''), lab.tests.map((t) => [t.call, t.expect]));
       if (st.every((r) => r.ok)) {
         bad += 1;
         console.error(`STARTER ALREADY PASSES ${tag}`);

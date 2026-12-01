@@ -82,21 +82,27 @@ public class DevService {
         Map<String, Integer> best = bestScores(results);
         List<DevLesson> lessons = lessonRepository.findByLevelOrderByOrderIndexAscIdAsc(level);
 
-        Map<String, Integer> labsDone = new HashMap<>();
-        for (DevLabDone d : labDoneRepository.findByOwnerUsername(username)) labsDone.merge(d.getLessonCode(), 1, Integer::sum);
+        Map<String, Set<String>> labsDone = new HashMap<>();
+        for (DevLabDone d : labDoneRepository.findByOwnerUsername(username)) {
+            labsDone.computeIfAbsent(d.getLessonCode(), k -> new HashSet<>()).add(d.getLabId());
+        }
         List<LessonSummary> summaries = new ArrayList<>();
         Map<String, int[]> perModule = new LinkedHashMap<>();
         int passed = 0;
         int unit = 0;
         for (DevLesson l : lessons) {
             Integer b = best.get(l.getCode());
-            boolean ok = b != null && b >= LESSON_PASS_PERCENT;
+            // A lesson is passed when its questions reach the pass mark and every one of its labs is solved.
+            List<DevLab> labs = labs(l);
+            Set<String> solved = labsDone.getOrDefault(l.getCode(), Set.of());
+            int solvedLabs = (int) labs.stream().filter(lab -> solved.contains(lab.id())).count();
+            boolean ok = b != null && b >= LESSON_PASS_PERCENT && solvedLabs == labs.size();
             if (ok) passed++;
             int[] m = perModule.computeIfAbsent(l.getModuleKey(), k -> new int[2]);
             m[0]++;
             if (ok) m[1]++;
             summaries.add(new LessonSummary(l.getCode(), l.getModuleKey(), l.getTitle(), l.getIntro(), ++unit,
-                    objective(l).size(), b, ok, labs(l).size(), labsDone.getOrDefault(l.getCode(), 0)));
+                    objective(l).size(), b, ok, labs.size(), solvedLabs));
         }
         List<ModuleInfo> modules = new ArrayList<>();
         perModule.forEach((k, v) -> modules.add(new ModuleInfo(k, v[0], v[1])));

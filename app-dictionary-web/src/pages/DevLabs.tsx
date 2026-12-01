@@ -6,6 +6,7 @@ import { cssDocument, runCssLab } from './cssLab';
 import { htmlDocument, runHtmlLab } from './htmlLab';
 import { reactDocument, runReactLab } from './reactLab';
 import { runTwLab, useTwDocument } from './twLab';
+import { runTsLab } from './tsLab';
 import { completeCss, htmlSelectors } from './cssComplete';
 import { BrowserPreview, CodeEditor, TaskText, highlight } from './labViews';
 
@@ -69,9 +70,11 @@ export function DevLabs({ lessonCode, title, labs, doneIds, onBack }: {
   /** CSS, HTML and Tailwind labs show the page next to the editor */
   const isPage = isCss || isHtml || isTw || isTwCss;
   const isReact = lab.kind === 'react';
+  /** TypeScript labs: the compiler checks the types, tests may ask for a type error */
+  const isTs = lab.kind === 'ts';
   const doneCount = useMemo(() => labs.filter((l) => done.has(l.id)).length, [labs, done]);
   const lang = isCss || isTwCss ? 'css' : isHtml || isTw ? 'html' : 'plain';
-  const fileName = isCss || isTwCss ? 'style.css' : isHtml || isTw ? 'index.html' : isShell ? 'terminal' : isReact ? 'App.jsx' : 'script.js';
+  const fileName = isCss || isTwCss ? 'style.css' : isHtml || isTw ? 'index.html' : isShell ? 'terminal' : isReact ? 'App.jsx' : isTs ? 'main.ts' : 'script.js';
   /** the page without the lab's own scaffold styles, as the learner reads it */
   const html = isCss ? (lab.setup ?? '').replace(/<style>[\s\S]*?<\/style>\n?/g, '').trim() : '';
   const selectors = htmlSelectors(html);
@@ -93,6 +96,7 @@ export function DevLabs({ lessonCode, title, labs, doneIds, onBack }: {
       : isHtml ? await runHtmlLab(code, lab.tests)
       : isTw || isTwCss ? await runTwLab(lab.kind!, lab.setup ?? '', code, lab.tests)
       : isReact ? await runReactLab(lab.setup ?? '', code, lab.tests)
+      : isTs ? await runTsLab(lab.setup ?? '', code, lab.tests)
         : await runLab(labProgram(lab, code), lab.tests);
     setRuns((p) => ({ ...p, [lab.id]: result }));
     setRunning(false);
@@ -184,7 +188,7 @@ export function DevLabs({ lessonCode, title, labs, doneIds, onBack }: {
               complete={isCss ? (text, caret, forced) => completeCss(text, caret, selectors, forced) : undefined}
               value={code}
               lang={lang}
-              label={isShell ? 'Terminal buyruqlari' : isCss || isTwCss ? 'CSS kodi' : isHtml || isTw ? 'HTML kodi' : isReact ? 'React (JSX) kodi' : 'JavaScript kodi'}
+              label={isShell ? 'Terminal buyruqlari' : isCss || isTwCss ? 'CSS kodi' : isHtml || isTw ? 'HTML kodi' : isReact ? 'React (JSX) kodi' : isTs ? 'TypeScript kodi' : 'JavaScript kodi'}
               placeholder={isShell ? `Har qatorga bitta buyruq yozing, masalan: ${lab.kind === 'git' ? 'git add .' : 'npm install dayjs'}` : undefined}
               onChange={setCode}
               onKeyDown={onKey}
@@ -201,6 +205,7 @@ export function DevLabs({ lessonCode, title, labs, doneIds, onBack }: {
 
           <div aria-live="polite">
             {running && isReact && <p className="muted">React ishga tushyapti…</p>}
+            {running && isTs && <p className="muted">TypeScript kompilyatori tekshiryapti…</p>}
             {run?.preview && (
               <section className="dl-win dl-react">
                 <header className="dl-winbar"><span className="dl-dots" aria-hidden="true"><i /><i /><i /></span><b>Natija (boshlang'ich holat)</b></header>
@@ -208,7 +213,7 @@ export function DevLabs({ lessonCode, title, labs, doneIds, onBack }: {
               </section>
             )}
 
-            {run?.error && <div className="dl-error">⚠ {run.error}</div>}
+            {run?.error && <div className="dl-error" style={{ whiteSpace: 'pre-wrap' }}>⚠ {run.error}</div>}
 
             {run && !run.error && (
               <section className={`dl-results ${allPassed ? 'good' : ''}`}>
@@ -228,7 +233,10 @@ export function DevLabs({ lessonCode, title, labs, doneIds, onBack }: {
                           <span>{lab.tests[i].label}</span>
                         ) : (
                           <>
-                            <code style={{ whiteSpace: 'pre-wrap' }}>{readableCall(lab.tests[i].call)}</code>
+                            {isTs && (lab.tests[i].expect === 'type' || lab.tests[i].expect === 'error') && (
+                              <small className="muted">{lab.tests[i].expect === 'type' ? 'Bu kod xatosiz kompilyatsiya bo\'lishi kerak:' : 'Bu kod tip xatosi berishi kerak:'}</small>
+                            )}
+                            <code style={{ whiteSpace: 'pre-wrap', display: 'block' }}>{readableCall(lab.tests[i].call)}</code>
                             {!t.ok && (
                               <dl>
                                 <dt>kutilgan</dt><dd>{t.expected}</dd>
@@ -269,6 +277,15 @@ export function DevLabs({ lessonCode, title, labs, doneIds, onBack }: {
                 <pre>{highlight(lab.setup ?? '', 'html')}</pre>
               </section>
             )}
+          </div>
+        )}
+
+        {isTs && lab.setup && (
+          <div className="dl-col dl-side">
+            <section className="dl-win dl-html">
+              <header className="dl-winbar"><b>tayyor.ts</b><span className="dl-size">o'zgarmaydi, kodingizdan oldin turadi</span></header>
+              <pre>{lab.setup}</pre>
+            </section>
           </div>
         )}
 

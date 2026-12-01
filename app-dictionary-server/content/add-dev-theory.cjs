@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const GLOSSARY = require('./dev-extra/glossary.cjs');
 
-const MODULES = ['internet', 'html', 'css', 'javascript', 'git', 'npm', 'react', 'tailwind'];
+const MODULES = ['internet', 'html', 'css', 'javascript', 'git', 'npm', 'react', 'tailwind', 'typescript'];
 const lower = new Map(Object.entries(GLOSSARY).map(([k, v]) => [k.toLowerCase(), v]));
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Longest first, so "event loop" wins over "event". A match must not be part of code: <tag>, .class, a-b, x=y, fn(...)
@@ -17,8 +17,14 @@ const TERM = new RegExp(`(?<![\\w<>.#@/\\\\\\-'"\`=:\\[(])(${terms})(s|es)?(?![\
 const GIT_ONLY = ['commit', 'branch', 'merge', 'rebase', 'conflict', 'remote', 'push', 'pull', 'clone', 'fork', 'stash',
   'checkout', 'revert', 'reset', 'release', 'cherry-pick', 'repository', 'staging area', 'working directory', 'pull request', 'code review'];
 
+// TypeScript words that would read oddly elsewhere ("union" in CSS, "interface" as a user interface ...).
+const TS_ONLY = ['template literal type', 'type annotation', 'inference', 'union', 'intersection', 'narrowing', 'type guard', 'generic', 'generics', 'tuple',
+  'literal type', 'type alias', 'interface', 'enum', 'compiler', 'utility type', 'mapped type', 'conditional type', 'overload', 'constraint',
+  'declaration file', 'type assertion', 'strict mode'];
+
 function meanings(module) {
   const map = new Map(lower);
+  if (module !== 'typescript') TS_ONLY.forEach((k) => map.delete(k));
   if (module === 'git') map.set('tag', "versiya yorlig'i");
   else {
     GIT_ONLY.forEach((k) => map.delete(k));
@@ -36,6 +42,8 @@ function annotator(done, map) {
       // inside an existing "(...)" explanation: leave it alone
       const before = whole.slice(0, offset);
       if (before.lastIndexOf('(') > before.lastIndexOf(')')) return match;
+      // inside `inline code`: code must stay as written
+      if ((before.match(/`/g) || []).length % 2 === 1) return match;
       done.add(key);
       if (/^\s*\(/.test(whole.slice(offset + match.length))) return match;
       return `${match} (${map.get(key)})`;
