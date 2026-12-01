@@ -65,6 +65,10 @@ public class AppUser {
     @Column(name = "modules", length = 200)
     private String modules;
 
+    /** Daily goals per study module, see {@link StudyGoals}. Null means every default. */
+    @Column(name = "study_goals", length = 300)
+    private String studyGoals;
+
     /** A blocked account cannot log in, refresh or use its existing tokens. */
     @Column(nullable = false, columnDefinition = "boolean default false")
     private boolean blocked;
@@ -134,6 +138,14 @@ public class AppUser {
 
     public void setModules(java.util.List<String> modules) {
         this.modules = String.join(",", modules);
+    }
+
+    public java.util.Map<String, Integer> getStudyGoals() {
+        return StudyGoals.parse(studyGoals);
+    }
+
+    public void setStudyGoals(java.util.Map<String, Integer> goals) {
+        this.studyGoals = StudyGoals.format(goals);
     }
 
     public int getTokenVersion() {

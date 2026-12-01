@@ -5,6 +5,7 @@ import { useAuth } from '../auth';
 import { ThemeMode, useTheme } from '../theme';
 import { Button, Card, Field, Notice, PageHeader, ProgressBar, Spinner } from '../ui';
 import { achievementEmoji, TIER_META } from '../util';
+import { DailyGoals } from './DailyGoals';
 
 export function EditProfilePage() {
   const { user, setUser } = useAuth();
@@ -226,13 +227,6 @@ export function ChangePasswordPage() {
   );
 }
 
-const GOALS = [
-  { n: 5, label: 'Yengil', icon: '🌱', min: 3 },
-  { n: 10, label: 'Optimal', icon: '⚡', min: 6 },
-  { n: 15, label: 'Faol', icon: '🔥', min: 9 },
-  { n: 20, label: 'Qat\'iy', icon: '🚀', min: 12 },
-  { n: 30, label: 'Jiddiy', icon: '🏆', min: 18 },
-];
 const MODES: { key: ThemeMode; label: string }[] = [
   { key: 'system', label: 'Tizim' },
   { key: 'light', label: 'Kunduzgi' },
@@ -240,26 +234,8 @@ const MODES: { key: ThemeMode; label: string }[] = [
 ];
 
 export function SettingsPage() {
-  const { user, setUser } = useAuth();
   const { mode, setMode } = useTheme();
   const nav = useNavigate();
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState('');
-  const goal = user?.dailyGoal ?? 10;
-
-  const pickGoal = async (g: number) => {
-    if (g === goal || saving) return;
-    setSaving(true);
-    setError('');
-    try {
-      setUser(await authApi.updateProfile({ dailyGoal: g }));
-    } catch (e) {
-      setError(errorMessage(e, "Maqsadni saqlab bo'lmadi"));
-    } finally {
-      setSaving(false);
-    }
-  };
-
   return (
     <>
       <header className="ac-head rise">
@@ -269,30 +245,7 @@ export function SettingsPage() {
           <h1 className="dx-title">Maqsad va ko'rinish</h1>
         </div>
       </header>
-      {error && <Notice>{error}</Notice>}
-
-      <section className="st-set rise" style={{ ['--d' as string]: '0.04s' }}>
-        <div className="st-set-head">
-          <div>
-            <h2>Kunlik maqsad</h2>
-            <p>Kuniga nechta so'zni mashq qilmoqchisiz? Maqsadga yetsangiz seriya davom etadi.</p>
-          </div>
-          <div className="st-set-now">
-            <b>{goal}</b>
-            <small>so'z / kun</small>
-          </div>
-        </div>
-        <div className="gs-grid">
-          {GOALS.map((g) => (
-            <button key={g.n} className={`gs-tile ${g.n === goal ? 'on' : ''}`} disabled={saving} onClick={() => pickGoal(g.n)}>
-              <span className="gs-ico">{g.icon}</span>
-              <b>{g.n} ta</b>
-              <small>{g.label}</small>
-              <em>~{g.min} daqiqa</em>
-            </button>
-          ))}
-        </div>
-      </section>
+      <DailyGoals />
 
       <section className="st-set rise" style={{ ['--d' as string]: '0.1s' }}>
         <div className="st-set-head">

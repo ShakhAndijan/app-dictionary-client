@@ -24,6 +24,9 @@ public record UpdateProfileRequest(
         Integer dailyGoal,
 
         @Schema(example = "[\"words\", \"ielts\"]", description = "Chosen study modules: words, ielts, frontend")
-        java.util.List<String> modules
+        java.util.List<String> modules,
+
+        @Schema(example = "{\"course.GRAMMAR\": 3, \"frontend.labs\": 10}", description = "Daily goals per module; only the given keys change, 0 switches a goal off")
+        java.util.Map<String, Integer> studyGoals
 ) {
 }

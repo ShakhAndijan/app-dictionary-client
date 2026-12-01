@@ -50,10 +50,6 @@ public class LearnService {
     public static final int EXAM_SKILL_MIN_PERCENT = 50;
     public static final int EXAM_XP = 50;
 
-    /** Lessons per skill to finish each day (never more than the lessons that exist at the level). */
-    static final Map<String, Integer> DAILY_TARGET = Map.of(
-            "READING", 1, "LISTENING", 1, "WRITING", 1, "GRAMMAR", 3);
-
     private final LearnLessonRepository lessonRepository;
     private final LearnProfileRepository profileRepository;
     private final LearnResultRepository resultRepository;
@@ -99,6 +95,8 @@ public class LearnService {
         List<LearnResult> results = resultRepository.findByOwnerUsernameAndLevelOrderByCreatedAtDesc(username, level);
         Map<String, Integer> best = bestScores(results);
         Set<String> passedToday = passedLessonsSince(results, startOfToday());
+        // Lessons per skill to finish each day, as the user set them (0 = no goal for that skill).
+        Map<String, Integer> dailyTarget = user(username).getStudyGoals();
 
         int passed = 0;
         Map<String, List<LearnLesson>> bySkill = new LinkedHashMap<>();
@@ -119,7 +117,9 @@ public class LearnService {
             int done = (int) list.stream().filter(l -> passedToday.contains(l.getCode())).count();
             // Never ask for more than what is left to learn (plus what was finished today).
             int left = (int) list.stream().filter(l -> !isPassed(best.get(l.getCode()))).count();
-            int target = Math.min(DAILY_TARGET.getOrDefault(skill, 1), left + done);
+            int wanted = dailyTarget.getOrDefault("course." + skill, 1);
+            if (wanted == 0) continue;
+            int target = Math.min(wanted, left + done);
             List<LessonSummary> suggested = list.stream()
                     .filter(l -> !isPassed(best.get(l.getCode())))
                     .limit(Math.max(0, target - done))

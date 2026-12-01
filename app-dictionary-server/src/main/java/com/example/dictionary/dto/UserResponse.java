@@ -11,7 +11,8 @@ public record UserResponse(
         String email,
         int dailyGoal,
         String role,
-        java.util.List<String> modules
+        java.util.List<String> modules,
+        java.util.Map<String, Integer> studyGoals
 ) {
     public static UserResponse from(AppUser user) {
         return new UserResponse(
@@ -22,6 +23,7 @@ public record UserResponse(
                 user.getEmail(),
                 user.getDailyGoal(),
                 user.getRole().name(),
-                user.getModules());
+                user.getModules(),
+                user.getStudyGoals());
     }
 }

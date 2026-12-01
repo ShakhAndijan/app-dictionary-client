@@ -14,6 +14,8 @@ export interface User {
   role: 'USER' | 'ADMIN';
   /** Chosen study modules: words, ielts, frontend. */
   modules?: string[];
+  /** Daily goals per module (course.GRAMMAR, frontend.labs ...); 0 = switched off. */
+  studyGoals?: Record<string, number>;
 }
 
 export type WordState = 'NEW' | 'LEARNING' | 'MASTERED';
@@ -367,6 +369,17 @@ export function errorStatus(e: unknown): number | undefined {
 
 const d = <T>(p: Promise<{ data: T }>) => p.then((r) => r.data);
 
+/** key is 'words' or a studyGoals key; target 0 = switched off. */
+export interface GoalProgress {
+  key: string;
+  target: number;
+  done: number;
+}
+
+export const goalsApi = {
+  today: () => d(http.get<GoalProgress[]>('/goals/today')),
+};
+
 export const authApi = {
   login: (username: string, password: string) => d(http.post<AuthResponse>('/auth/login', { username, password })),
   register: (firstName: string, lastName: string, email: string, username: string, password: string) =>
@@ -374,7 +387,7 @@ export const authApi = {
   logout: (refreshToken: string | null) =>
     http.post('/auth/logout', refreshToken ? { refreshToken } : undefined, { timeout: 5000 }),
   me: () => d(http.get<User>('/me')),
-  updateProfile: (data: Partial<Pick<User, 'firstName' | 'lastName' | 'email' | 'dailyGoal' | 'modules'>>) =>
+  updateProfile: (data: Partial<Pick<User, 'firstName' | 'lastName' | 'email' | 'dailyGoal' | 'modules' | 'studyGoals'>>) =>
     d(http.put<User>('/profile', data)),
   changePassword: (oldPassword: string, newPassword: string) =>
     d(http.put<AuthResponse>('/profile/password', { oldPassword, newPassword })),
@@ -787,7 +800,7 @@ export interface DevLab {
   /** `label`: the requirement in words; shown instead of the test code */
   tests: { call: string; expect: string; label?: string | null }[];
   hint: string | null;
-  /** "css": the learner writes CSS for the HTML in `setup` (pages/cssLab.ts). "html": the learner writes HTML that is parsed and inspected (pages/htmlLab.ts). "git": the learner types git commands that run in a built-in simulator (see pages/gitSim.js). "npm": package manager commands (pages/npmSim.js). "react": JSX run with real React (pages/reactLab.ts). "tw"/"twcss": real Tailwind v4 compiled in the browser (pages/twLab.ts). */
+  /** "css": the learner writes CSS for the HTML in `setup` (pages/cssLab.ts). "html": the learner writes HTML that is parsed and inspected (pages/htmlLab.ts). "git": the learner types git commands that run in a built-in simulator (see pages/gitSim.js). "npm": package manager commands (pages/npmSim.js). "react": JSX run with real React (pages/reactLab.ts). "tw"/"twcss": real Tailwind v4 compiled in the browser (pages/twLab.ts). "ts": TypeScript checked by the real compiler (pages/tsLab.ts); a test's expect "type" / "error" means its code must compile / must not compile. */
   kind?: string | null;
   setup?: string | null;
 }

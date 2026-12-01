@@ -6,7 +6,7 @@ import { Notice } from '../ui';
 
 const svg = { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
-const ICON = {
+export const ICON = {
   english: (
     <svg {...svg}>
       <circle cx="12" cy="12" r="9" />

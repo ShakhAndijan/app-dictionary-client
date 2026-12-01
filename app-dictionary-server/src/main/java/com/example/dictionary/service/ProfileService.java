@@ -63,6 +63,19 @@ public class ProfileService {
             user.setModules(MODULES.stream().filter(chosen::contains).toList());
         }
 
+        if (request.studyGoals() != null) {
+            java.util.Map<String, Integer> goals = user.getStudyGoals();
+            request.studyGoals().forEach((key, value) -> {
+                Integer max = com.example.dictionary.model.StudyGoals.max(key);
+                if (max == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown goal: " + key);
+                if (value == null || value < 0 || value > max) {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, key + " must be between 0 and " + max);
+                }
+                goals.put(key, value);
+            });
+            user.setStudyGoals(goals);
+        }
+
         return UserResponse.from(user);
     }
 
