@@ -53,17 +53,26 @@ export const TIER_META: Record<AchievementTier, { label: string; color: string }
 };
 
 /** The browser's own text-to-speech; only English is spoken since Uzbek voices are rare. */
-export function speakEnglish(text: string, slow = false): void {
+/** Reads English text aloud; `onEnd` runs when it finishes, fails or is cancelled (right away without TTS). */
+export function speakEnglish(text: string, slow = false, onEnd?: () => void): void {
   const value = text.trim();
-  if (!value || !('speechSynthesis' in window)) return;
+  if (!value || !('speechSynthesis' in window)) {
+    onEnd?.();
+    return;
+  }
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(value);
     u.lang = 'en-US';
     u.rate = slow ? 0.6 : 0.95;
+    if (onEnd) {
+      u.onend = () => onEnd();
+      u.onerror = () => onEnd();
+    }
     window.speechSynthesis.speak(u);
   } catch {
     // No TTS available: stay silent.
+    onEnd?.();
   }
 }
 

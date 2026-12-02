@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   errorMessage,
@@ -16,7 +17,7 @@ import {
   Skill,
 } from '../api';
 import { Button, Card, Notice, PageHeader, ProgressBar, Spinner } from '../ui';
-import { requestProgressCheck, shuffleLesson, speakEnglish } from '../util';
+import { requestProgressCheck, shuffleLesson, speakEnglish, stopSpeaking } from '../util';
 import { diffSentence, DiffWord, SentenceDiff } from '../wordDiff';
 import { GameResult } from './StudyGames';
 import { useAuth } from '../auth';
@@ -472,7 +473,7 @@ function AnswerDiff({ diff }: { diff: SentenceDiff }) {
   );
 }
 
-export function ExerciseCard({ item, instant, last, onDone, onChecked }: {
+export function ExerciseCard({ item, instant, last, onDone, onChecked, hideContext }: {
   item: Exercise;
   /** Returns feedback right away (lessons). Without it (exam) the answer is only collected. */
   instant?: (answer: string) => Promise<LearnCheck>;
@@ -480,6 +481,8 @@ export function ExerciseCard({ item, instant, last, onDone, onChecked }: {
   onDone: (answer: string) => void;
   /** Called as soon as the answer is checked, so the progress bar can turn green / red. */
   onChecked?: (correct: boolean) => void;
+  /** The exam shows the passage / audio beside the card itself. */
+  hideContext?: boolean;
 }) {
   const [value, setValue] = useState('');
   const [picked, setPicked] = useState<number[]>([]);
@@ -546,7 +549,7 @@ export function ExerciseCard({ item, instant, last, onDone, onChecked }: {
 
   return (
     <section className={`ex2 ${feedback ? (feedback.correct ? 'good' : 'bad') : ''}`}>
-      {(item.passage || item.audioText) && <Context passage={item.passage ?? null} audioText={item.audioText ?? null} />}
+      {!hideContext && (item.passage || item.audioText) && <Context passage={item.passage ?? null} audioText={item.audioText ?? null} />}
       {parts ? (
         <div className="ex2-task">
           <span className="ex2-task-ico" aria-hidden="true">{translate ? '⇄' : '✎'}</span>
@@ -649,7 +652,7 @@ export function ExerciseCard({ item, instant, last, onDone, onChecked }: {
           </>
         ) : (
           <>
-            <span className="ex2-hint">{item.kind === 'CHOICE' && <><kbd>1</kbd>–<kbd>3</kbd> tanlash, </>}<kbd>Enter</kbd> tekshirish</span>
+            <span className="ex2-hint">{item.kind === 'CHOICE' && <><kbd>1</kbd>–<kbd>{item.options!.length}</kbd> tanlash, </>}<kbd>Enter</kbd> {instant ? 'tekshirish' : last ? 'tugatish' : 'keyingi savol'}</span>
             <button className="ex2-go" disabled={!answer || busy} onClick={submit}>{busy ? '…' : instant ? 'Tekshirish' : last ? 'Tugatish' : 'Keyingi'}</button>
           </>
         )}
@@ -1210,12 +1213,21 @@ export function ExamPage() {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<{ ref: string; answer: string }[]>([]);
   const [result, setResult] = useState<LearnExamResult | null>(null);
+  const [started, setStarted] = useState(false);
+  const [askExit, setAskExit] = useState(false);
+  const [level, setLevel] = useState('');
+
+  useEffect(() => {
+    learnApi.overview().then((o) => setLevel(o.level ?? '')).catch(() => undefined);
+  }, []);
 
   const start = () => {
     setQuestions(null);
     setIndex(0);
     setAnswers([]);
     setResult(null);
+    setStarted(false);
+    setAskExit(false);
     setError('');
     learnApi
       .exam()
@@ -1267,6 +1279,38 @@ export function ExamPage() {
     );
   }
 
+  const sections = examSections(questions);
+  const title = level ? `${level} daraja imtihoni` : 'Daraja imtihoni';
+
+  if (!started) {
+    return (
+      <div className="xm xm-intro-wrap">
+        <section className="xm-intro">
+          <button className="xm-exit" onClick={exit} aria-label="Darslarga qaytish">←</button>
+          <span className="xm-level">{level || '—'}</span>
+          <h1>{title}</h1>
+          <p className="xm-lead">{questions.length} ta savol, to'rt yo'nalish. Javoblar oxirida birdaniga tekshiriladi.</p>
+          <ol className="xm-plan">
+            {sections.map((s, i) => (
+              <li key={s.skill} style={{ ['--tone' as string]: SKILL_META[s.skill].tone }}>
+                <span className="xm-plan-n">{i + 1}</span>
+                <span className="xm-plan-ico" aria-hidden="true">{SKILL_META[s.skill].icon}</span>
+                <b>{SKILL_META[s.skill].label}</b>
+                <small>{s.to - s.from} ta savol</small>
+              </li>
+            ))}
+          </ol>
+          <ul className="xm-rules">
+            <li><b>70%</b> umumiy natija kerak</li>
+            <li><b>50%</b> har bir yo'nalishda kamida</li>
+            <li><b>1 marta</b> javob beriladi, orqaga qaytilmaydi</li>
+          </ul>
+          <button className="xm-start" onClick={() => { setStarted(true); window.scrollTo({ top: 0 }); }}>Imtihonni boshlash</button>
+        </section>
+      </div>
+    );
+  }
+
   const q = questions[index];
   const finish = async (all: { ref: string; answer: string }[]) => {
     try {
@@ -1279,23 +1323,158 @@ export function ExamPage() {
   const next = (answer: string) => {
     const all = [...answers, { ref: q.ref, answer }];
     setAnswers(all);
-    if (index + 1 < questions.length) setIndex(index + 1);
-    else finish(all);
+    if (index + 1 < questions.length) {
+      setIndex(index + 1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else finish(all);
+  };
+
+  // Questions that share one passage / recording come in a row: show "question k of n for this text".
+  const same = (i: number) => questions[i] && questions[i].passage === q.passage && questions[i].audioText === q.audioText;
+  let first = index;
+  while (first > 0 && same(first - 1)) first--;
+  let end = index + 1;
+  while (end < questions.length && same(end)) end++;
+  const hasCtx = !!(q.passage || q.audioText);
+
+  return (
+    <div className="xm">
+      <header className="xm-head">
+        <button className="xm-exit" onClick={() => setAskExit(true)} aria-label="Imtihondan chiqish">✕</button>
+        <div className="xm-title">
+          <small>{title}</small>
+          <b>{SKILL_META[q.skill].icon} {SKILL_META[q.skill].label}</b>
+        </div>
+        <div className="xm-count" aria-label={`${index + 1}-savol, jami ${questions.length}`}>
+          <b>{index + 1}</b>
+          <span>/ {questions.length}</span>
+        </div>
+      </header>
+
+      <nav className="xm-track" aria-label="Imtihon bo'limlari">
+        {sections.map((s) => {
+          const done = Math.max(0, Math.min(index, s.to) - s.from);
+          const state = index >= s.to ? 'done' : index >= s.from ? 'now' : '';
+          return (
+            <div key={s.skill} className={`xm-sec ${state}`} style={{ ['--tone' as string]: SKILL_META[s.skill].tone }}>
+              <span className="xm-sec-name">
+                <span aria-hidden="true">{state === 'done' ? '✓' : SKILL_META[s.skill].icon}</span>
+                <em>{SKILL_META[s.skill].label}</em>
+                <small>{done}/{s.to - s.from}</small>
+              </span>
+              <i><b style={{ width: `${(done / (s.to - s.from)) * 100}%` }} /></i>
+            </div>
+          );
+        })}
+      </nav>
+
+      <div className={`xm-body ${hasCtx ? 'has-ctx' : ''}`}>
+        {hasCtx && (
+          <aside className="xm-ctx" key={first}>
+            <div className="xm-ctx-head">
+              <b>{q.audioText ? 'Audio' : 'Matn'}</b>
+              {end - first > 1 && <small>shu {q.audioText ? 'audio' : 'matn'} bo'yicha {index - first + 1}-savol / {end - first}</small>}
+            </div>
+            {q.passage && (
+              <div className="xm-text">
+                {q.passage.split(/\n\s*\n/).map((para, i) => <p key={i}>{para}</p>)}
+              </div>
+            )}
+            {q.audioText && <ExamAudio text={q.audioText} />}
+          </aside>
+        )}
+        <ExerciseCard key={q.ref} item={q} hideContext last={index + 1 === questions.length} onDone={next} />
+      </div>
+
+      {askExit && createPortal(
+        <div className="xm-modal" role="dialog" aria-modal="true" aria-labelledby="xm-modal-t" onClick={() => setAskExit(false)}>
+          <div className="xm-modal-card" onClick={(e) => e.stopPropagation()}>
+            <h3 id="xm-modal-t">Imtihondan chiqasizmi?</h3>
+            <p>{answers.length} ta javobingiz saqlanmaydi, keyingi safar imtihon boshidan boshlanadi.</p>
+            <div className="xm-modal-actions">
+              <button className="xm-start" onClick={() => setAskExit(false)} autoFocus>Davom etish</button>
+              <button className="xm-leave" onClick={exit}>Chiqish</button>
+            </div>
+          </div>
+        </div>,
+        document.body,
+      )}
+    </div>
+  );
+}
+
+/** Consecutive runs of one skill, in the order the exam asks them. */
+function examSections(questions: LearnExamQuestion[]): { skill: Skill; from: number; to: number }[] {
+  const out: { skill: Skill; from: number; to: number }[] = [];
+  questions.forEach((q, i) => {
+    const last = out[out.length - 1];
+    if (last && last.skill === q.skill) last.to = i + 1;
+    else out.push({ skill: q.skill, from: i, to: i + 1 });
+  });
+  return out;
+}
+
+// Fixed bar heights for the waveform (percent), so it looks the same on every render.
+const WAVE_BARS = [34, 58, 42, 76, 50, 90, 64, 40, 72, 56, 84, 46, 68, 38, 80, 60, 44, 70, 52, 88, 62, 36, 74, 48, 66, 40, 58, 32];
+
+function ExamAudio({ text }: { text: string }) {
+  const [slow, setSlow] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [plays, setPlays] = useState(0);
+  const run = useRef(0);
+
+  // A new recording (or leaving the page) stops whatever is still being read.
+  useEffect(() => {
+    setPlaying(false);
+    setPlays(0);
+    return () => {
+      run.current++;
+      stopSpeaking();
+    };
+  }, [text]);
+
+  const toggle = () => {
+    if (playing) {
+      run.current++;
+      stopSpeaking();
+      setPlaying(false);
+      return;
+    }
+    const id = ++run.current;
+    const done = () => {
+      if (run.current === id) setPlaying(false);
+    };
+    setPlaying(true);
+    setPlays((n) => n + 1);
+    speakEnglish(text, slow, done);
+    // Some browsers never fire onend (no voices installed): give up after a generous reading time.
+    const words = text.trim().split(/\s+/).length;
+    window.setTimeout(done, ((words / (slow ? 1.5 : 2.4)) + 4) * 1000);
   };
 
   return (
-    <>
-      <header className="qx-top">
-        <button className="gp-back" onClick={exit} aria-label="Orqaga">←</button>
-        <div className="qx-title">
-          <small>{SKILL_META[q.skill].icon} {SKILL_META[q.skill].label}</small>
-          <b>Daraja imtihoni</b>
+    <div className={`xm-audio ${playing ? 'playing' : ''}`}>
+      <div className="xm-audio-main">
+        <button className="xm-play" onClick={toggle} aria-label={playing ? "To'xtatish" : 'Tinglash'}>
+          <span aria-hidden="true" className={playing ? 'stop' : 'tri'} />
+        </button>
+        <div className="xm-wave" aria-hidden="true">
+          {WAVE_BARS.map((h, i) => (
+            <i key={i} style={{ height: `${h}%`, animationDelay: `${(i % 7) * -0.13}s` }} />
+          ))}
         </div>
-        <div className="qx-pills"><span className="qx-pill">{index + 1} / {questions.length}</span></div>
-      </header>
-      <Steps total={questions.length} index={index} />
-      <ExerciseCard key={q.ref} item={q} last={index + 1 === questions.length} onDone={next} />
-    </>
+      </div>
+      <div className="xm-audio-foot">
+        <span className="xm-audio-state">
+          {playing ? "O'qilmoqda…" : plays === 0 ? 'Tinglash uchun bosing' : `${plays} marta tinglandi`}
+        </span>
+        <div className="xm-speed" role="radiogroup" aria-label="Tezlik">
+          <button role="radio" aria-checked={!slow} className={!slow ? 'on' : ''} onClick={() => setSlow(false)} disabled={playing}>1×</button>
+          <button role="radio" aria-checked={slow} className={slow ? 'on' : ''} onClick={() => setSlow(true)} disabled={playing}>0.6×</button>
+        </div>
+      </div>
+      <p className="xm-audio-tip">Matn ko'rsatilmaydi: savolga eshitganingiz bo'yicha javob bering. Kerak bo'lsa qayta tinglang.</p>
+    </div>
   );
 }
 
