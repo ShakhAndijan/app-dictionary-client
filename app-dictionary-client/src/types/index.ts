@@ -8,6 +8,8 @@ export interface User {
   role?: 'USER' | 'ADMIN';
   /** Chosen study modules: words, ielts, frontend. */
   modules?: string[];
+  /** Daily goals per study module, e.g. {"course.GRAMMAR": 3, "frontend.labs": 10}; 0 switches one off. */
+  studyGoals?: Record<string, number>;
 }
 
 export interface Word {

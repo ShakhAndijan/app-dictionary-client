@@ -1,13 +1,12 @@
 import React, { useCallback, useState } from 'react';
 import { Alert, AppState, Linking, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import ScreenContainer from '../../components/ScreenContainer';
 import Card from '../../components/Card';
 import Button from '../../components/Button';
-import { useAuth } from '../../context/AuthContext';
+import DailyGoals from '../../components/DailyGoals';
 import { colors, themed } from '../../theme/colors';
-import { extractErrorMessage } from '../../utils/errors';
 import {
   DEFAULT_REMINDER_SETTINGS,
   ReminderSettings,
@@ -19,16 +18,14 @@ import {
   syncReminders,
 } from '../../services/reminders';
 
-const GOAL_OPTIONS = [5, 10, 15, 20, 30];
 const MINUTE_STEP = 5;
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export default function ReminderSettingsScreen() {
-  const { user, updateProfile } = useAuth();
+  const navigation = useNavigation();
   const [settings, setSettings] = useState<ReminderSettings>(DEFAULT_REMINDER_SETTINGS);
   const [permissionGranted, setPermissionGranted] = useState(true);
-  const [savingGoal, setSavingGoal] = useState(false);
 
   const refresh = useCallback(async () => {
     const [saved, permission] = await Promise.all([loadReminderSettings(), getReminderPermission()]);
@@ -78,19 +75,6 @@ export default function ReminderSettingsScreen() {
     await persist({ ...settings, enabled: true });
   };
 
-  const changeGoal = async (goal: number) => {
-    if (goal === user?.dailyGoal || savingGoal) return;
-    setSavingGoal(true);
-    try {
-      await updateProfile({ dailyGoal: goal });
-      await syncReminders();
-    } catch (e) {
-      Alert.alert('Xatolik', extractErrorMessage(e, "Maqsadni saqlab bo'lmadi"));
-    } finally {
-      setSavingGoal(false);
-    }
-  };
-
   const shiftHour = (delta: number) => persist({ ...settings, hour: (settings.hour + delta + 24) % 24 });
   const shiftMinute = (delta: number) =>
     persist({ ...settings, minute: (settings.minute + delta * MINUTE_STEP + 60) % 60 });
@@ -100,25 +84,9 @@ export default function ReminderSettingsScreen() {
     Alert.alert('Yuborildi', "5 soniyadan keyin sinov bildirishnomasi keladi. Ilovani yopib qo'yishingiz mumkin.");
   };
 
-  const goal = user?.dailyGoal ?? 10;
-
   return (
     <ScreenContainer>
-      <Text style={styles.sectionTitle}>Kunlik maqsad</Text>
-      <Card style={styles.card}>
-        <Text style={styles.cardText}>Kuniga nechta turli so'zni mashq qilmoqchisiz?</Text>
-        <View style={styles.goalRow}>
-          {GOAL_OPTIONS.map((g) => (
-            <Pressable
-              key={g}
-              onPress={() => changeGoal(g)}
-              style={[styles.goalChip, goal === g && styles.goalChipActive]}
-            >
-              <Text style={[styles.goalChipText, goal === g && styles.goalChipTextActive]}>{g}</Text>
-            </Pressable>
-          ))}
-        </View>
-      </Card>
+      <DailyGoals onAddDirection={() => navigation.navigate('Directions' as never)} />
 
       <Text style={styles.sectionTitle}>Eslatma</Text>
       <Card style={styles.card}>
@@ -201,11 +169,6 @@ const styles = themed(() => StyleSheet.create({
   card: { marginBottom: 16 },
   cardTitle: { fontSize: 15, fontWeight: '700', color: colors.text },
   cardText: { fontSize: 13, color: colors.textMuted, marginTop: 2 },
-  goalRow: { flexDirection: 'row', gap: 8, marginTop: 14 },
-  goalChip: { flex: 1, paddingVertical: 10, borderRadius: 12, alignItems: 'center', backgroundColor: colors.border },
-  goalChipActive: { backgroundColor: colors.primary },
-  goalChipText: { fontSize: 15, fontWeight: '700', color: colors.textMuted },
-  goalChipTextActive: { color: '#fff' },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   switchTextWrap: { flex: 1 },
   divider: { height: 1, backgroundColor: colors.border, marginVertical: 14 },

@@ -4,7 +4,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, themed } from '../../theme/colors';
 import { speakEnglish } from '../../services/speech';
 import { CheckResult, ItemKind } from '../../api/learnApi';
-import { SERIF } from './learnUi';
+import { Bar, SERIF } from './learnUi';
+import { diffSentence, DiffWord, SentenceDiff } from '../../utils/wordDiff';
 
 export interface ExerciseData {
   id: string;
@@ -46,6 +47,41 @@ function splitTask(item: ExerciseData): { task: string; text: string; note: stri
   const note = m[2].match(/^([\s\S]*\S)\s*\(([^()]*)\)\.?$/);
   const text = (note ? note[1] : m[2]).replace(/\s*->\s*/g, '\n→ ');
   return { task: m[1], text, note: note ? note[2] : '' };
+}
+
+/** How close a wrong sentence was: shown for motivation only, never sent or saved. */
+function AnswerDiff({ diff }: { diff: SentenceDiff }) {
+  const pct = Math.min(99, diff.percent);
+  const mood = pct >= 90 ? 'Juda yaqin!' : pct >= 70 ? 'Yaxshi urinish' : pct >= 40 ? "Yarmi to'g'ri" : "Yana bir urinib ko'ring";
+  const words = (list: DiffWord[], wrong: object) =>
+    list.map((w, i) => (
+      <Text key={i}>
+        {i > 0 ? ' ' : ''}
+        {w.ok ? w.text : <Text style={wrong}>{' ' + w.text + ' '}</Text>}
+      </Text>
+    ));
+  return (
+    <View style={styles.diff} accessibilityLabel={`${pct}% to'g'ri`}>
+      <View style={styles.diffHead}>
+        <View style={styles.diffPct}>
+          <Text style={styles.diffPctText}>{pct}%</Text>
+        </View>
+        <View style={{ flex: 1, gap: 5 }}>
+          <Text style={styles.diffMood}>{mood}</Text>
+          <Bar pct={pct} tone="#F59E0B" height={5} />
+        </View>
+      </View>
+      <View style={styles.diffRow}>
+        <Text style={styles.diffLabel}>Siz</Text>
+        <Text style={styles.diffText}>{words(diff.user, styles.diffBad)}</Text>
+      </View>
+      <View style={styles.diffRow}>
+        <Text style={styles.diffLabel}>To'g'ri</Text>
+        <Text style={styles.diffText}>{words(diff.right, styles.diffGood)}</Text>
+      </View>
+      <Text style={styles.diffNote}>Hisobga faqat to'liq to'g'ri gap o'tadi</Text>
+    </View>
+  );
 }
 
 /** Reading text and listening audio shown above the question. */
@@ -115,6 +151,10 @@ export default function ExerciseView({ item, last, instant, onDone, onChecked }:
   const shown = task ? task.text : item.prompt;
   const parts = item.kind === 'CHOICE' || item.kind === 'FILL' ? shown.split('___') : null;
   const hasBlank = !!parts && parts.length > 1;
+  const diff =
+    feedback && !feedback.correct && (item.kind === 'FILL' || item.kind === 'ORDER') && feedback.answer.trim().split(/s+/).length >= 2
+      ? diffSentence(answer, feedback.answer)
+      : null;
   const slotColor = locked ? (feedback!.correct ? colors.secondary : colors.danger) : colors.primary;
 
   return (
@@ -239,6 +279,7 @@ export default function ExerciseView({ item, last, instant, onDone, onChecked }:
           </>
         )}
 
+        {diff ? <AnswerDiff diff={diff} /> : null}
         {error ? <Text style={styles.error}>{error}</Text> : null}
       </ScrollView>
 
@@ -248,7 +289,7 @@ export default function ExerciseView({ item, last, instant, onDone, onChecked }:
             <Ionicons name={feedback.correct ? 'checkmark-circle' : 'close-circle'} size={26} color={feedback.correct ? colors.secondary : colors.danger} />
             <Text style={[styles.dockTitle, { color: feedback.correct ? colors.greenText : colors.danger }]}>{feedback.correct ? "To'g'ri!" : "Noto'g'ri"}</Text>
           </View>
-          {!feedback.correct && <Text style={styles.dockText}>To'g'ri javob: {feedback.answer}</Text>}
+          {!feedback.correct && !diff && <Text style={styles.dockText}>To'g'ri javob: {feedback.answer}</Text>}
           {feedback.explain ? <Text style={styles.dockText}>{feedback.explain}</Text> : null}
           <Pressable style={[styles.go, { backgroundColor: feedback.correct ? colors.secondary : colors.danger }]} onPress={() => onDone(answer)}>
             <Text style={styles.goText}>{last ? 'Natijani ko\'rish' : 'Davom etish'}</Text>
@@ -270,6 +311,17 @@ const styles = themed(() =>
     flex: { flex: 1, backgroundColor: colors.background },
     wrap: { padding: 20, paddingBottom: 24, gap: 12 },
     context: { gap: 12, marginBottom: 6 },
+    diff: { gap: 8, padding: 14, borderRadius: 16, borderWidth: 1, borderColor: '#F59E0B55', backgroundColor: colors.amberBg },
+    diffHead: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 2 },
+    diffPct: { width: 50, height: 50, borderRadius: 25, borderWidth: 4, borderColor: '#F59E0B', alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface },
+    diffPctText: { color: colors.text, fontSize: 14, fontWeight: '800' },
+    diffMood: { color: colors.text, fontSize: 15, fontWeight: '800' },
+    diffRow: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
+    diffLabel: { width: 50, color: colors.textMuted, fontSize: 12.5, fontWeight: '700', paddingTop: 3 },
+    diffText: { flex: 1, color: colors.text, fontSize: 16, fontWeight: '600', lineHeight: 25 },
+    diffBad: { backgroundColor: '#FACC1559', color: colors.text, fontWeight: '800' },
+    diffGood: { backgroundColor: colors.greenBg, color: colors.greenText, fontWeight: '800' },
+    diffNote: { color: colors.textMuted, fontSize: 12 },
     audioRow: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 18, padding: 14 },
     play: { width: 54, height: 54, borderRadius: 27, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
     audioTitle: { color: colors.text, fontSize: 16, fontWeight: '700' },

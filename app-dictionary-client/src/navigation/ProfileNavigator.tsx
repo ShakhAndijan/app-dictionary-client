@@ -39,7 +39,7 @@ export default function ProfileNavigator() {
       <Stack.Screen
         name="Reminders"
         component={ReminderSettingsScreen}
-        options={{ title: 'Eslatmalar va maqsad' }}
+        options={{ title: 'Maqsad va eslatma' }}
       />
       <Stack.Screen name="Achievements" component={AchievementsScreen} options={{ title: 'Yutuqlar' }} />
       <Stack.Screen name="WeeklyReport" component={WeeklyReportScreen} options={{ title: 'Haftalik hisobot' }} />
