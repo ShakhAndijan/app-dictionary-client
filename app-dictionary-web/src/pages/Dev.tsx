@@ -11,6 +11,8 @@ import {
   devApi,
   errorMessage,
   errorStatus,
+  GoalProgress,
+  goalsApi,
 } from '../api';
 import '../devModule.css';
 import { Button, Card, Notice, PageHeader, ProgressBar, Spinner } from '../ui';
@@ -360,6 +362,52 @@ function LevelPicker({ ov, onPick, onCancel }: { ov: DevOverview; onPick: (l: De
   );
 }
 
+/* ------------------------------------------------------------------ today goals */
+
+const GOAL_LABEL: Record<string, { title: string; unit: string }> = {
+  "frontend.lessons": { title: "Darslar", unit: "dars" },
+  "frontend.labs": { title: "Laboratoriya", unit: "lab" },
+};
+
+function DevGoals({ goals, onEdit }: { goals: GoalProgress[]; onEdit: () => void }) {
+  const on = goals.filter((g) => g.target > 0 && GOAL_LABEL[g.key]);
+  const all = on.length > 0 && on.every((g) => g.done >= g.target);
+  return (
+    <section className={`dv-goals rise ${all ? "done" : ""}`} aria-label="Bugungi maqsad">
+      <div className="dv-goals-head">
+        <b>{all ? "✓ Bugungi maqsad bajarildi" : "Bugungi maqsad"}</b>
+        <button className="dv-goals-edit" onClick={onEdit}>
+          {on.length ? "O'zgartirish" : "Maqsad qo'yish"}
+        </button>
+      </div>
+      {on.length === 0 ? (
+        <p className="dv-goals-empty">Frontend uchun kunlik maqsad o'chiq.</p>
+      ) : (
+        <div className="dv-goals-list">
+          {on.map((g) => {
+            const meta = GOAL_LABEL[g.key];
+            const pct = Math.min(100, (g.done / g.target) * 100);
+            return (
+              <div key={g.key} className={`dv-goal ${g.done >= g.target ? "hit" : ""}`}>
+                <div className="dv-goal-top">
+                  <span>{meta.title}</span>
+                  <b>
+                    {Math.min(g.done, 999)}
+                    <i>/{g.target} {meta.unit}</i>
+                  </b>
+                </div>
+                <span className="dv-goal-track">
+                  <span style={{ width: `${pct}%` }} />
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
 /* ------------------------------------------------------------------ home */
 
 export function DevPage() {
@@ -367,8 +415,10 @@ export function DevPage() {
   const [ov, setOv] = useState<DevOverview | null>(null);
   const [error, setError] = useState('');
   const [picking, setPicking] = useState(false);
+  const [goals, setGoals] = useState<GoalProgress[]>([]);
 
   useEffect(() => {
+    goalsApi.today().then((g) => setGoals(g.filter((x) => x.key.startsWith("frontend.")))).catch(() => undefined);
     devApi.overview().then(setOv).catch((e) => setError(errorMessage(e, "Kursni yuklab bo'lmadi")));
   }, []);
 
@@ -411,6 +461,7 @@ export function DevPage() {
         )}
       </header>
       {error && <Notice>{error}</Notice>}
+      {ready && <DevGoals goals={goals} onEdit={() => navigate("/profile/settings")} />}
 
       {!ready ? (
         <Card className="dv-soon rise">

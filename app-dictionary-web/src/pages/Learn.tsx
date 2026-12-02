@@ -17,6 +17,7 @@ import {
 } from '../api';
 import { Button, Card, Notice, PageHeader, ProgressBar, Spinner } from '../ui';
 import { requestProgressCheck, shuffleLesson, speakEnglish } from '../util';
+import { diffSentence, DiffWord, SentenceDiff } from '../wordDiff';
 import { GameResult } from './StudyGames';
 import { useAuth } from '../auth';
 import Theory, { parseTheory } from './Theory';
@@ -441,6 +442,36 @@ function splitTask(item: Exercise): { task: string; text: string; note: string }
   return { task: m[1], text, note: note ? note[2] : '' };
 }
 
+function AnswerDiff({ diff }: { diff: SentenceDiff }) {
+  // A wrong answer never shows 100, even if only punctuation differed.
+  const pct = Math.min(99, diff.percent);
+  const mood = pct >= 90 ? 'Juda yaqin!' : pct >= 70 ? 'Yaxshi urinish' : pct >= 40 ? "Yarmi to'g'ri" : "Yana bir urinib ko'ring";
+  const words = (list: DiffWord[]) =>
+    list.map((w, i) => (
+      <span key={i}>
+        {i > 0 && ' '}
+        {w.ok ? w.text : <mark>{w.text}</mark>}
+      </span>
+    ));
+  return (
+    <div className="adf" style={{ ['--p' as string]: `${pct}%` }}>
+      <div className="adf-head">
+        <span className="adf-ring" role="img" aria-label={`${pct}% to'g'ri`}>
+          <b>{pct}%</b>
+        </span>
+        <b className="adf-mood">{mood}</b>
+        <small className="adf-note">faqat to'liq to'g'ri gap hisoblanadi</small>
+      </div>
+      <dl className="adf-rows">
+        <dt>Siz</dt>
+        <dd className="you">{words(diff.user)}</dd>
+        <dt>To'g'ri</dt>
+        <dd className="right">{words(diff.right)}</dd>
+      </dl>
+    </div>
+  );
+}
+
 export function ExerciseCard({ item, instant, last, onDone, onChecked }: {
   item: Exercise;
   /** Returns feedback right away (lessons). Without it (exam) the answer is only collected. */
@@ -507,6 +538,11 @@ export function ExerciseCard({ item, instant, last, onDone, onChecked }: {
   const blank = item.kind === 'CHOICE' || item.kind === 'FILL' ? shown.split('___') : null;
   const showBlank = blank && blank.length > 1;
   const slotState = feedback ? (feedback.correct ? 'good' : 'bad') : value ? 'filled' : '';
+  // How close a wrong sentence was: shown for motivation only, never sent or saved.
+  const diff =
+    feedback && !feedback.correct && (item.kind === 'FILL' || item.kind === 'ORDER') && feedback.answer.trim().split(/\s+/).length >= 2
+      ? diffSentence(answer, feedback.answer)
+      : null;
 
   return (
     <section className={`ex2 ${feedback ? (feedback.correct ? 'good' : 'bad') : ''}`}>
@@ -598,13 +634,15 @@ export function ExerciseCard({ item, instant, last, onDone, onChecked }: {
 
       {error && <Notice>{error}</Notice>}
 
+      {diff && <AnswerDiff diff={diff} />}
+
       <div className={`ex2-bar ${feedback ? (feedback.correct ? 'good' : 'bad') : ''}`}>
         {feedback ? (
           <>
             <span className="ex2-bar-ico">{feedback.correct ? '✓' : '✕'}</span>
             <div className="ex2-bar-text">
               <b>{feedback.correct ? "To'g'ri!" : "Noto'g'ri"}</b>
-              {!feedback.correct && <span className="ex2-bar-answer">To'g'ri javob: <em>{feedback.answer}</em></span>}
+              {!feedback.correct && !diff && <span className="ex2-bar-answer">To'g'ri javob: <em>{feedback.answer}</em></span>}
               {feedback.explain && <span className="ex2-bar-explain">{feedback.explain}</span>}
             </div>
             <button className="ex2-go" onClick={() => onDone(answer)}>{last ? 'Natija' : 'Davom etish'} →</button>
