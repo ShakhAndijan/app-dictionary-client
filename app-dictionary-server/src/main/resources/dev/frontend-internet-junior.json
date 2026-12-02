@@ -1393,7 +1393,7 @@
    {
     "id": "2",
     "kind": "FILL",
-    "prompt": "Shu manzilda pathname qaysi? (masalan /abc ko'rinishida yozing)",
+    "prompt": "https://shop.example.com:8443/cart?id=7#total manzilida pathname qaysi? (masalan /abc ko'rinishida yozing)",
     "answer": "/cart",
     "explain": "Pathname (yo'l) — porttan keyingi yo'l: /cart.",
     "alsoAccept": [
@@ -1403,14 +1403,14 @@
    {
     "id": "3",
     "kind": "FILL",
-    "prompt": "Shu manzilda hostname nima?",
+    "prompt": "https://shop.example.com:8443/cart?id=7#total manzilida hostname nima?",
     "answer": "shop.example.com",
     "explain": "Hostname (xost nomi) — protokoldan keyingi domen qismi."
    },
    {
     "id": "4",
     "kind": "CHOICE",
-    "prompt": "Shu manzilda query qismi qaysi?",
+    "prompt": "https://shop.example.com:8443/cart?id=7#total manzilida query qismi qaysi?",
     "options": [
      "?id=7",
      "#total",

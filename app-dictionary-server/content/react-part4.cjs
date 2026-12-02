@@ -249,7 +249,7 @@ module.exports = ({ lesson, ch, fill, order }) => {
     practice: [{ title: 'Yakuniy loyiha', text: "Router, context+reducer, ma'lumot yuklash va error boundary li kichik ilova yozing." }, { title: 'O\'z so\'zingiz bilan', text: "«Nega key kerak» va «qachon effekt kerak emas» savollariga og'zaki javob bering." }],
     items: [
       ch('Konsol (bir bosish, n=0)?', '0 0', ['1 2', '0 1', '1 1'], "n — snapshot.", 'setN(n + 1);\nconsole.log(n);\nsetN((v) => v + 1);\nconsole.log(n);'),
-      ch('Yuqoridagi koddan keyin ekranda?', '2', ['1', '0', '3'], "1 qo'yiladi, keyin updater +1."),
+      ch('Bir bosishdan keyin ekranda n nechchi (n=0 edi)?', '2', ['1', '0', '3'], "1 qo'yiladi, keyin updater +1.", 'setN(n + 1);\nsetN((v) => v + 1);'),
       ch('`<List key={filter} />` — filter o\'zgarsa?', "List qayta mount bo'ladi", ["List faqat qayta render", "List o'zgarmay qoladi", "key e'tiborsiz qoladi"], "State tozalanadi."),
       ch('`useEffect(() => setTotal(a + b), [a, b])` o\'rniga?', 'const total = a + b', ['useMemo(setTotal, [])', 'useRef(a + b)', 'useLayoutEffect'], "Effekt kerak emas."),
       ch('Qaysi biri state bo\'lishi shart?', "Input ga yozilgan matn", ["Ikki propning yig'indisi", "Ro'yxatning uzunligi", "Taymerning id raqami"], "Boshqalari hosila yoki ref."),

@@ -255,7 +255,7 @@ module.exports = ({ lesson, ch, fill, order }) => {
     ],
     items: [
       ch("'<b>x</b><b>y</b>'.match(/<b>.*<\\/b>/)[0] natijasi?", "'<b>x</b><b>y</b>'", ["'<b>x</b>'", "'<b>'", "null"], "Greedy .* eng uzun moslikni oladi.", "console.log('<b>x</b><b>y</b>'.match(/<b>.*<\\/b>/)[0]);"),
-      ch("Xuddi shu satrda /<b>.*?<\\/b>/ natijasi?", "'<b>x</b>'", ["'<b>x</b><b>y</b>'", "'<b>y</b>'", "null"], "Lazy .*? eng qisqa moslikni oladi."),
+      ch("'<b>x</b><b>y</b>'.match(/<b>.*?<\\/b>/)[0] natijasi?", "'<b>x</b>'", ["'<b>x</b><b>y</b>'", "'<b>y</b>'", "null"], "Lazy .*? eng qisqa moslikni oladi."),
       ch("'a1b22'.replace(/\\d/g, '#') natijasi?", "'a#b##'", ["'a#b#'", "'a#b22'", "'a1b22'"], "g flagi barcha raqamlarni, har birini alohida almashtiradi."),
       ch("'a1b22'.replace(/\\d+/g, '#') natijasi?", "'a#b#'", ["'a#b##'", "'a1b#'", "'a#b22'"], "\\d+ ketma-ket raqamlarni bitta moslik sifatida oladi."),
       ch("Natija?", "true, false", ["true, true", "false, false", "false, true"], "g flagli regexp lastIndex ni saqlaydi: ikkinchi test() oldingi joydan davom etadi.", "const re = /a/g;\nconsole.log(re.test('aa'), re.test('a'));"),

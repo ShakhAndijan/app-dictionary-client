@@ -205,7 +205,7 @@
    {
     "id": "2",
     "kind": "CHOICE",
-    "prompt": "Shu holatda ulanish allaqachon ochiq (qayta ishlatilyapti). Keyingi so'rovning birinchi bayti taxminan qachon?",
+    "prompt": "RTT 150 ms, TCP + TLS ulanish allaqachon ochiq (qayta ishlatilyapti). Keyingi so'rovning birinchi bayti taxminan qachon?",
     "options": [
      "150 ms",
      "600 ms",

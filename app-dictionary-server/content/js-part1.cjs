@@ -271,7 +271,7 @@ module.exports = ({ lesson, ch, fill, order }) => {
       fill("f.length qiymati? (raqam)", '1', "length — birinchi default parametrdan oldingi parametrlar soni (rest ham sanalmaydi).", null, "function f(a, b = 2, c) {}\nconsole.log(f.length);"),
       ch("g() ni ikki marta chaqirsak natija?", "1 va 1", ["1 va 2", "2 va 2", "1 va undefined"], "Default qiymat har chaqiruvda yangi massiv yaratadi.", "function g(list = []) { list.push(1); return list.length; }\nconsole.log(g(), g());"),
       ch("Nima bo'ladi?", "TypeError: sayHi is not a function", ["'salom' chiqadi", "ReferenceError", "undefined chiqadi"], "var sayHi hoisting da undefined bo'ladi, funksiya esa hali berilmagan.", "sayHi();\nvar sayHi = function () { console.log('salom'); };"),
-      ch("Xuddi shunday, lekin function sayHi() {} e'lon bilan bo'lsa?", "Ishlaydi", ["TypeError", "ReferenceError", "undefined"], "Declaration to'liq (nomi va tanasi bilan) ko'tariladi."),
+      ch("Nima bo'ladi?", "Ishlaydi", ["TypeError", "ReferenceError", "undefined"], "Declaration to'liq (nomi va tanasi bilan) ko'tariladi.", "sayHi();\nfunction sayHi() { console.log('salom'); }"),
       ch("Arrow function ichida arguments nima?", "Tashqi funksiyaning arguments i (yoki ReferenceError)", ["Arrow ning o'z argumentlari", "Bo'sh massiv", "undefined"], "Arrow funksiyada o'z arguments obyekti yo'q, tashqi scope dan olinadi.", "function outer() {\n  const f = () => arguments[0];\n  return f(99);\n}\nconsole.log(outer(1));"),
       fill("outer(1) natijasi? (raqam)", '1', "Arrow o'zining 99 ini emas, outer ning arguments[0] ni (1) ko'radi.", null),
       ch("const f = () => {}; f.name nima?", "'f'", ["''", "'anonymous'", "undefined"], "Dvigatel o'zgaruvchi nomidan funksiya nomini aniqlaydi."),

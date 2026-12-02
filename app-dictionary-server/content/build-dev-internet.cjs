@@ -146,9 +146,9 @@ lesson({
   practice: [{ title: 'URL klassini sinang', text: "Brauzer konsolida (F12 → Console) o'zingiz yoqtirgan URL ni qismlarga ajrating.", cmd: "new URL('https://shop.example.com:8443/cart?id=7#total')" }],
   items: [
     fill("https://shop.example.com:8443/cart?id=7#total manzilida port raqami nechta?", '8443', "Port — domendan keyin ikki nuqtadan keyingi raqam."),
-    fill("Shu manzilda pathname qaysi? (masalan /abc ko'rinishida yozing)", '/cart', "Pathname — porttan keyingi yo'l: /cart.", ['/cart']),
-    fill("Shu manzilda hostname nima?", 'shop.example.com', "Hostname — protokoldan keyingi domen qismi."),
-    ch("Shu manzilda query qismi qaysi?", '?id=7', ['#total', '/cart', ':8443'], "Query ? bilan boshlanadi."),
+    fill("https://shop.example.com:8443/cart?id=7#total manzilida pathname qaysi? (masalan /abc ko'rinishida yozing)", '/cart', "Pathname — porttan keyingi yo'l: /cart.", ['/cart']),
+    fill("https://shop.example.com:8443/cart?id=7#total manzilida hostname nima?", 'shop.example.com', "Hostname — protokoldan keyingi domen qismi."),
+    ch("https://shop.example.com:8443/cart?id=7#total manzilida query qismi qaysi?", '?id=7', ['#total', '/cart', ':8443'], "Query ? bilan boshlanadi."),
     ch("Qaysi qism serverga yuborilmaydi?", "Fragment (#total)", ['Query (?id=7)', 'Pathname (/cart)', 'Hostname'], "Fragment faqat brauzerda ishlaydi."),
     ch("https://example.com manzilida port ko'rsatilmagan. Qaysi port ishlatiladi?", '443', ['80', '3000', '8080'], "HTTPS uchun brauzer avtomatik 443 ni ishlatadi."),
     ch("new URL('https://a.com/x?q=1').searchParams.get('q') nima qaytaradi?", "'1'", ["'q'", "'a.com'", 'undefined'], "searchParams query parametrlarini o'qiydi."),

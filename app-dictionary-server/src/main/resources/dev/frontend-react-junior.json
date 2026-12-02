@@ -1040,7 +1040,7 @@
      "bullets": [
       "`<Button {...props} />` — barcha props ni uzatish.",
       "`key` va `ref` oddiy prop sifatida komponentga kelmaydi (React 18).",
-      "Qiymatsiz atribut `true` degani: `<input disabled (o'chirilgan) />`.",
+      "Qiymatsiz atribut `true` degani: `<input disabled />`.",
       "Komponent ichida komponent E'LON QILINMAYDI: har renderda yangi tur bo'lib, state yo'qoladi."
      ]
     },
@@ -13577,7 +13577,7 @@
    {
     "id": "2",
     "kind": "CHOICE",
-    "prompt": "Yuqoridagi koddan keyin ekranda?",
+    "prompt": "Bir bosishdan keyin ekranda n nechchi (n=0 edi)?",
     "options": [
      "2",
      "1",
@@ -13585,7 +13585,8 @@
      "3"
     ],
     "answer": "2",
-    "explain": "1 qo'yiladi, keyin updater +1."
+    "explain": "1 qo'yiladi, keyin updater +1.",
+    "passage": "setN(n + 1);\nsetN((v) => v + 1);"
    },
    {
     "id": "3",

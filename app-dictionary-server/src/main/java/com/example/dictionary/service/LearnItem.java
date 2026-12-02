@@ -45,6 +45,37 @@ public record LearnItem(String id, String kind, String prompt, List<String> opti
         return t.replaceAll("[.!?]+$", "").trim();
     }
 
+    /**
+     * Forms that mean the same sentence: commas dropped, contractions spelled out ("aren't" = "are not"),
+     * "please" at either end, and a simple time phrase at either end ("Today we cook" = "We cook today").
+     */
+    static String loose(String normalized) {
+        // The time phrase is moved first, while commas still show where a second clause starts.
+        String t = expandContractions(TimePlacement.timeLast(normalized).replaceAll("[,;]", " ").replaceAll("\\s+", " ").trim());
+        if (t.startsWith("please ")) t = t.substring("please ".length()) + " please";
+        return t;
+    }
+
+    private static final java.util.regex.Pattern IS_CONTRACTION = java.util.regex.Pattern.compile(
+            "\\b(he|she|it|that|there|what|where|who|how|here)'s\\b");
+
+    /** "I'm" → "i am", "can't" → "can not". 'd is spelled out only before like/love/prefer/rather, where it is surely "would". */
+    static String expandContractions(String t) {
+        return IS_CONTRACTION.matcher(t
+                        .replaceAll("\\bcan't\\b|\\bcannot\\b", "can not")
+                        .replaceAll("\\bwon't\\b", "will not")
+                        .replaceAll("\\bshan't\\b", "shall not")
+                        .replaceAll("\\blet's\\b", "let us")
+                        .replaceAll("'d (like|love|prefer|rather)\\b", " would $1")
+                        .replaceAll("n't\\b", " not")
+                        .replaceAll("'m\\b", " am")
+                        .replaceAll("'re\\b", " are")
+                        .replaceAll("'ll\\b", " will")
+                        .replaceAll("'ve\\b", " have"))
+                .replaceAll("$1 is")
+                .replaceAll("\\s+", " ").trim();
+    }
+
     public boolean matches(String given) {
         String g = normalize(given);
         if (g.isEmpty()) return false;
@@ -52,6 +83,10 @@ public record LearnItem(String id, String kind, String prompt, List<String> opti
         if (g.equals(normalize(answer))) return true;
         if (alsoAccept != null && alsoAccept.stream().anyMatch(a -> g.equals(normalize(a)))) return true;
         if (!"FILL".equals(kind)) return false;
+        // "Boil the water, please" / "Please boil the water": commas and where "please" stands do not change the meaning.
+        String loose = loose(g);
+        if (loose.equals(loose(normalize(answer)))) return true;
+        if (alsoAccept != null && alsoAccept.stream().anyMatch(a -> loose.equals(loose(normalize(a))))) return true;
         // Typed answers: spellings that are equally right when the task leaves the choice open.
         boolean gender = genderNeutralPrompt();
         boolean polarity = PolarityVariants.neutralPrompt(prompt);

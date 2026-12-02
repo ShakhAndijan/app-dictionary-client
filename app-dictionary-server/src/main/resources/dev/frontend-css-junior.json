@@ -2816,13 +2816,14 @@
    {
     "id": "5",
     "kind": "FILL",
-    "prompt": "Shu muammoni yechish uchun .wrap ga qanday display qiymati berasiz? (bitta so'z, defis bilan)",
+    "prompt": ".wrap ning balandligi 0 ga tushib qoldi: float bola hisobga olinmayapti. .wrap ga qanday display qiymati berasiz? (bitta so'z, defis bilan)",
     "answer": "flow-root",
     "explain": "display: flow-root yangi BFC yaratadi va float larni ota balandligiga qo'shadi.",
     "alsoAccept": [
      "flow-root",
      "flowroot"
-    ]
+    ],
+    "passage": "<div class=\"wrap\"><div class=\"col\"></div></div>\n\n.wrap { border: 1px solid; }\n.col  { float: left; height: 100px; }"
    },
    {
     "id": "6",
@@ -9053,7 +9054,7 @@
    {
     "id": "4",
     "kind": "CHOICE",
-    "prompt": "Yuqoridagini to'g'rilash?",
+    "prompt": "margin ishlashi uchun to'g'ri yozuv qaysi?",
     "options": [
      "margin: calc(var(--s) * 1px)",
      "margin: var(--s)px !important",
@@ -9061,7 +9062,8 @@
      "margin: \"var(--s)px\""
     ],
     "answer": "margin: calc(var(--s) * 1px)",
-    "explain": "var(--s)px yozib bo'lmaydi: calc bilan ko'paytiriladi."
+    "explain": "var(--s)px yozib bo'lmaydi: calc bilan ko'paytiriladi.",
+    "passage": ":root { --s: 16; }\n.box { margin: ???; }"
    },
    {
     "id": "5",

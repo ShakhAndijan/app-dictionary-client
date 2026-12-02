@@ -45,7 +45,7 @@ module.exports = ({ lesson, ch, fill, order }) => {
     ],
     items: [
       ch("RTT 150 ms. DNS keshda yo'q, TCP + TLS 1.3. Birinchi bayt kamida qachon keladi (server vaqti hisobsiz)?", "600 ms", ["150 ms", "300 ms", "450 ms"], "DNS, TCP, TLS va so'rov — 4 ta RTT: 4 × 150 = 600 ms."),
-      ch("Shu holatda ulanish allaqachon ochiq (qayta ishlatilyapti). Keyingi so'rovning birinchi bayti taxminan qachon?", "150 ms", ["600 ms", "450 ms", "0 ms"], "Faqat so'rov-javob: 1 RTT."),
+      ch("RTT 150 ms, TCP + TLS ulanish allaqachon ochiq (qayta ishlatilyapti). Keyingi so'rovning birinchi bayti taxminan qachon?", "150 ms", ["600 ms", "450 ms", "0 ms"], "Faqat so'rov-javob: 1 RTT."),
       ch("TCP handshake tartibi qaysi?", "SYN, SYN-ACK, ACK", ["ACK, SYN, SYN-ACK", "SYN, ACK, FIN-ACK", "HELLO, OK, DONE"], "Mijoz SYN, server SYN-ACK, mijoz ACK yuboradi."),
       ch("TCP da yo'ldagi bitta paket yo'qolsa nima bo'ladi?", "U qayta yuboriladi", ["Ulanish darhol uziladi", "Ma'lumot kamchil beriladi", "Barcha fayl boshidan ketadi"], "Faqat yo'qolgan qism qayta yuboriladi va tartib tiklanadi."),
       ch("Onlayn o'yindagi qahramon joylashuvi uchun UDP nega qulay?", "Eskirgan paketni kutib turmaydi", ["Paketlar hech qachon yo'qolmaydi", "Ma'lumot avtomatik shifrlanadi", "Tartib qat'iy saqlab beriladi"], "Yangi joylashuv eskisini almashtiradi, qayta yuborish faqat kechiktiradi."),

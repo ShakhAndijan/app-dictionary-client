@@ -114,7 +114,7 @@ module.exports = ({ lesson, ch, fill, order }) => {
       ch("Tugma qaysi rangda?", "Qizil", ["Ko'k", "Qora", "Rang yo'q"], "Element ichida --c qayta e'lon qilingan: lokal qiymat yutadi.", ':root { --c: blue; }\n.btn { color: var(--c); --c: red; }'),
       ch("p ning padding i necha?", "12px", ["0", "16px", "Yaroqsiz"], "--gap e'lon qilinmagan: fallback 12px.", 'p { padding: var(--gap, 12px); }'),
       ch("Quyidagi margin nima bo'ladi?", "Yaroqsiz: margin standart (0) bo'ladi", ["16px", "16 ta piksel", "Xato bilan sahifa buziladi"], "--s: 16 birliksiz: margin: 16 yaroqsiz.", ':root { --s: 16; }\n.box { margin: var(--s); }'),
-      ch("Yuqoridagini to'g'rilash?", "margin: calc(var(--s) * 1px)", ["margin: var(--s)px", "margin: var(--s) + px", "margin: '16px'"], "var(--s)px yozib bo'lmaydi: calc bilan ko'paytiriladi."),
+      ch("margin ishlashi uchun to'g'ri yozuv qaysi?", "margin: calc(var(--s) * 1px)", ["margin: var(--s)px", "margin: var(--s) + px", "margin: '16px'"], "var(--s)px yozib bo'lmaydi: calc bilan ko'paytiriladi.", ':root { --s: 16; }\n.box { margin: ???; }'),
       ch("Custom property meros bo'ladimi?", "Ha, standart bo'yicha", ["Yo'q", "Faqat :root da", "Faqat @property bilan"], "Ota ga berilgan avlodga o'tadi."),
       ch("@property ning asosiy foydasi nima?", "Turni bilish tufayli o'zgaruvchini animatsiya qilish mumkin", ["Fayl hajmini kamaytirish", "JS siz hisoblash", "Meros ni o'chirish"], "Oddiy custom property interpolatsiya qilinmaydi (matn deb qaraladi)."),
       ch("Element ichida --x e'lon qilingan. Tashqarida ishlatsak?", "Mavjud emas: faqat shu element va avlodlarida", ["Hamma joyda", "Faqat siblings da", "Faqat :root da"], "Scope — e'lon qilingan element va avlodlari."),

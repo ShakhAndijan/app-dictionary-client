@@ -3285,7 +3285,7 @@
    {
     "id": "5",
     "kind": "CHOICE",
-    "prompt": "Xuddi shunday, lekin function sayHi() {} e'lon bilan bo'lsa?",
+    "prompt": "Nima bo'ladi?",
     "options": [
      "Ishlaydi",
      "TypeError",
@@ -3293,7 +3293,8 @@
      "undefined"
     ],
     "answer": "Ishlaydi",
-    "explain": "Declaration to'liq (nomi va tanasi bilan) ko'tariladi."
+    "explain": "Declaration to'liq (nomi va tanasi bilan) ko'tariladi.",
+    "passage": "sayHi();\nfunction sayHi() { console.log('salom'); }"
    },
    {
     "id": "6",
@@ -5376,7 +5377,7 @@
    {
     "id": "3",
     "kind": "CHOICE",
-    "prompt": "Xuddi shu kodda var o'rniga let ishlatilsa?",
+    "prompt": "fns.map(f => f()) natijasi (let bilan)?",
     "options": [
      "[0, 1, 2]",
      "[3, 3, 3]",
@@ -5384,7 +5385,8 @@
      "[1, 2, 3]"
     ],
     "answer": "[0, 1, 2]",
-    "explain": "let har iteratsiyaga yangi bog'lanish yaratadi."
+    "explain": "let har iteratsiyaga yangi bog'lanish yaratadi.",
+    "passage": "const fns = [];\nfor (let i = 0; i < 3; i++) fns.push(() => i);\nconsole.log(fns.map(f => f()));"
    },
    {
     "id": "4",
@@ -13016,7 +13018,7 @@
    {
     "id": "7",
     "kind": "CHOICE",
-    "prompt": "Xuddi shu kodda return await o'rniga return yozilsa?",
+    "prompt": "Bu yerda await yo'q. Nima bo'ladi?",
     "options": [
      "Xato catch da ushlanmaydi, chaqiruvchiga rad etilgan promise ketadi",
      "Xato baribir shu funksiyadagi catch blokida ushlanib, 'ushlandi' matni qaytariladi",
@@ -13024,7 +13026,8 @@
      "return promise ni kutib, xato bo'lsa ham 'ok' qiymati bilan yakunlanib ketadi"
     ],
     "answer": "Xato catch da ushlanmaydi, chaqiruvchiga rad etilgan promise ketadi",
-    "explain": "return p promise (va'da obyekti) ni tashqariga uzatadi, catch uni 'ko'rmaydi'."
+    "explain": "return p promise (va'da obyekti) ni tashqariga uzatadi, catch uni 'ko'rmaydi'.",
+    "passage": "async function f() {\n  try {\n    return Promise.reject(new Error('x'));\n  } catch {\n    return 'ushlandi';\n  }\n}\nf().then(console.log);"
    },
    {
     "id": "8",
@@ -16764,7 +16767,7 @@
    {
     "id": "2",
     "kind": "CHOICE",
-    "prompt": "Xuddi shu satrda /<b>.*?<\\/b>/ natijasi?",
+    "prompt": "'<b>x</b><b>y</b>'.match(/<b>.*?<\\/b>/)[0] natijasi?",
     "options": [
      "'<b>x</b>'",
      "'<b>x</b><b>y</b>'",
