@@ -171,7 +171,7 @@ export function DevLabs({ lessonCode, title, labs, doneIds, onBack }: {
         <span className="dl-no" aria-hidden="true">{isDone ? '✓' : index + 1}</span>
         <div>
           <h3>{lab.title}</h3>
-          {isPage || isReact ? <TaskText text={lab.task} /> : <p>{lab.task}</p>}
+          {isPage || isReact || lab.task.includes('`') ? <TaskText text={lab.task} /> : <p>{lab.task}</p>}
         </div>
       </section>
 

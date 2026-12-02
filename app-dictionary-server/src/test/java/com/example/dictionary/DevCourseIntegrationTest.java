@@ -63,7 +63,7 @@ class DevCourseIntegrationTest {
                         .content("{\"level\":\"JUNIOR\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.level").value("JUNIOR"))
-                .andExpect(jsonPath("$.total").value(144))
+                .andExpect(jsonPath("$.total").value(152))
                 .andExpect(jsonPath("$.passed").value(0))
                 .andExpect(jsonPath("$.examUnlocked").value(false));
 
@@ -76,7 +76,7 @@ class DevCourseIntegrationTest {
         assertTrue(!lesson.contains("\"answer\""));
 
         List<JsonNode> all = new java.util.ArrayList<>();
-        for (String f : new String[]{"dev/frontend-internet-junior.json", "dev/frontend-html-junior.json", "dev/frontend-css-junior.json", "dev/frontend-javascript-junior.json", "dev/frontend-git-junior.json", "dev/frontend-npm-junior.json", "dev/frontend-react-junior.json", "dev/frontend-tailwind-junior.json", "dev/frontend-typescript-junior.json"}) {
+        for (String f : new String[]{"dev/frontend-internet-junior.json", "dev/frontend-html-junior.json", "dev/frontend-css-junior.json", "dev/frontend-javascript-junior.json", "dev/frontend-git-junior.json", "dev/frontend-npm-junior.json", "dev/frontend-react-junior.json", "dev/frontend-tailwind-junior.json", "dev/frontend-typescript-junior.json", "dev/frontend-security-junior.json"}) {
             new ObjectMapper().readTree(new ClassPathResource(f).getInputStream()).forEach(all::add);
         }
         Map<String, String> answers = new HashMap<>();
@@ -114,7 +114,7 @@ class DevCourseIntegrationTest {
                 .andExpect(jsonPath("$.examUnlocked").value(false))
                 .andReturn().getResponse().getContentAsString();
         int passedByQuiz = JsonPath.read(quizOnly, "$.passed");
-        assertTrue(passedByQuiz < 144);
+        assertTrue(passedByQuiz < 152);
         mockMvc.perform(get("/api/dev/exam").header("Authorization", auth)).andExpect(status().isConflict());
 
         for (JsonNode l : all) {
@@ -125,7 +125,7 @@ class DevCourseIntegrationTest {
         }
 
         mockMvc.perform(get("/api/dev/overview").header("Authorization", auth))
-                .andExpect(jsonPath("$.passed").value(144))
+                .andExpect(jsonPath("$.passed").value(152))
                 .andExpect(jsonPath("$.percent").value(100))
                 .andExpect(jsonPath("$.examUnlocked").value(true));
 
