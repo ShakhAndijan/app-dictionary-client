@@ -443,6 +443,18 @@ function splitTask(item: Exercise): { task: string; text: string; note: string }
   return { task: m[1], text, note: note ? note[2] : '' };
 }
 
+/** Word-bank positions that rebuild an earlier ORDER answer, or none when it cannot be matched. */
+function orderPicks(item: Exercise, answer: string | undefined): number[] {
+  if (item.kind !== 'ORDER' || !answer || !item.words) return [];
+  const out: number[] = [];
+  for (const w of answer.split(' ')) {
+    const i = item.words.findIndex((x, k) => x === w && !out.includes(k));
+    if (i < 0) return [];
+    out.push(i);
+  }
+  return out;
+}
+
 function AnswerDiff({ diff }: { diff: SentenceDiff }) {
   // A wrong answer never shows 100, even if only punctuation differed.
   const pct = Math.min(99, diff.percent);
@@ -473,7 +485,7 @@ function AnswerDiff({ diff }: { diff: SentenceDiff }) {
   );
 }
 
-export function ExerciseCard({ item, instant, last, onDone, onChecked, hideContext }: {
+export function ExerciseCard({ item, instant, last, onDone, onChecked, hideContext, initial }: {
   item: Exercise;
   /** Returns feedback right away (lessons). Without it (exam) the answer is only collected. */
   instant?: (answer: string) => Promise<LearnCheck>;
@@ -483,9 +495,11 @@ export function ExerciseCard({ item, instant, last, onDone, onChecked, hideConte
   onChecked?: (correct: boolean) => void;
   /** The exam shows the passage / audio beside the card itself. */
   hideContext?: boolean;
+  /** An answer given earlier (exam questions can be revisited). */
+  initial?: string;
 }) {
-  const [value, setValue] = useState('');
-  const [picked, setPicked] = useState<number[]>([]);
+  const [value, setValue] = useState(item.kind === 'ORDER' ? '' : initial ?? '');
+  const [picked, setPicked] = useState<number[]>(() => orderPicks(item, initial));
   const [feedback, setFeedback] = useState<LearnCheck | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -1211,10 +1225,13 @@ export function ExamPage() {
   const [questions, setQuestions] = useState<LearnExamQuestion[] | null>(null);
   const [error, setError] = useState('');
   const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<{ ref: string; answer: string }[]>([]);
+  // Answers by question ref: sections and questions can be done in any order and changed until the exam is handed in.
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const [result, setResult] = useState<LearnExamResult | null>(null);
   const [started, setStarted] = useState(false);
   const [askExit, setAskExit] = useState(false);
+  const [askSubmit, setAskSubmit] = useState(false);
+  const [sending, setSending] = useState(false);
   const [level, setLevel] = useState('');
 
   useEffect(() => {
@@ -1224,10 +1241,12 @@ export function ExamPage() {
   const start = () => {
     setQuestions(null);
     setIndex(0);
-    setAnswers([]);
+    setAnswers({});
     setResult(null);
     setStarted(false);
     setAskExit(false);
+    setAskSubmit(false);
+    setSending(false);
     setError('');
     learnApi
       .exam()
@@ -1281,53 +1300,90 @@ export function ExamPage() {
 
   const sections = examSections(questions);
   const title = level ? `${level} daraja imtihoni` : 'Daraja imtihoni';
+  const isDone = (i: number, list = answers) => questions[i].ref in list;
+  const answered = questions.filter((_, i) => isDone(i)).length;
+  const sectionOf = (i: number) => sections.find((s) => i >= s.from && i < s.to)!;
+  const firstOpen = (s: { from: number; to: number }) => {
+    for (let i = s.from; i < s.to; i++) if (!isDone(i)) return i;
+    return s.from;
+  };
+  // The next unanswered question: rest of this section first, then the other sections in order.
+  const nextOpen = (from: number, list: Record<string, string>) => {
+    const s = sectionOf(from);
+    for (let i = from + 1; i < s.to; i++) if (!isDone(i, list)) return i;
+    for (let k = 1; k <= questions.length; k++) {
+      const i = (s.to + k - 1) % questions.length;
+      if (i !== from && !isDone(i, list)) return i;
+    }
+    return -1;
+  };
+  const goto = (i: number) => {
+    setIndex(i);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   if (!started) {
+    const begin = (i: number) => {
+      setStarted(true);
+      setIndex(i);
+      window.scrollTo({ top: 0 });
+    };
     return (
       <div className="xm xm-intro-wrap">
         <section className="xm-intro">
           <button className="xm-exit" onClick={exit} aria-label="Darslarga qaytish">←</button>
           <span className="xm-level">{level || '—'}</span>
           <h1>{title}</h1>
-          <p className="xm-lead">{questions.length} ta savol, to'rt yo'nalish. Javoblar oxirida birdaniga tekshiriladi.</p>
-          <ol className="xm-plan">
-            {sections.map((s, i) => (
+          <p className="xm-lead">{questions.length} ta savol, to'rt yo'nalish. Istalgan bo'limdan boshlang: bo'limni bosing yoki pastdagi tugma bilan tartib bo'yicha boshlang.</p>
+          <ul className="xm-plan">
+            {sections.map((s) => (
               <li key={s.skill} style={{ ['--tone' as string]: SKILL_META[s.skill].tone }}>
-                <span className="xm-plan-n">{i + 1}</span>
-                <span className="xm-plan-ico" aria-hidden="true">{SKILL_META[s.skill].icon}</span>
-                <b>{SKILL_META[s.skill].label}</b>
-                <small>{s.to - s.from} ta savol</small>
+                <button className="xm-plan-btn" onClick={() => begin(s.from)}>
+                  <span className="xm-plan-ico" aria-hidden="true">{SKILL_META[s.skill].icon}</span>
+                  <b>{SKILL_META[s.skill].label}</b>
+                  <small>{s.to - s.from} ta savol</small>
+                  <span className="xm-plan-go" aria-hidden="true">Boshlash</span>
+                </button>
               </li>
             ))}
-          </ol>
+          </ul>
           <ul className="xm-rules">
             <li><b>70%</b> umumiy natija kerak</li>
             <li><b>50%</b> har bir yo'nalishda kamida</li>
-            <li><b>1 marta</b> javob beriladi, orqaga qaytilmaydi</li>
+            <li><b>Erkin</b> tartib: javobni topshirguncha o'zgartirsa bo'ladi</li>
           </ul>
-          <button className="xm-start" onClick={() => { setStarted(true); window.scrollTo({ top: 0 }); }}>Imtihonni boshlash</button>
+          <button className="xm-start" onClick={() => begin(0)}>Imtihonni boshlash</button>
         </section>
       </div>
     );
   }
 
   const q = questions[index];
-  const finish = async (all: { ref: string; answer: string }[]) => {
+  const sec = sectionOf(index);
+  const submit = async () => {
+    setSending(true);
     try {
-      setResult(await learnApi.submitExam(all));
+      // Every question is sent: an unanswered one counts as wrong instead of being left out of the score.
+      setResult(await learnApi.submitExam(questions.map((x) => ({ ref: x.ref, answer: answers[x.ref] ?? '' }))));
       requestProgressCheck();
     } catch (e) {
       setError(errorMessage(e, "Natijani yuborib bo'lmadi"));
+    } finally {
+      setSending(false);
     }
   };
-  const next = (answer: string) => {
-    const all = [...answers, { ref: q.ref, answer }];
-    setAnswers(all);
-    if (index + 1 < questions.length) {
-      setIndex(index + 1);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else finish(all);
+  const save = (answer: string) => {
+    const list = { ...answers, [q.ref]: answer };
+    setAnswers(list);
+    const n = nextOpen(index, list);
+    if (n < 0) setAskSubmit(true);
+    else goto(n);
   };
+  const skip = () => {
+    const n = nextOpen(index, answers);
+    if (n >= 0) goto(n);
+  };
+  const othersOpen = questions.some((x, i) => i !== index && !isDone(i));
 
   // Questions that share one passage / recording come in a row: show "question k of n for this text".
   const same = (i: number) => questions[i] && questions[i].passage === q.passage && questions[i].audioText === q.audioText;
@@ -1336,6 +1392,7 @@ export function ExamPage() {
   let end = index + 1;
   while (end < questions.length && same(end)) end++;
   const hasCtx = !!(q.passage || q.audioText);
+  const open = questions.length - answered;
 
   return (
     <div className="xm">
@@ -1343,30 +1400,57 @@ export function ExamPage() {
         <button className="xm-exit" onClick={() => setAskExit(true)} aria-label="Imtihondan chiqish">✕</button>
         <div className="xm-title">
           <small>{title}</small>
-          <b>{SKILL_META[q.skill].icon} {SKILL_META[q.skill].label}</b>
+          <b>{SKILL_META[q.skill].icon} {SKILL_META[q.skill].label} · {index - sec.from + 1}-savol</b>
         </div>
-        <div className="xm-count" aria-label={`${index + 1}-savol, jami ${questions.length}`}>
-          <b>{index + 1}</b>
+        <div className="xm-count" aria-label={`${answered} ta savolga javob berildi, jami ${questions.length}`}>
+          <b>{answered}</b>
           <span>/ {questions.length}</span>
         </div>
+        <button className="xm-submit" onClick={() => setAskSubmit(true)}>Topshirish</button>
       </header>
 
       <nav className="xm-track" aria-label="Imtihon bo'limlari">
         {sections.map((s) => {
-          const done = Math.max(0, Math.min(index, s.to) - s.from);
-          const state = index >= s.to ? 'done' : index >= s.from ? 'now' : '';
+          let done = 0;
+          for (let i = s.from; i < s.to; i++) if (isDone(i)) done++;
+          const total = s.to - s.from;
+          const state = `${s === sec ? 'now' : ''} ${done === total ? 'done' : ''}`;
           return (
-            <div key={s.skill} className={`xm-sec ${state}`} style={{ ['--tone' as string]: SKILL_META[s.skill].tone }}>
+            <button
+              key={s.skill}
+              className={`xm-sec ${state}`}
+              style={{ ['--tone' as string]: SKILL_META[s.skill].tone }}
+              onClick={() => s !== sec && goto(firstOpen(s))}
+              aria-current={s === sec ? 'step' : undefined}
+            >
               <span className="xm-sec-name">
-                <span aria-hidden="true">{state === 'done' ? '✓' : SKILL_META[s.skill].icon}</span>
+                <span aria-hidden="true">{done === total ? '✓' : SKILL_META[s.skill].icon}</span>
                 <em>{SKILL_META[s.skill].label}</em>
-                <small>{done}/{s.to - s.from}</small>
+                <small>{done}/{total}</small>
               </span>
-              <i><b style={{ width: `${(done / (s.to - s.from)) * 100}%` }} /></i>
-            </div>
+              <i><b style={{ width: `${(done / total) * 100}%` }} /></i>
+            </button>
           );
         })}
       </nav>
+
+      <div className="xm-qnav" aria-label={`${SKILL_META[q.skill].label} savollari`}>
+        {Array.from({ length: sec.to - sec.from }, (_, k) => {
+          const i = sec.from + k;
+          return (
+            <button
+              key={i}
+              className={`${i === index ? 'now' : ''} ${isDone(i) ? 'done' : ''}`}
+              onClick={() => i !== index && goto(i)}
+              aria-label={`${k + 1}-savol${isDone(i) ? ', javob berilgan' : ''}`}
+              aria-current={i === index ? 'step' : undefined}
+            >
+              {k + 1}
+            </button>
+          );
+        })}
+        {othersOpen && <button className="xm-skip" onClick={skip}>Keyinroq →</button>}
+      </div>
 
       <div className={`xm-body ${hasCtx ? 'has-ctx' : ''}`}>
         {hasCtx && (
@@ -1383,14 +1467,41 @@ export function ExamPage() {
             {q.audioText && <ExamAudio text={q.audioText} />}
           </aside>
         )}
-        <ExerciseCard key={q.ref} item={q} hideContext last={index + 1 === questions.length} onDone={next} />
+        <ExerciseCard key={q.ref} item={q} hideContext initial={answers[q.ref]} last={!othersOpen} onDone={save} />
       </div>
+
+      {askSubmit && createPortal(
+        <div className="xm-modal" role="dialog" aria-modal="true" aria-labelledby="xm-submit-t" onClick={() => !sending && setAskSubmit(false)}>
+          <div className="xm-modal-card" onClick={(e) => e.stopPropagation()}>
+            <h3 id="xm-submit-t">{open === 0 ? 'Hamma savolga javob berdingiz' : 'Imtihonni topshirasizmi?'}</h3>
+            <div className="xm-sum">
+              {sections.map((s) => {
+                let done = 0;
+                for (let i = s.from; i < s.to; i++) if (isDone(i)) done++;
+                return (
+                  <div key={s.skill} className={done === s.to - s.from ? 'ok' : ''}>
+                    <span aria-hidden="true">{SKILL_META[s.skill].icon}</span>
+                    <em>{SKILL_META[s.skill].label}</em>
+                    <b>{done}/{s.to - s.from}</b>
+                  </div>
+                );
+              })}
+            </div>
+            <p>{open === 0 ? "Topshirgandan keyin javoblarni o'zgartirib bo'lmaydi." : `${open} ta savol javobsiz: ular noto'g'ri hisoblanadi.`}</p>
+            <div className="xm-modal-actions">
+              <button className="xm-start" onClick={submit} disabled={sending} autoFocus>{sending ? 'Yuborilmoqda…' : 'Topshirish'}</button>
+              <button className="xm-back" onClick={() => setAskSubmit(false)} disabled={sending}>{open === 0 ? "Javoblarni ko'rib chiqish" : 'Davom etish'}</button>
+            </div>
+          </div>
+        </div>,
+        document.body,
+      )}
 
       {askExit && createPortal(
         <div className="xm-modal" role="dialog" aria-modal="true" aria-labelledby="xm-modal-t" onClick={() => setAskExit(false)}>
           <div className="xm-modal-card" onClick={(e) => e.stopPropagation()}>
             <h3 id="xm-modal-t">Imtihondan chiqasizmi?</h3>
-            <p>{answers.length} ta javobingiz saqlanmaydi, keyingi safar imtihon boshidan boshlanadi.</p>
+            <p>{answered} ta javobingiz saqlanmaydi, keyingi safar imtihon boshidan boshlanadi.</p>
             <div className="xm-modal-actions">
               <button className="xm-start" onClick={() => setAskExit(false)} autoFocus>Davom etish</button>
               <button className="xm-leave" onClick={exit}>Chiqish</button>

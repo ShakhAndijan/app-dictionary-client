@@ -6036,7 +6036,7 @@ a.act-card:hover { transform: translateY(-2px); border-color: var(--act); }
 .xm-intro h1 { margin: 0; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-size: clamp(28px, 4.4vw, 38px); line-height: 1.15; letter-spacing: -0.5px; }
 .xm-lead { margin: 10px 0 26px; color: var(--muted); font-size: 16px; line-height: 1.55; }
 .xm-plan { display: grid; gap: 10px; margin: 0 0 22px; padding: 0; list-style: none; }
-.xm-plan li { display: grid; grid-template-columns: 26px 40px 1fr auto; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg); }
+.xm-plan-btn { width: 100%; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color 0.15s, transform 0.12s; display: grid; grid-template-columns: 40px 1fr auto auto; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg); }
 .xm-plan-n { color: var(--muted); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .xm-plan-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--tone) 16%, transparent); font-size: 19px; }
 .xm-plan b { font-size: 16px; font-weight: 800; }
@@ -6057,7 +6057,7 @@ a.act-card:hover { transform: translateY(-2px); border-color: var(--act); }
 .xm-count b { font-size: 22px; font-weight: 900; }
 .xm-count span { color: var(--muted); font-size: 15px; font-weight: 700; }
 .xm-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 20px; }
-.xm-sec { display: grid; gap: 8px; min-width: 0; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); opacity: 0.6; transition: opacity 0.2s, border-color 0.2s; }
+.xm-sec { display: grid; gap: 8px; min-width: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); opacity: 0.6; transition: opacity 0.2s, border-color 0.2s; }
 .xm-sec.now { opacity: 1; border-color: color-mix(in srgb, var(--tone) 65%, var(--border)); box-shadow: 0 8px 22px color-mix(in srgb, var(--tone) 16%, transparent); }
 .xm-sec.done { opacity: 0.9; }
 .xm-sec-name { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 14px; font-weight: 800; }
@@ -6100,7 +6100,8 @@ a.act-card:hover { transform: translateY(-2px); border-color: var(--act); }
   .xm-rules { grid-template-columns: 1fr; }
   .xm-rules li { display: flex; align-items: baseline; gap: 8px; padding: 12px 14px; }
   .xm-rules b { margin: 0; font-size: 17px; }
-  .xm-plan li { grid-template-columns: 40px 1fr auto; }
+  .xm-plan-btn { grid-template-columns: 40px 1fr auto; }
+  .xm-plan-go { display: none; }
   .xm-plan-n { display: none; }
   .xm-title b { font-size: 18px; }
   .xm-track { gap: 6px; }
@@ -6146,4 +6147,35 @@ a.act-card:hover { transform: translateY(-2px); border-color: var(--act); }
 @media (prefers-reduced-motion: reduce) {
   .xm-audio.playing .xm-wave i { animation: none; transform: scaleY(0.8); }
   .xm-audio.playing .xm-play::after { animation: none; }
+}
+
+/* exam: free order between sections and questions */
+.xm-plan li { list-style: none; }
+.xm-plan-btn:hover { border-color: color-mix(in srgb, var(--tone) 60%, var(--border)); transform: translateY(-1px); }
+.xm-plan-btn:focus-visible, .xm-sec:focus-visible, .xm-qnav button:focus-visible, .xm-submit:focus-visible, .xm-back:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 55%, transparent); outline-offset: 2px; }
+.xm-plan-go { color: var(--tone); font-size: 13px; font-weight: 800; opacity: 0.7; transition: opacity 0.15s; }
+.xm-plan-btn:hover .xm-plan-go, .xm-plan-btn:focus-visible .xm-plan-go { opacity: 1; }
+.xm-sec:hover { opacity: 1; }
+.xm-sec.done:not(.now) { opacity: 0.85; }
+.xm-submit { flex: none; padding: 11px 18px; border: 0; border-radius: 14px; background: var(--primary); color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; transition: filter 0.15s; }
+.xm-submit:hover { filter: brightness(1.1); }
+.xm-qnav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -6px 0 18px; }
+.xm-qnav button { min-width: 38px; height: 38px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color 0.15s, background 0.15s, color 0.15s; }
+.xm-qnav button:hover { border-color: color-mix(in srgb, var(--primary) 55%, var(--border)); color: var(--text); }
+.xm-qnav button.done { background: color-mix(in srgb, var(--primary) 16%, var(--surface)); border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); color: var(--text); }
+.xm-qnav button.now { border-color: var(--primary); background: var(--primary); color: #fff; }
+.xm-qnav .xm-skip { margin-left: auto; padding: 0 14px; color: var(--text); }
+.xm-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 14px; }
+.xm-sum div { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+.xm-sum em { flex: 1; min-width: 0; font-style: normal; font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xm-sum b { color: #f59e0b; font-size: 14px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.xm-sum div.ok b { color: #10b981; }
+.xm-back { padding: 14px; border-radius: 16px; border: 1px solid var(--border); background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+.xm-back:hover { background: var(--hover); }
+.xm-start:disabled, .xm-back:disabled { opacity: 0.6; cursor: default; }
+@media (max-width: 640px) {
+  .xm-head { flex-wrap: wrap; }
+  .xm-submit { order: 3; width: 100%; }
+  .xm-qnav button { min-width: 34px; height: 34px; }
+  .xm-sum { grid-template-columns: 1fr; }
 }
