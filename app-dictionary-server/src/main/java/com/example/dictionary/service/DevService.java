@@ -180,37 +180,28 @@ public class DevService {
         if (!overview(username).examUnlocked()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Finish every lesson of the level first");
         }
-        List<ExamQuestion> pool = new ArrayList<>();
-        for (DevLesson l : lessonRepository.findByLevelOrderByOrderIndexAscIdAsc(level)) {
-            for (LearnItem item : objective(l)) {
-                ItemView v = view(item);
-                pool.add(new ExamQuestion(l.getCode() + "#" + item.id(), l.getModuleKey(), v.kind(), v.prompt(), v.options(), v.words(), v.passage()));
-            }
-        }
-        Collections.shuffle(pool);
-        return new ArrayList<>(pool.subList(0, Math.min(EXAM_QUESTIONS, pool.size())));
+        return examQuestions(level);
+    }
+
+    /** Practice test of any level: same kind of questions as the level exam, open at any time, changes nothing. */
+    @Transactional(readOnly = true)
+    public List<ExamQuestion> startPractice(String level) {
+        return examQuestions(requireKnownLevel(level));
+    }
+
+    @Transactional(readOnly = true)
+    public ExamResult submitPractice(String level, List<ExamAnswer> answers) {
+        List<ExamReview> review = grade(requireKnownLevel(level), answers);
+        int correct = (int) review.stream().filter(ExamReview::correct).count();
+        int percent = percent(correct, review.size());
+        return new ExamResult(percent, percent >= EXAM_PASS_PERCENT, correct, review.size(), EXAM_PASS_PERCENT, null, review);
     }
 
     @Transactional
     public ExamResult submitExam(String username, List<ExamAnswer> answers) {
         String level = requireLevel(username);
-        Set<String> seen = new HashSet<>();
-        List<ExamReview> review = new ArrayList<>();
-        int correct = 0;
-        for (ExamAnswer a : answers) {
-            if (!seen.add(a.ref())) continue;
-            int hash = a.ref().indexOf('#');
-            if (hash < 1) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Bad question reference");
-            DevLesson lesson = lessonByCode(a.ref().substring(0, hash));
-            if (!level.equals(lesson.getLevel())) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Question is not from your level");
-            }
-            LearnItem item = item(lesson, a.ref().substring(hash + 1));
-            boolean ok = item.matches(a.answer());
-            if (ok) correct++;
-            review.add(new ExamReview(a.ref(), ok, item.answer(), item.explain()));
-        }
-        if (review.isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No answers");
+        List<ExamReview> review = grade(level, answers);
+        int correct = (int) review.stream().filter(ExamReview::correct).count();
         int total = review.size();
         int percent = percent(correct, total);
         boolean passed = percent >= EXAM_PASS_PERCENT;
@@ -224,6 +215,42 @@ public class DevService {
             }
         }
         return new ExamResult(percent, passed, correct, total, EXAM_PASS_PERCENT, newLevel, review);
+    }
+
+    private List<ExamQuestion> examQuestions(String level) {
+        List<ExamQuestion> pool = new ArrayList<>();
+        for (DevLesson l : lessonRepository.findByLevelOrderByOrderIndexAscIdAsc(level)) {
+            for (LearnItem item : objective(l)) {
+                ItemView v = view(item);
+                pool.add(new ExamQuestion(l.getCode() + "#" + item.id(), l.getModuleKey(), v.kind(), v.prompt(), v.options(), v.words(), v.passage()));
+            }
+        }
+        if (pool.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No questions for this level yet");
+        Collections.shuffle(pool);
+        return new ArrayList<>(pool.subList(0, Math.min(EXAM_QUESTIONS, pool.size())));
+    }
+
+    private List<ExamReview> grade(String level, List<ExamAnswer> answers) {
+        Set<String> seen = new HashSet<>();
+        List<ExamReview> review = new ArrayList<>();
+        for (ExamAnswer a : answers) {
+            if (!seen.add(a.ref())) continue;
+            int hash = a.ref().indexOf('#');
+            if (hash < 1) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Bad question reference");
+            DevLesson lesson = lessonByCode(a.ref().substring(0, hash));
+            if (!level.equals(lesson.getLevel())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Question is not from this level");
+            }
+            LearnItem item = item(lesson, a.ref().substring(hash + 1));
+            review.add(new ExamReview(a.ref(), item.matches(a.answer()), a.answer(), item.answer(), item.explain()));
+        }
+        if (review.isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No answers");
+        return review;
+    }
+
+    private static String requireKnownLevel(String level) {
+        if (!LEVELS.contains(level)) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown level");
+        return level;
     }
 
     /* ------------------------------------------------------------------ helpers */

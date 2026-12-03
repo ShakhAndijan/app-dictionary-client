@@ -6179,3 +6179,24 @@ a.act-card:hover { transform: translateY(-2px); border-color: var(--act); }
   .xm-qnav button { min-width: 34px; height: 34px; }
   .xm-sum { grid-template-columns: 1fr; }
 }
+
+/* exam: review of wrong answers */
+.lr-review-row .xm-rev-skill { font-style: normal; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.lr-review-row .xm-rev-audio { font-style: italic; }
+.lr-review-row .xm-rev-given { justify-self: start; padding: 4px 12px; border-radius: 10px; color: #ef4444; background: color-mix(in srgb, #ef4444 12%, transparent); text-decoration-thickness: 1.5px; overflow-wrap: anywhere; }
+.lr-review-row .xm-rev-given::before { content: "Sizning javobingiz: "; display: inline-block; margin-right: 4px; font-weight: 600; opacity: 0.8; text-decoration: none; }
+.lr-review-row .xm-rev-given.empty { text-decoration: none; font-style: italic; }
+.lr-review-row .xm-rev-given.empty::before { content: none; }
+
+/* practice tests of every level (English and Frontend) */
+.pt-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin: 18px 0 0; padding: 16px 18px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); }
+.pt-text { display: grid; gap: 3px; flex: 1 1 240px; min-width: 0; }
+.pt-text b { font-size: 16px; font-weight: 800; }
+.pt-text small { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+.pt-levels { display: flex; flex-wrap: wrap; gap: 8px; }
+.pt-levels button { min-width: 52px; height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.15s; }
+.pt-levels button:hover { border-color: color-mix(in srgb, var(--primary) 60%, var(--border)); background: color-mix(in srgb, var(--primary) 10%, var(--bg)); transform: translateY(-1px); }
+.pt-levels button.now { border-color: color-mix(in srgb, var(--primary) 55%, var(--border)); color: var(--indigo-text); }
+.pt-levels button:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 55%, transparent); outline-offset: 2px; }
+@media (max-width: 640px) { .pt-levels { width: 100%; } .pt-levels button { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { .pt-levels button { transition: none; } }

@@ -88,7 +88,7 @@ public final class DevDtos {
     }
 
     /** One exam question as graded, so the learner can review mistakes. */
-    public record ExamReview(String ref, boolean correct, String answer, String explain) {
+    public record ExamReview(String ref, boolean correct, String given, String answer, String explain) {
     }
 
     /** {@code newLevel} is the level moved up to, null when not passed or already at the top. */

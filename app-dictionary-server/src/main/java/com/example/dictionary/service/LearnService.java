@@ -210,6 +210,49 @@ public class LearnService {
         if (!overview.examUnlocked()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Finish every lesson of the level first");
         }
+        return examQuestions(level);
+    }
+
+    /** Practice test of any level: same kind of questions as the level exam, open at any time, changes nothing. */
+    @Transactional(readOnly = true)
+    public List<ExamQuestion> startPractice(String level) {
+        return examQuestions(requireKnownLevel(level));
+    }
+
+    @Transactional(readOnly = true)
+    public ExamResult submitPractice(String level, List<ExamAnswer> answers) {
+        Graded g = grade(requireKnownLevel(level), answers);
+        return new ExamResult(g.percent(), g.passed(), g.scores(), null, 0, g.review());
+    }
+
+    @Transactional
+    public ExamResult submitExam(String username, List<ExamAnswer> answers) {
+        String level = requireLevel(username);
+        Graded g = grade(level, answers);
+
+        AppUser user = user(username);
+        for (SkillScore s : g.scores()) {
+            resultRepository.save(new LearnResult(user, LearnResult.EXAM, level, s.skill(), null, s.correct(), s.total(), g.passed()));
+        }
+
+        String newLevel = null;
+        int xp = 0;
+        if (g.passed()) {
+            xp = EXAM_XP;
+            xpRepository.save(new XpEvent(user, null, xp, XpSource.ANSWER));
+            int next = LEVELS.indexOf(level) + 1;
+            if (next < LEVELS.size()) {
+                newLevel = LEVELS.get(next);
+                profileRepository.findByOwnerUsername(username).ifPresent(p -> p.setLevel(LEVELS.get(next)));
+            }
+        }
+        return new ExamResult(g.percent(), g.passed(), g.scores(), newLevel, xp, g.review());
+    }
+
+    private record Graded(int percent, boolean passed, List<SkillScore> scores, List<ExamReview> review) {
+    }
+
+    private List<ExamQuestion> examQuestions(String level) {
         List<ExamQuestion> questions = new ArrayList<>();
         for (String skill : SKILLS) {
             List<ExamQuestion> pool = new ArrayList<>();
@@ -227,13 +270,13 @@ public class LearnService {
             Collections.shuffle(pool);
             questions.addAll(pool.subList(0, Math.min(EXAM_QUESTIONS_PER_SKILL, pool.size())));
         }
+        if (questions.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No questions for this level yet");
         return questions;
     }
 
-    @Transactional
-    public ExamResult submitExam(String username, List<ExamAnswer> answers) {
-        String level = requireLevel(username);
+    private Graded grade(String level, List<ExamAnswer> answers) {
         Map<String, int[]> perSkill = new LinkedHashMap<>();
+        List<ExamReview> review = new ArrayList<>();
         Set<String> seen = new HashSet<>();
         for (ExamAnswer a : answers) {
             if (!seen.add(a.ref())) continue;
@@ -241,12 +284,14 @@ public class LearnService {
             if (hash < 1) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Bad question reference");
             LearnLesson lesson = lessonByCode(a.ref().substring(0, hash));
             if (!level.equals(lesson.getLevel())) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Question is not from your level");
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Question is not from this level");
             }
             LearnItem item = item(lesson, a.ref().substring(hash + 1));
             int[] counts = perSkill.computeIfAbsent(lesson.getSkill(), k -> new int[2]);
             counts[1]++;
-            if (item.matches(a.answer())) counts[0]++;
+            boolean ok = item.matches(a.answer());
+            if (ok) counts[0]++;
+            review.add(new ExamReview(a.ref(), ok, a.answer(), item.answer(), item.explain()));
         }
         if (perSkill.isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No answers");
 
@@ -255,27 +300,14 @@ public class LearnService {
         int percent = percent(correct, total);
         boolean passed = percent >= EXAM_PASS_PERCENT
                 && perSkill.values().stream().allMatch(c -> percent(c[0], c[1]) >= EXAM_SKILL_MIN_PERCENT);
-
-        AppUser user = user(username);
         List<SkillScore> scores = new ArrayList<>();
-        for (Map.Entry<String, int[]> e : perSkill.entrySet()) {
-            int[] c = e.getValue();
-            scores.add(new SkillScore(e.getKey(), c[0], c[1], percent(c[0], c[1])));
-            resultRepository.save(new LearnResult(user, LearnResult.EXAM, level, e.getKey(), null, c[0], c[1], passed));
-        }
+        perSkill.forEach((skill, c) -> scores.add(new SkillScore(skill, c[0], c[1], percent(c[0], c[1]))));
+        return new Graded(percent, passed, scores, review);
+    }
 
-        String newLevel = null;
-        int xp = 0;
-        if (passed) {
-            xp = EXAM_XP;
-            xpRepository.save(new XpEvent(user, null, xp, XpSource.ANSWER));
-            int next = LEVELS.indexOf(level) + 1;
-            if (next < LEVELS.size()) {
-                newLevel = LEVELS.get(next);
-                profileRepository.findByOwnerUsername(username).ifPresent(p -> p.setLevel(LEVELS.get(next)));
-            }
-        }
-        return new ExamResult(percent, passed, scores, newLevel, xp);
+    private static String requireKnownLevel(String level) {
+        if (!LEVELS.contains(level)) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown level");
+        return level;
     }
 
     /* ------------------------------------------------------------------ statistics */

@@ -253,6 +253,7 @@ export function LearnPage() {
             </button>
           </div>
           {ov.progress.total === 0 && <p className="lr-empty">Bu daraja uchun darslar tez orada qo'shiladi.</p>}
+          <PracticeTests levels={ov.levels} current={level} base="/learn/test" />
         </>
       ) : (
         <section className="lr-hero2 lr-enter" style={{ ['--tone' as string]: SKILL_META[skill].tone }}>
@@ -1220,8 +1221,31 @@ function LessonBody() {
 
 /* ------------------------------------------------------------------ exam */
 
+/** Practice tests of every level: open at any time, they never change the learner's level. */
+export function PracticeTests({ levels, current, base, names }: { levels: string[]; current?: string | null; base: string; names?: Record<string, string> }) {
+  const navigate = useNavigate();
+  return (
+    <section className="pt-strip">
+      <div className="pt-text">
+        <b>Daraja testlari</b>
+        <small>Istalgan darajani sinab ko'ring. Natija darajangizni o'zgartirmaydi.</small>
+      </div>
+      <div className="pt-levels">
+        {levels.map((l) => (
+          <button key={l} className={l === current ? 'now' : ''} onClick={() => navigate(`${base}/${l}`)}>
+            {names?.[l] ?? l}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function ExamPage() {
   const navigate = useNavigate();
+  const { practice: practiceParam } = useParams();
+  // A practice test of any level, or (without the param) the real exam of the learner's own level.
+  const practice = practiceParam?.toUpperCase() ?? null;
   const [questions, setQuestions] = useState<LearnExamQuestion[] | null>(null);
   const [error, setError] = useState('');
   const [index, setIndex] = useState(0);
@@ -1235,8 +1259,9 @@ export function ExamPage() {
   const [level, setLevel] = useState('');
 
   useEffect(() => {
-    learnApi.overview().then((o) => setLevel(o.level ?? '')).catch(() => undefined);
-  }, []);
+    if (practice) setLevel(practice);
+    else learnApi.overview().then((o) => setLevel(o.level ?? '')).catch(() => undefined);
+  }, [practice]);
 
   const start = () => {
     setQuestions(null);
@@ -1248,19 +1273,18 @@ export function ExamPage() {
     setAskSubmit(false);
     setSending(false);
     setError('');
-    learnApi
-      .exam()
+    (practice ? learnApi.practice(practice) : learnApi.exam())
       .then(setQuestions)
-      .catch((e) => setError(errorStatus(e) === 409 ? "Imtihon hali ochilmagan: avval barcha darslarni o'zlashtiring." : errorMessage(e, "Imtihonni yuklab bo'lmadi")));
+      .catch((e) => setError(errorStatus(e) === 404 ? "Bu daraja uchun savollar hali qo'shilmagan." : errorStatus(e) === 409 ? "Imtihon hali ochilmagan: avval barcha darslarni o'zlashtiring." : errorMessage(e, "Imtihonni yuklab bo'lmadi")));
   };
 
-  useEffect(start, []);
+  useEffect(start, [practice]);
   const exit = () => navigate('/learn');
 
   if (error) {
     return (
       <>
-        <PageHeader title="Daraja imtihoni" back={exit} />
+        <PageHeader title={practice ? `${practice} daraja testi` : 'Daraja imtihoni'} back={exit} />
         <Notice>{error}</Notice>
       </>
     );
@@ -1268,20 +1292,21 @@ export function ExamPage() {
   if (!questions) return <Spinner />;
 
   if (result) {
+    const wrong = (result.review ?? []).filter((r) => !r.correct);
     return (
       <>
         <GameResult
           icon={result.passed ? '🎓' : '📚'}
-          title={result.passed ? (result.newLevel ? `Tabriklaymiz! Endi ${result.newLevel} daraja` : 'Imtihondan o\'tdingiz!') : "Imtihondan o'tolmadingiz"}
+          title={practice ? (result.passed ? `${practice} darajasini bilasiz!` : `${practice} darajasi hali qiyin`) : result.passed ? (result.newLevel ? `Tabriklaymiz! Endi ${result.newLevel} daraja` : 'Imtihondan o\'tdingiz!') : "Imtihondan o'tolmadingiz"}
           value={result.percent}
           valueSuffix="%"
-          unit={result.passed ? "O'tish balli: 70%" : "O'tish uchun umumiy 70% va har yo'nalishda kamida 50% kerak"}
+          unit={practice ? "Sinov testi: darajangiz o'zgarmadi. O'tish mezoni: umumiy 70% va har yo'nalishda 50%" : result.passed ? "O'tish balli: 70%" : "O'tish uchun umumiy 70% va har yo'nalishda kamida 50% kerak"}
           tone={result.passed ? '#10b981' : '#f59e0b'}
           celebrate={result.passed}
-          againLabel={result.passed ? 'Yangi daraja' : 'Qayta topshirish'}
+          againLabel={practice ? 'Qayta ishlash' : result.passed ? 'Yangi daraja' : 'Qayta topshirish'}
           exitLabel="Darslarga qaytish"
-          stats={[{ label: "To'g'ri", value: String(result.skills.reduce((s, k) => s + k.correct, 0)) }, { label: 'Savol', value: String(result.skills.reduce((s, k) => s + k.total, 0)) }, { label: 'XP', value: `+${result.xpGained}` }]}
-          onAgain={result.passed ? exit : start}
+          stats={[{ label: "To'g'ri", value: String(result.skills.reduce((s, k) => s + k.correct, 0)) }, { label: 'Savol', value: String(result.skills.reduce((s, k) => s + k.total, 0)) }, ...(practice ? [] : [{ label: 'XP', value: `+${result.xpGained}` }])]}
+          onAgain={result.passed && !practice ? exit : start}
           onExit={exit}
         />
         <Card className="lr-review">
@@ -1294,12 +1319,30 @@ export function ExamPage() {
             </div>
           ))}
         </Card>
+        {wrong.length > 0 && (
+          <Card className="lr-review">
+            <h3>Xatolar ustida ishlang · {wrong.length} ta</h3>
+            {wrong.map((r) => {
+              const q = questions.find((x) => x.ref === r.ref);
+              return (
+                <div key={r.ref} className="lr-review-row">
+                  {q && <em className="xm-rev-skill">{SKILL_META[q.skill].icon} {SKILL_META[q.skill].label}</em>}
+                  <span>{q?.prompt}</span>
+                  {q?.audioText && <small className="xm-rev-audio">Eshittirilgan matn: {q.audioText}</small>}
+                  {r.given.trim() ? <s className="xm-rev-given">{r.given}</s> : <s className="xm-rev-given empty">Javob berilmagan</s>}
+                  <b>{r.answer.replace(/ /g, ' ')}</b>
+                  {r.explain && <small>{r.explain}</small>}
+                </div>
+              );
+            })}
+          </Card>
+        )}
       </>
     );
   }
 
   const sections = examSections(questions);
-  const title = level ? `${level} daraja imtihoni` : 'Daraja imtihoni';
+  const title = practice ? `${practice} daraja testi` : level ? `${level} daraja imtihoni` : 'Daraja imtihoni';
   const isDone = (i: number, list = answers) => questions[i].ref in list;
   const answered = questions.filter((_, i) => isDone(i)).length;
   const sectionOf = (i: number) => sections.find((s) => i >= s.from && i < s.to)!;
@@ -1334,7 +1377,7 @@ export function ExamPage() {
           <button className="xm-exit" onClick={exit} aria-label="Darslarga qaytish">←</button>
           <span className="xm-level">{level || '—'}</span>
           <h1>{title}</h1>
-          <p className="xm-lead">{questions.length} ta savol, to'rt yo'nalish. Istalgan bo'limdan boshlang: bo'limni bosing yoki pastdagi tugma bilan tartib bo'yicha boshlang.</p>
+          <p className="xm-lead">{practice ? "Sinov testi: natija darajangizni o'zgartirmaydi. " : ""}{questions.length} ta savol, to'rt yo'nalish. Istalgan bo'limdan boshlang: bo'limni bosing yoki pastdagi tugma bilan tartib bo'yicha boshlang.</p>
           <ul className="xm-plan">
             {sections.map((s) => (
               <li key={s.skill} style={{ ['--tone' as string]: SKILL_META[s.skill].tone }}>
@@ -1352,7 +1395,7 @@ export function ExamPage() {
             <li><b>50%</b> har bir yo'nalishda kamida</li>
             <li><b>Erkin</b> tartib: javobni topshirguncha o'zgartirsa bo'ladi</li>
           </ul>
-          <button className="xm-start" onClick={() => begin(0)}>Imtihonni boshlash</button>
+          <button className="xm-start" onClick={() => begin(0)}>{practice ? 'Testni boshlash' : 'Imtihonni boshlash'}</button>
         </section>
       </div>
     );
@@ -1364,8 +1407,9 @@ export function ExamPage() {
     setSending(true);
     try {
       // Every question is sent: an unanswered one counts as wrong instead of being left out of the score.
-      setResult(await learnApi.submitExam(questions.map((x) => ({ ref: x.ref, answer: answers[x.ref] ?? '' }))));
-      requestProgressCheck();
+      const all = questions.map((x) => ({ ref: x.ref, answer: answers[x.ref] ?? '' }));
+      setResult(await (practice ? learnApi.submitPractice(practice, all) : learnApi.submitExam(all)));
+      if (!practice) requestProgressCheck();
     } catch (e) {
       setError(errorMessage(e, "Natijani yuborib bo'lmadi"));
     } finally {

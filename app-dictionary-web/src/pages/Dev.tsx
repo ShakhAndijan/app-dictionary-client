@@ -18,7 +18,7 @@ import '../devModule.css';
 import { Button, Card, Notice, PageHeader, ProgressBar, Spinner } from '../ui';
 import { requestProgressCheck, shuffleLesson } from '../util';
 import { GameResult } from './StudyGames';
-import { ExerciseCard, Gauge, Steps } from './Learn';
+import { ExerciseCard, Gauge, PracticeTests, Steps } from './Learn';
 import { PLAN, PLAN_GROUPS } from './devPlan';
 import { DevLabs } from './DevLabs';
 
@@ -511,6 +511,12 @@ export function DevPage() {
             </section>
           ))}
           <ExamCard ov={ov} onGo={() => navigate('/frontend/exam')} />
+          <PracticeTests
+            levels={ov.levels.filter((l) => l.ready).map((l) => l.level)}
+            current={ov.level}
+            base="/frontend/test"
+            names={Object.fromEntries(ov.levels.map((l) => [l.level, LEVEL_META[l.level].title]))}
+          />
         </>
       )}
     </div>
@@ -871,6 +877,11 @@ export function DevLessonPage() {
 
 export function DevExamPage() {
   const navigate = useNavigate();
+  const { practice: practiceParam } = useParams();
+  // A practice test of any level, or (without the param) the real exam of the learner's own level.
+  const upper = practiceParam?.toUpperCase();
+  const practice = upper && upper in LEVEL_META ? (upper as DevLevel) : null;
+  const practiceName = practice ? LEVEL_META[practice].title : '';
   const [questions, setQuestions] = useState<DevExamQuestion[] | null>(null);
   const [error, setError] = useState('');
   const [index, setIndex] = useState(0);
@@ -883,19 +894,18 @@ export function DevExamPage() {
     setAnswers([]);
     setResult(null);
     setError('');
-    devApi
-      .exam()
+    (practice ? devApi.practice(practice) : devApi.exam())
       .then(setQuestions)
-      .catch((e) => setError(errorStatus(e) === 409 ? "Imtihon hali ochilmagan: avval barcha darslarni o'zlashtiring." : errorMessage(e, "Imtihonni yuklab bo'lmadi")));
+      .catch((e) => setError(errorStatus(e) === 404 ? "Bu daraja uchun savollar hali qo'shilmagan." : errorStatus(e) === 409 ? "Imtihon hali ochilmagan: avval barcha darslarni o'zlashtiring." : errorMessage(e, "Imtihonni yuklab bo'lmadi")));
   };
 
-  useEffect(start, []);
+  useEffect(start, [practice]);
   const exit = () => navigate('/frontend');
 
   if (error) {
     return (
       <>
-        <PageHeader title="Daraja imtihoni" back={exit} />
+        <PageHeader title={practice ? `${practiceName} daraja testi` : 'Daraja imtihoni'} back={exit} />
         <Notice>{error}</Notice>
       </>
     );
@@ -909,26 +919,27 @@ export function DevExamPage() {
       <>
         <GameResult
           icon={result.passed ? '🎓' : '📚'}
-          title={result.passed ? (result.newLevel ? `Tabriklaymiz! Endi ${levelName} daraja` : "Imtihondan o'tdingiz!") : "Imtihondan o'tolmadingiz"}
+          title={practice ? (result.passed ? `${practiceName} darajasini bilasiz!` : `${practiceName} darajasi hali qiyin`) : result.passed ? (result.newLevel ? `Tabriklaymiz! Endi ${levelName} daraja` : "Imtihondan o'tdingiz!") : "Imtihondan o'tolmadingiz"}
           value={result.percent}
           valueSuffix="%"
-          unit={result.passed ? `O'tish balli: ${result.passMark}%` : `O'tish uchun kamida ${result.passMark}% kerak. Darslarni takrorlab, qayta urinib ko'ring`}
+          unit={practice ? `Sinov testi: darajangiz o'zgarmadi. O'tish mezoni: ${result.passMark}%` : result.passed ? `O'tish balli: ${result.passMark}%` : `O'tish uchun kamida ${result.passMark}% kerak. Darslarni takrorlab, qayta urinib ko'ring`}
           tone={result.passed ? '#10b981' : '#f59e0b'}
           celebrate={result.passed}
-          againLabel={result.passed ? 'Davom etish' : 'Qayta topshirish'}
+          againLabel={practice ? 'Qayta ishlash' : result.passed ? 'Davom etish' : 'Qayta topshirish'}
           exitLabel="Kursga qaytish"
           stats={[{ label: "To'g'ri", value: String(result.correct) }, { label: 'Savol', value: String(result.total) }]}
-          onAgain={result.passed ? exit : start}
+          onAgain={result.passed && !practice ? exit : start}
           onExit={exit}
         />
         {wrong.length > 0 && (
           <Card className="lr-review">
-            <h3>Xatolar ustida ishlang</h3>
+            <h3>Xatolar ustida ishlang · {wrong.length} ta</h3>
             {wrong.map((r) => {
               const q = questions.find((x) => x.ref === r.ref);
               return (
                 <div key={r.ref} className="lr-review-row">
                   <span>{q?.prompt}</span>
+                  {r.given !== undefined && (r.given.trim() ? <s className="xm-rev-given">{r.given}</s> : <s className="xm-rev-given empty">Javob berilmagan</s>)}
                   <b>{r.answer.replace(/ /g, ' ')}</b>
                   {r.explain && <small>{r.explain}</small>}
                 </div>
@@ -943,8 +954,8 @@ export function DevExamPage() {
   const q = questions[index];
   const finish = async (all: { ref: string; answer: string }[]) => {
     try {
-      setResult(await devApi.submitExam(all));
-      requestProgressCheck();
+      setResult(await (practice ? devApi.submitPractice(practice, all) : devApi.submitExam(all)));
+      if (!practice) requestProgressCheck();
     } catch (e) {
       setError(errorMessage(e, "Natijani yuborib bo'lmadi"));
     }
@@ -962,7 +973,7 @@ export function DevExamPage() {
         <button className="gp-back" onClick={exit} aria-label="Orqaga">←</button>
         <div className="qx-title">
           <small>🎓 Frontend</small>
-          <b>Daraja imtihoni</b>
+          <b>{practice ? `${practiceName} daraja testi` : 'Daraja imtihoni'}</b>
         </div>
         <div className="qx-pills"><span className="qx-pill">{index + 1} / {questions.length}</span></div>
       </header>

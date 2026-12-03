@@ -209,10 +209,12 @@ export default function App() {
         <Route path="learn" element={<LearnPage />} />
         <Route path="learn/lesson/:code" element={<LessonPage />} />
         <Route path="learn/exam" element={<ExamPage />} />
+        <Route path="learn/test/:practice" element={<ExamPage />} />
         <Route path="learn/stats" element={<LearnStatsPage />} />
         <Route path="ielts" element={<Navigate to="/learn" replace />} />
         <Route path="frontend" element={<DevPage />} />
         <Route path="frontend/exam" element={<DevExamPage />} />
+        <Route path="frontend/test/:practice" element={<DevExamPage />} />
         <Route path="frontend/lesson/:code" element={<DevLessonPage />} />
         <Route path="frontend/:module" element={<DevModulePage />} />
         <Route path="profile/directions" element={<DirectionsPage />} />

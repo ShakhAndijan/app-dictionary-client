@@ -732,6 +732,7 @@ export interface LearnExamResult {
   skills: { skill: Skill; correct: number; total: number; percent: number }[];
   newLevel: string | null;
   xpGained: number;
+  review?: { ref: string; correct: boolean; given: string; answer: string; explain: string | null }[];
 }
 
 export interface LearnRecent { code: string; title: string; percent: number; passed: boolean; at: string }
@@ -772,6 +773,8 @@ export const learnApi = {
   finish: (code: string, answers: { itemId: string; answer: string }[]) => d(http.post<LearnFinish>(`/learn/lessons/${code}/finish`, { answers })),
   exam: () => d(http.get<LearnExamQuestion[]>('/learn/exam')),
   submitExam: (answers: { ref: string; answer: string }[]) => d(http.post<LearnExamResult>('/learn/exam', { answers })),
+  practice: (level: string) => d(http.get<LearnExamQuestion[]>(`/learn/practice/${level}`)),
+  submitPractice: (level: string, answers: { ref: string; answer: string }[]) => d(http.post<LearnExamResult>(`/learn/practice/${level}`, { answers })),
   stats: () => d(http.get<LearnStats>('/learn/stats')),
 };
 
@@ -861,7 +864,7 @@ export interface DevExamResult {
   total: number;
   passMark: number;
   newLevel: DevLevel | null;
-  review: { ref: string; correct: boolean; answer: string; explain: string | null }[];
+  review: { ref: string; correct: boolean; given?: string; answer: string; explain: string | null }[];
 }
 
 export const devApi = {
@@ -874,4 +877,6 @@ export const devApi = {
   labSolution: (code: string, labId: string) => d(http.get<{ solution: string }>(`/dev/lessons/${code}/labs/${labId}/solution`)),
   exam: () => d(http.get<DevExamQuestion[]>('/dev/exam')),
   submitExam: (answers: { ref: string; answer: string }[]) => d(http.post<DevExamResult>('/dev/exam', { answers })),
+  practice: (level: string) => d(http.get<DevExamQuestion[]>(`/dev/practice/${level}`)),
+  submitPractice: (level: string, answers: { ref: string; answer: string }[]) => d(http.post<DevExamResult>(`/dev/practice/${level}`, { answers })),
 };

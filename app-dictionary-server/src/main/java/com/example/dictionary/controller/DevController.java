@@ -91,4 +91,16 @@ public class DevController {
                                                  @Valid @RequestBody ExamSubmit request) {
         return ResponseEntity.ok(service.submitExam(principal.getUsername(), request.answers()));
     }
+
+    @Operation(summary = "Practice test of any level (JUNIOR, MIDDLE, SENIOR): open at any time, does not change the level")
+    @GetMapping("/practice/{level}")
+    public ResponseEntity<List<ExamQuestion>> practice(@PathVariable String level) {
+        return ResponseEntity.ok(service.startPractice(level));
+    }
+
+    @Operation(summary = "Grade a practice test; nothing is saved")
+    @PostMapping("/practice/{level}")
+    public ResponseEntity<ExamResult> submitPractice(@PathVariable String level, @Valid @RequestBody ExamSubmit request) {
+        return ResponseEntity.ok(service.submitPractice(level, request.answers()));
+    }
 }

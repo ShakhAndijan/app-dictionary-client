@@ -84,7 +84,12 @@ public final class LearnDtos {
     }
 
     /** @param newLevel the level the user moved up to, null when the exam was not passed (or already at the top) */
-    public record ExamResult(int percent, boolean passed, List<SkillScore> skills, String newLevel, int xpGained) {
+    /** One exam question as graded, so the learner can see what went wrong. */
+    public record ExamReview(String ref, boolean correct, String given, String answer, String explain) {
+    }
+
+    public record ExamResult(int percent, boolean passed, List<SkillScore> skills, String newLevel, int xpGained,
+                             List<ExamReview> review) {
     }
 
     /**
