@@ -1,0 +1,34 @@
+1.3 ~ CommonJS modullari faqat Node.js muhitida ishlay oladi ~ CommonJS da export lar umuman mavjud bo'lmaydi ~ require har bir modulni ikki marta yuklab bajaradi
+1.4 ~ import kalit so'zini, chunki u faqat Node.js da bor ~ { } qavsli nomli import sintaksisini ~ useState nomini, chunki u hali e'lon qilinmagan
+1.6 ~ Faqat en.js kiradi, chunki u standart til ~ Hech biri kirmaydi, chunki yo'l dinamik ~ Build xato bilan to'xtaydi, yo'l noaniq
+1.7 ~ Mahalliy o'zgaruvchilar va funksiyalar nomini ~ Bo'sh joylar va izohlar sonini ~ Faylning baytlardagi umumiy hajmini
+2.4 ~ Funksiyani har doim chaqiruv joyiga inline qilish kerakligini ~ Funksiyani minify qilmaslik kerakligini ~ Funksiya faqat bir marta chaqirilishini
+2.6 ~ Ikkala chunk ga ham alohida nusxalaydi ~ Uni asosiy bundle ga qo'shib qo'yadi ~ Faqat birinchi yuklangan chunk ga qo'shadi
+3.2 ~ react (o'zgarishsiz, brauzer o'zi topadi) ~ ./node_modules/react/index.js (CommonJS) ~ https://cdn.vite.dev/react.js?v=latest
+3.3 ~ node_modules papkasini git ga qo'shish ~ Brauzerni boshqa brauzerga almashtirish ~ vite.config dagi server.port ni almashtirish
+3.5 ~ So'rov baribir localhost:8080 manziliga ketadi ~ Build proxy sozlamasini nginx ga yozib qo'yadi ~ So'rov CORS xatosi bilan to'xtab qoladi
+3.9 ~ Plugin faqat dev server rejimida ishlaydi, build da emas ~ Plugin xato bersa butun build to'xtab qoladi ~ Plugin har bir modul uchun faqat bir marta ishlaydi
+4.5 ~ VITE_PUBLIC_API_URL ~ VITE_SENTRY_DSN_PUBLIC ~ VITE_APP_BUILD_VERSION
+4.9 ~ Production uchun tavsiya etilgan tez va xavfsiz server ~ Kodni har safar qaytadan build qiladi ~ HMR bilan ishlaydi, dev server kabi
+5.2 ~ JS fayllarni dist papkasiga yozib chiqish ~ Vite build ni ikki barobar tezlashtirish ~ node_modules dagi paketlarni tekshirish
+5.3 ~ export type { User } from './types' (faqat tip) ~ import type { User } from './types' (tip import) ~ export const user: User = loadUser()
+5.4 ~ Target noto'g'ri yozilgan, es2019 degan qiymat yo'q ~ at() metodi faqat TypeScript da mavjud ~ Vite manfiy indekslarni qo'llab-quvvatlamaydi
+5.6 ~ .map fayli umuman yaratilmaydi ~ Xarita JS ichiga base64 qilib yoziladi ~ Faqat CSS fayllari uchun xarita yaratiladi
+5.8 ~ Loyiha juda katta va iloji boricha tez build kerak ~ Oddiy TypeScript + React loyihasi ~ Faqat kodni minify qilish kerak bo'lganda
+5.9 ~ Rollup ~ Webpack ~ esbuild + Rollup
+6.2 ~ Telefon brauzerlari gzip ni umuman qo'llab-quvvatlamaydi ~ gzip kodni bajarilishda sekinlashtiradi ~ 200 kB mobil tarmoq limitidan oshadi
+6.8 ~ Hash fayl hajmini noto'g'ri ko'rsatadi ~ Hash faqat dev rejimida qo'shiladi ~ Hash fayllarni qo'shimcha siqadi
+7.1 ~ error — kuchlirog'i har doim yutadi ~ warn — ikkalasining o'rtachasi olinadi ~ Config xatosi chiqadi va lint to'xtaydi
+7.2 ~ Faqat o'zidan oldingi bitta obyektga ta'sir qiladi ~ dist dagi barcha qoidalarni warn darajasiga tushiradi ~ Hech narsa, unga files kaliti ham kerak
+7.4 ~ Kodda roppa-rosa 2 ta error topilgan ~ Kodda 2 ta warning bor, max-warnings 1 ~ Fayllar Prettier bo'yicha formatlanmagan
+7.7 ~ react-hooks/rules-of-hooks ~ no-unused-vars (useEffect ichida) ~ eqeqeq (deps solishtiruvi)
+7.8 ~ U butun faylda barcha qoidalarni o'chiradi ~ U ishlamaydi va config xatosini beradi ~ U faqat shu qatordagi warning larni o'chiradi
+7.9 ~ Ishlatilmagan o'zgaruvchi qoldirilgani ~ if ichida chaqirilgan React hook ~ == o'rniga === yozish kerakligi
+8.1 ~ 'It\'s here' (ekranlangan) ~ 'It's here' (bitta tirnoq) ~ `It's here` (template)
+8.8 ~ Faqat formatlaydi, lint qoidalarini tekshirmaydi ~ Faqat xatolarni ko'rsatadi, fayllarga hech narsa yozmaydi ~ Faqat biome.json konfiguratsiyasini yaratadi
+8.9 ~ Har bir faylni alohida commit qilib, keyin squash qilish ~ Prettier ni faqat yangi fayllarga ishlatish ~ git blame ni repozitoriyda o'chirib qo'yish
+9.1 ~ Commit rad etiladi, hook ni chetlab bo'lmaydi ~ Faqat pre-commit ishlaydi, commit-msg yo'q ~ Husky xato beradi va commit bekor bo'ladi
+9.4 ~ Yo'q, qo'lda git add qilish kerak ~ Faqat keyingi commit ga kirib qoladi ~ Tuzatish bekor qilinib, fayl tiklanadi
+9.5 ~ Fixed cart bug: narx yaxlitlashi tuzatildi ~ fix - cart: narx yaxlitlashini to'g'rilash ~ [fix] cart narxi yaxlitlashi tuzatildi
+9.7 ~ U testlarni ham avtomatik bajaradi ~ U package.json dagi versiyalarni yangilaydi ~ U faqat production paketlarini o'rnatadi
+9.9 ~ Build har safar buzilib qolishi mumkin ~ Git juda uzun hook larni rad etadi ~ lint-staged bu holatda ishlamay qoladi
