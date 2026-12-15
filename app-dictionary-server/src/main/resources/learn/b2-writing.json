@@ -587,7 +587,12 @@
     "id": "3",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: U ko'chadan o'tayotganda do'stini ko'rib qoldi.",
-    "answer": "She saw her friend while she was walking along the street"
+    "answer": "She saw her friend while she was walking along the street",
+    "alsoAccept": [
+     "She saw her friend when she was walking along the street",
+     "while she was walking along the street, She saw her friend",
+     "when she was walking along the street, She saw her friend"
+    ]
    },
    {
     "id": "4",
@@ -632,7 +637,12 @@
     "id": "9",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Dilfuza mashina haydab ketayotganda xabar keldi.",
-    "answer": "A message came while Dilfuza was driving"
+    "answer": "A message came while Dilfuza was driving",
+    "alsoAccept": [
+     "A message came when Dilfuza was driving",
+     "while Dilfuza was driving, A message came",
+     "when Dilfuza was driving, A message came"
+    ]
    },
    {
     "id": "10",
@@ -670,13 +680,23 @@
     "id": "14",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: U kofe ichayotganida, yangiliklarni o'qiyotgan edi.",
-    "answer": "She was reading the news while she was drinking coffee"
+    "answer": "She was reading the news while she was drinking coffee",
+    "alsoAccept": [
+     "She was reading the news when she was drinking coffee",
+     "while she was drinking coffee, She was reading the news",
+     "when she was drinking coffee, She was reading the news"
+    ]
    },
    {
     "id": "15",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Poyezd jo'nab ketayotganda, men chiptamni qidirayotgan edim.",
-    "answer": "I was looking for my ticket when the train was leaving"
+    "answer": "I was looking for my ticket when the train was leaving",
+    "alsoAccept": [
+     "I was looking for my ticket while the train was leaving",
+     "when the train was leaving, I was looking for my ticket",
+     "while the train was leaving, I was looking for my ticket"
+    ]
    },
    {
     "id": "16",
@@ -688,7 +708,12 @@
     "id": "17",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Biz muzeyni aylanib yurganimizda, bir turist adashib qoldi.",
-    "answer": "A tourist got lost while we were walking around the museum"
+    "answer": "A tourist got lost while we were walking around the museum",
+    "alsoAccept": [
+     "A tourist got lost when we were walking around the museum",
+     "while we were walking around the museum, A tourist got lost",
+     "when we were walking around the museum, A tourist got lost"
+    ]
    },
    {
     "id": "18",
@@ -712,7 +737,12 @@
     "id": "20",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Biz uyga qaytayotganda, bir baxtsiz hodisaning guvohi bo'ldik.",
-    "answer": "We witnessed an accident while we were going home"
+    "answer": "We witnessed an accident while we were going home",
+    "alsoAccept": [
+     "We witnessed an accident when we were going home",
+     "while we were going home, We witnessed an accident",
+     "when we were going home, We witnessed an accident"
+    ]
    },
    {
     "id": "21",
@@ -740,7 +770,12 @@
     "prompt": "Inglizchaga tarjima qiling: Bolalar bog'da o'ynayotganida, ona ovqat tayyorlayotgan edi.",
     "answer": "The mother was cooking while the children were playing in the garden",
     "alsoAccept": [
-     "The mother was cooking while the kids were playing in the garden"
+     "The mother was cooking while the kids were playing in the garden",
+     "The mother was cooking when the children were playing in the garden",
+     "while the children were playing in the garden, The mother was cooking",
+     "The mother was cooking when the kids were playing in the garden",
+     "while the kids were playing in the garden, The mother was cooking",
+     "when the children were playing in the garden, The mother was cooking"
     ]
    },
    {
@@ -756,7 +791,12 @@
     "id": "25",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Men kutubxonadan chiqayotganimda, do'stim meni chaqirdi.",
-    "answer": "My friend called me while I was leaving the library"
+    "answer": "My friend called me while I was leaving the library",
+    "alsoAccept": [
+     "My friend called me when I was leaving the library",
+     "while I was leaving the library, My friend called me",
+     "when I was leaving the library, My friend called me"
+    ]
    },
    {
     "id": "26",
@@ -771,7 +811,12 @@
     "id": "27",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Ular xarid qilayotgan paytda, qimmatbaho soat yo'qolib qoldi.",
-    "answer": "An expensive watch disappeared while they were shopping"
+    "answer": "An expensive watch disappeared while they were shopping",
+    "alsoAccept": [
+     "An expensive watch disappeared when they were shopping",
+     "while they were shopping, An expensive watch disappeared",
+     "when they were shopping, An expensive watch disappeared"
+    ]
    },
    {
     "id": "28",
@@ -792,7 +837,12 @@
     "id": "30",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Direktor so'zlayotganda, telefonim to'satdan jiringladi.",
-    "answer": "My phone suddenly rang while the director was speaking"
+    "answer": "My phone suddenly rang while the director was speaking",
+    "alsoAccept": [
+     "My phone suddenly rang when the director was speaking",
+     "while the director was speaking, My phone suddenly rang",
+     "when the director was speaking, My phone suddenly rang"
+    ]
    }
   ]
  },
@@ -2504,7 +2554,12 @@
     "id": "10",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Biz ko'chadan o'tayotganimizda, qo'ng'iroq chalindi.",
-    "answer": "When we were walking down the street, the bell was rung"
+    "answer": "When we were walking down the street, the bell was rung",
+    "alsoAccept": [
+     "while we were walking down the street, the bell was rung",
+     "the bell was rung when we were walking down the street",
+     "the bell was rung while we were walking down the street"
+    ]
    },
    {
     "id": "11",
@@ -6396,7 +6451,12 @@
     "id": "9",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Ovqat pishayotganda men radio tingladim.",
-    "answer": "I listened to the radio while the food was cooking"
+    "answer": "I listened to the radio while the food was cooking",
+    "alsoAccept": [
+     "I listened to the radio when the food was cooking",
+     "while the food was cooking, I listened to the radio",
+     "when the food was cooking, I listened to the radio"
+    ]
    },
    {
     "id": "10",

@@ -301,7 +301,12 @@
     "id": "8",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Men uyga ketayotganimda uni ko'rdim.",
-    "answer": "I saw him while I was walking home"
+    "answer": "I saw him while I was walking home",
+    "alsoAccept": [
+     "I saw him when I was walking home",
+     "while I was walking home, I saw him",
+     "when I was walking home, I saw him"
+    ]
    },
    {
     "id": "9",
@@ -313,7 +318,12 @@
     "id": "10",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Men dars qilayotgan edim, singlim raqs tushayotgan edi.",
-    "answer": "I was studying while my sister was dancing"
+    "answer": "I was studying while my sister was dancing",
+    "alsoAccept": [
+     "I was studying when my sister was dancing",
+     "while my sister was dancing, I was studying",
+     "when my sister was dancing, I was studying"
+    ]
    },
    {
     "id": "11",
@@ -406,7 +416,12 @@
     "id": "24",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: U yugurayotganda yiqildi.",
-    "answer": "He fell while he was running"
+    "answer": "He fell while he was running",
+    "alsoAccept": [
+     "He fell when he was running",
+     "while he was running, He fell",
+     "when he was running, He fell"
+    ]
    },
    {
     "id": "25",
@@ -442,7 +457,12 @@
     "id": "30",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Men suhbatlashayotganimda eshik taqilladi.",
-    "answer": "Someone knocked on the door while I was talking"
+    "answer": "Someone knocked on the door while I was talking",
+    "alsoAccept": [
+     "Someone knocked on the door when I was talking",
+     "while I was talking, Someone knocked on the door",
+     "when I was talking, Someone knocked on the door"
+    ]
    }
   ]
  },
@@ -2110,7 +2130,12 @@
     "prompt": "Inglizchaga tarjima qiling: Onam kitob o'qiyotgan edi, biz esa suzayotgan edik.",
     "answer": "Mom was reading a book while we were swimming",
     "alsoAccept": [
-     "Mum was reading a book while we were swimming"
+     "Mum was reading a book while we were swimming",
+     "Mom was reading a book when we were swimming",
+     "while we were swimming, Mom was reading a book",
+     "Mum was reading a book when we were swimming",
+     "while we were swimming, Mum was reading a book",
+     "when we were swimming, Mom was reading a book"
     ]
    },
    {
@@ -2835,7 +2860,12 @@
     "id": "14",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Oyog'im futbol o'ynayotganda og'ridi.",
-    "answer": "My leg hurt while I was playing football"
+    "answer": "My leg hurt while I was playing football",
+    "alsoAccept": [
+     "My leg hurt when I was playing football",
+     "while I was playing football, My leg hurt",
+     "when I was playing football, My leg hurt"
+    ]
    },
    {
     "id": "15",
@@ -3031,7 +3061,12 @@
     "id": "9",
     "kind": "FILL",
     "prompt": "Inglizchaga tarjima qiling: Men kompyuterda ishlayotganimda svet o'chdi.",
-    "answer": "The power went out while I was working on the computer"
+    "answer": "The power went out while I was working on the computer",
+    "alsoAccept": [
+     "The power went out when I was working on the computer",
+     "while I was working on the computer, The power went out",
+     "when I was working on the computer, The power went out"
+    ]
    },
    {
     "id": "10",

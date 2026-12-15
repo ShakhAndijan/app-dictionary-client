@@ -262,6 +262,15 @@ function rewrites(s) {
     // "since yesterday" / "until Friday" belong to the preposition and must stay where they are
     if (m && !/\b(since|until|till|by|before|after|from|for|than|of|with|to)$/i.test(m[1])) out.push(`${m[2]} ${m[1]}`);
   }
+  // "while" and "when" both open a past continuous clause ("He fell while/when he was running"), and that clause may come first.
+  {
+    const cont = String.raw`((?:[\w']+ )?[\w']+ (?:was|were) (?:not )?\w+ing\b[^,]*)`;
+    const other = (c) => (c.toLowerCase() === 'while' ? 'when' : 'while');
+    let w = !QUESTION_START.test(s) && new RegExp(String.raw`^(.+?) (while|when) ` + cont + '$', 'i').exec(s);
+    if (w) out.push(`${w[1]} ${other(w[2])} ${w[3]}`, `${w[2]} ${w[3]}, ${w[1]}`);
+    w = new RegExp(String.raw`^(while|when) ` + cont + ', (.+)$', 'i').exec(s);
+    if (w) out.push(`${other(w[1])} ${w[2]}, ${w[3]}`, `${w[3]} ${w[1].toLowerCase()} ${w[2]}`);
+  }
   // number words and digits
   for (const [w, d] of Object.entries(NUM_WORDS)) {
     const reW = new RegExp(`\\b${w}\\b`, 'i');
