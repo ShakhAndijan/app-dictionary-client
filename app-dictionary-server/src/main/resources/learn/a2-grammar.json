@@ -1014,28 +1014,28 @@
    {
     "id": "1",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «I watched TV when the phone was ringing.»",
+    "prompt": "Qaysi qism xato? «At eight o'clock I watched TV when the phone rang.»",
     "options": [
+     "At eight o'clock",
      "when",
-     "the phone",
-     "was ringing",
+     "the phone rang",
      "I watched TV"
     ],
     "answer": "I watched TV",
-    "explain": "Uzoq jarayon Continuous, qisqa voqea Simple bo'lishi kerak: I was watching TV when the phone rang."
+    "explain": "Soat sakkizda davom etayotgan jarayon Continuous, uni to'xtatgan qisqa voqea Simple: At eight o'clock I was watching TV when the phone rang."
    },
    {
     "id": "2",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «While he cooked dinner, his wife was cleaning the kitchen.»",
+    "prompt": "Qaysi qism xato? «While he cooking dinner, his wife was cleaning the kitchen.»",
     "options": [
-     "he cooked",
+     "he cooking",
      "dinner",
      "While",
      "was cleaning the kitchen"
     ],
-    "answer": "he cooked",
-    "explain": "While bilan jarayon: While he was cooking dinner, his wife was cleaning the kitchen."
+    "answer": "he cooking",
+    "explain": "Past Continuous yordamchi fe'lsiz bo'lmaydi: While he was cooking dinner, his wife was cleaning the kitchen."
    },
    {
     "id": "3",
@@ -1079,15 +1079,15 @@
    {
     "id": "6",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «They played cards while their mother was making tea.»",
+    "prompt": "Qaysi qism xato? «They were play cards while their mother was making tea.»",
     "options": [
      "while",
      "their mother",
-     "They played cards",
+     "were play",
      "was making tea"
     ],
-    "answer": "They played cards",
-    "explain": "While ikkala tomonda parallel jarayon: They were playing cards while their mother was making tea."
+    "answer": "were play",
+    "explain": "Were dan keyin fe'l -ing bilan keladi: They were playing cards while their mother was making tea."
    },
    {
     "id": "7",
@@ -1118,15 +1118,15 @@
    {
     "id": "9",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «It rained and we were going home when the bus arrived.»",
+    "prompt": "Qaysi qism xato? «It was raining, and we was waiting at the bus stop.»",
     "options": [
-     "It rained",
-     "and we were going home",
-     "when",
-     "the bus arrived"
+     "we was waiting",
+     "It was raining",
+     "and",
+     "at the bus stop"
     ],
-    "answer": "It rained",
-    "explain": "Fon jarayon Continuous: It was raining and we were going home when the bus arrived."
+    "answer": "we was waiting",
+    "explain": "We ko'plik, shuning uchun were: It was raining, and we were waiting at the bus stop."
    },
    {
     "id": "10",
@@ -1144,15 +1144,15 @@
    {
     "id": "11",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «I wasn't hearing the alarm because I slept.»",
+    "prompt": "Qaysi qism xato? «I didn't hear the alarm because I slept.»",
     "options": [
-     "wasn't hearing",
+     "didn't hear",
      "the alarm",
      "because",
      "I slept"
     ],
     "answer": "I slept",
-    "explain": "Uyqu jarayon: I wasn't hearing... because I was sleeping. Yoki: I didn't hear the alarm because I was sleeping."
+    "explain": "Budilnik chalingan paytda uyqu davom etayotgan edi, shuning uchun Continuous: I didn't hear the alarm because I was sleeping. Hear holat fe'li, u Simple da qoladi."
    },
    {
     "id": "12",
@@ -3329,15 +3329,15 @@
    {
     "id": "6",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «Did you ever see a whale? I mean, in your whole life.»",
+    "prompt": "Qaysi qism xato? «Have you ever saw a whale?»",
     "options": [
-     "I mean",
-     "in your whole life",
-     "Did you ever see",
-     "a whale"
+     "ever",
+     "a whale",
+     "saw",
+     "Have you"
     ],
-    "answer": "Did you ever see",
-    "explain": "Hayot davomidagi tajriba: Have you ever seen a whale?"
+    "answer": "saw",
+    "explain": "Have dan keyin fe'lning 3-shakli keladi: Have you ever seen a whale?"
    },
    {
     "id": "7",
@@ -4069,15 +4069,15 @@
    {
     "id": "5",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «They have arrived yet, and the party started.»",
+    "prompt": "Qaysi qism xato? «They have arrived yet, so we can start the party.»",
     "options": [
-     "They",
-     "have arrived yet",
-     "the party",
-     "started"
+     "They have arrived",
+     "yet",
+     "so we can start",
+     "the party"
     ],
-    "answer": "have arrived yet",
-    "explain": "Darak gapda already (yoki just): They have already arrived."
+    "answer": "yet",
+    "explain": "Yet tasdiq gapda ishlatilmaydi: They have already arrived, so we can start the party."
    },
    {
     "id": "6",
@@ -5532,14 +5532,15 @@
    {
     "id": "2",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «Did you ever visit London?»",
+    "prompt": "Qaysi qism xato? «Have you visited your grandparents in Samarkand last summer?»",
     "options": [
-     "Did",
-     "London",
-     "ever visit"
+     "Have you visited",
+     "last summer",
+     "in Samarkand",
+     "your grandparents"
     ],
-    "answer": "Did",
-    "explain": "Hayotiy tajriba: Have you ever visited London?"
+    "answer": "Have you visited",
+    "explain": "Last summer — tugagan vaqt, u bilan Past Simple: Did you visit your grandparents in Samarkand last summer?"
    },
    {
     "id": "3",
@@ -5582,14 +5583,15 @@
    {
     "id": "6",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «I lost my passport, so I can't travel now.»",
+    "prompt": "Qaysi qism xato? «I have lost my passport in Paris last year.»",
     "options": [
-     "now",
-     "I",
-     "lost"
+     "have lost",
+     "in Paris",
+     "my passport",
+     "I"
     ],
-    "answer": "lost",
-    "explain": "Natija hozirda: I have lost my passport."
+    "answer": "have lost",
+    "explain": "Last year — tugagan vaqt, u bilan Present Perfect emas, Past Simple: I lost my passport in Paris last year."
    },
    {
     "id": "7",
@@ -5644,14 +5646,14 @@
    {
     "id": "11",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «I didn't finish my homework yet, so I can't go out.»",
+    "prompt": "Qaysi qism xato? «I have finished my homework an hour ago, so I can go out.»",
     "options": [
      "I",
-     "didn't finish",
+     "have finished",
      "my homework"
     ],
-    "answer": "didn't finish",
-    "explain": "Yet va hozirgi natija: I haven't finished my homework yet."
+    "answer": "have finished",
+    "explain": "An hour ago — aniq o'tgan vaqt, u bilan Past Simple: I finished my homework an hour ago."
    },
    {
     "id": "12",
@@ -7154,15 +7156,15 @@
    {
     "id": "10",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «I think Aziz is going to win the game, but I'm not sure.»",
+    "prompt": "Qaysi qism xato? «I think Aziz is going to wins the game.»",
     "options": [
+     "Aziz",
+     "wins",
      "the game",
-     "is going to win",
-     "but I'm not sure",
      "I think"
     ],
-    "answer": "is going to win",
-    "explain": "Ishonch yo'q, fikr: Aziz will win. (Going to dalil bo'lganda ishlatiladi.)"
+    "answer": "wins",
+    "explain": "Going to dan keyin fe'lning birinchi shakli keladi: Aziz is going to win the game."
    },
    {
     "id": "11",
@@ -7863,14 +7865,15 @@
    {
     "id": "8",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «Are they to travel next week?»",
+    "prompt": "Qaysi qism xato? «Are they travel to Bukhara next week?»",
     "options": [
+     "to Bukhara",
      "Are they",
      "next week",
-     "to travel"
+     "travel"
     ],
-    "answer": "to travel",
-    "explain": "Are they travelling next week?"
+    "answer": "travel",
+    "explain": "Kelishilgan reja Present Continuous: Are they travelling to Bukhara next week?"
    },
    {
     "id": "9",
@@ -8507,14 +8510,15 @@
    {
     "id": "2",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «Shall she open the window? It's hot.»",
+    "prompt": "Qaysi qism xato? «Shall I opening the window? It's hot.»",
     "options": [
-     "Shall she",
+     "the window",
+     "opening",
      "It's hot",
-     "open the window"
+     "Shall I"
     ],
-    "answer": "Shall she",
-    "explain": "Shall taklif ma'nosida faqat I / we bilan: Shall I open the window?"
+    "answer": "opening",
+    "explain": "Shall dan keyin fe'lning birinchi shakli keladi: Shall I open the window?"
    },
    {
     "id": "3",
@@ -8569,14 +8573,15 @@
    {
     "id": "7",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «Shall they come to the party with us?»",
+    "prompt": "Qaysi qism xato? «Shall we comes to the party with you?»",
     "options": [
-     "with us",
-     "come to the party",
-     "Shall they"
+     "to the party",
+     "with you",
+     "Shall we",
+     "comes"
     ],
-    "answer": "Shall they",
-    "explain": "Taklif ma'nosida shall faqat I / we: Shall we come...? yoki Will they come...?"
+    "answer": "comes",
+    "explain": "Shall dan keyin fe'l o'zgarmaydi, -s olmaydi: Shall we come to the party with you?"
    },
    {
     "id": "8",
@@ -10106,14 +10111,15 @@
    {
     "id": "11",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «Does she mustn't use the computer?»",
+    "prompt": "Qaysi qism xato? «You mustn't telling anyone my secret.»",
     "options": [
-     "mustn't",
-     "Does she",
-     "use the computer"
+     "telling",
+     "anyone",
+     "You mustn't",
+     "my secret"
     ],
-    "answer": "mustn't",
-    "explain": "Does she have to...? Yoki: She mustn't use the computer."
+    "answer": "telling",
+    "explain": "Mustn't dan keyin fe'lning birinchi shakli keladi: You mustn't tell anyone my secret."
    },
    {
     "id": "12",
@@ -11521,15 +11527,15 @@
    {
     "id": "6",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «They is might late for the meeting.»",
+    "prompt": "Qaysi qism xato? «They might are late for the meeting.»",
     "options": [
      "late",
      "They",
      "for the meeting",
-     "is might"
+     "might are"
     ],
-    "answer": "is might",
-    "explain": "They might be late (is kerak emas)."
+    "answer": "might are",
+    "explain": "Might dan keyin be keladi, are emas: They might be late for the meeting."
    },
    {
     "id": "7",
@@ -16648,14 +16654,14 @@
    {
     "id": "6",
     "kind": "CHOICE",
-    "prompt": "Qaysi qism xato? «There are too much people in the bus.»",
+    "prompt": "Qaysi qism xato? «There are too much people on the bus every morning.»",
     "options": [
-     "in the bus",
+     "on the bus every morning",
      "too much people",
      "There are"
     ],
     "answer": "too much people",
-    "explain": "Sanaladigan ot bilan too many: too many people."
+    "explain": "People sanaladigan ko'plik, shuning uchun too many: There are too many people on the bus every morning."
    },
    {
     "id": "7",

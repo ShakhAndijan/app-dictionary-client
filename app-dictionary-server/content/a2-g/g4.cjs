@@ -75,7 +75,7 @@ module.exports = {
       ["Students don't have to cheat in exams. It is not allowed.", "don't have to", ["Students", "cheat in exams", "It is not allowed"], "Taqiq: Students mustn't cheat in exams."],
       ["I mustn't to forget my keys again.", "mustn't to forget", ["I", "my keys", "again"], "I mustn't forget my keys again (to siz)."],
       ["You haven't to hurry. The train leaves at ten.", "haven't to", ["You", "hurry", "The train leaves at ten"], "You don't have to hurry."],
-      ["Does she mustn't use the computer?", "mustn't", ["Does she", "use the computer"], "Does she have to...? Yoki: She mustn't use the computer."],
+      ["You mustn't telling anyone my secret.", "telling", ["You mustn't","anyone","my secret"], "Mustn't dan keyin fe'lning birinchi shakli keladi: You mustn't tell anyone my secret."],
       ["We mustn't buy a ticket. It's a free concert.", "mustn't buy", ["We", "a ticket", "It's a free concert"], "We don't have to buy a ticket (kerak emas)."]
     ],
     fill: [
@@ -166,7 +166,7 @@ module.exports = {
       ["He might not to come to the party.", "might not to come", ["He", "to the party"], "Might not + fe'l: He might not come."],
       ["We may goes to the beach this weekend.", "may goes", ["We", "to the beach", "this weekend"], "May + birinchi shakl: We may go."],
       ["She might don't know the answer.", "might don't know", ["She", "the answer"], "Inkor: She might not know the answer."],
-      ["They is might late for the meeting.", "is might", ["They", "late", "for the meeting"], "They might be late (is kerak emas)."],
+      ["They might are late for the meeting.", "might are", ["They","late","for the meeting"], "Might dan keyin be keladi, are emas: They might be late for the meeting."],
       ["I may to call you later.", "may to call", ["I", "you", "later"], "I may call you later (to siz)."],
       ["Might he comes tomorrow?", "comes", ["Might he", "tomorrow"], "Might he come tomorrow? (birinchi shakl)."],
       ["It maybe rain this afternoon.", "maybe", ["It", "rain", "this afternoon"], "Maybe — ravish, 'may be' emas. It may rain yoki Maybe it will rain."],

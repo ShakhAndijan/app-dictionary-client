@@ -65,17 +65,17 @@ module.exports = {
       ["I didn't see the sign because I ___ on the phone while I was driving.", "was talking", ["talked", "were talking", "am talking"], "Ikkita parallel jarayon: was driving va was talking. Sabab doimiy fon bo'lganligi uchun Continuous."]
     ],
     error: [
-      ["I watched TV when the phone was ringing.", "I watched TV", ["when", "the phone", "was ringing"], "Uzoq jarayon Continuous, qisqa voqea Simple bo'lishi kerak: I was watching TV when the phone rang."],
-      ["While he cooked dinner, his wife was cleaning the kitchen.", "he cooked", ["While", "dinner", "was cleaning the kitchen"], "While bilan jarayon: While he was cooking dinner, his wife was cleaning the kitchen."],
+      ["At eight o'clock I watched TV when the phone rang.", "I watched TV", ["At eight o'clock", "when", "the phone rang"], "Soat sakkizda davom etayotgan jarayon Continuous, uni to'xtatgan qisqa voqea Simple: At eight o'clock I was watching TV when the phone rang."],
+      ["While he cooking dinner, his wife was cleaning the kitchen.", "he cooking", ["While","dinner","was cleaning the kitchen"], "Past Continuous yordamchi fe'lsiz bo'lmaydi: While he was cooking dinner, his wife was cleaning the kitchen."],
       ["When I was arriving at the station, the train left.", "was arriving", ["When", "at the station", "the train left"], "Kelish — qisqa voqea: When I arrived, the train left (poyezd allaqachon ketgan edi)."],
       ["She was crossing the road when she was seeing her friend.", "was seeing", ["She was crossing", "the road", "her friend"], "See holat fe'li, uni Continuous qilmaymiz, shuningdek bu qisqa voqea: when she saw her friend."],
       ["I was having a bath when somebody was knocking on the door.", "was knocking", ["I was having a bath", "when", "somebody"], "Qisqa voqea Simple: when somebody knocked on the door."],
-      ["They played cards while their mother was making tea.", "They played cards", ["while", "their mother", "was making tea"], "While ikkala tomonda parallel jarayon: They were playing cards while their mother was making tea."],
+      ["They were play cards while their mother was making tea.", "were play", ["while","their mother","was making tea"], "Were dan keyin fe'l -ing bilan keladi: They were playing cards while their mother was making tea."],
       ["He was fell asleep while he was watching a film.", "was fell asleep", ["while", "he was watching", "a film"], "Fell Past Simple, 'was' bilan kelmaydi: He fell asleep while he was watching a film."],
       ["What you were doing when I called you last night?", "What you were doing", ["when", "I called you", "last night"], "Savolda yordamchi fe'l ega oldiga chiqadi: What were you doing when I called you last night?"],
-      ["It rained and we were going home when the bus arrived.", "It rained", ["and we were going home", "when", "the bus arrived"], "Fon jarayon Continuous: It was raining and we were going home when the bus arrived."],
+      ["It was raining, and we was waiting at the bus stop.", "we was waiting", ["It was raining","and","at the bus stop"], "We ko'plik, shuning uchun were: It was raining, and we were waiting at the bus stop."],
       ["Sardor was breaking his arm when he was playing football.", "was breaking", ["Sardor", "when he was playing", "football"], "Qo'l sinishi — qisqa voqea, Simple: Sardor broke his arm while he was playing football."],
-      ["I wasn't hearing the alarm because I slept.", "I slept", ["wasn't hearing", "the alarm", "because"], "Uyqu jarayon: I wasn't hearing... because I was sleeping. Yoki: I didn't hear the alarm because I was sleeping."],
+      ["I didn't hear the alarm because I slept.", "I slept", ["didn't hear", "the alarm", "because"], "Budilnik chalingan paytda uyqu davom etayotgan edi, shuning uchun Continuous: I didn't hear the alarm because I was sleeping. Hear holat fe'li, u Simple da qoladi."],
       ["While we were having lunch, the lights was going out.", "was going out", ["While", "we were having lunch", "the lights"], "Lights ko'plik va qisqa voqea: the lights went out."]
     ],
     fill: [

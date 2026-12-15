@@ -118,7 +118,7 @@ module.exports = {
       ["I don't have time enough to finish.", "time enough", ["I don't have", "to finish"], "Ot oldida enough: enough time."],
       ["She isn't enough tall to play basketball.", "enough tall", ["She isn't", "to play basketball"], "Sifatdan keyin: tall enough."],
       ["It's too much hot to play outside.", "too much hot", ["It's", "to play outside"], "Sifat oldida too (much siz): too hot."],
-      ["There are too much people in the bus.", "too much people", ["There are", "in the bus"], "Sanaladigan ot bilan too many: too many people."],
+      ["There are too much people on the bus every morning.", "too much people", ["There are", "on the bus every morning"], "People sanaladigan ko'plik, shuning uchun too many: There are too many people on the bus every morning."],
       ["There aren't enough chairs, so we need too more.", "too more", ["There aren't enough chairs", "so we need"], "Too more shakli yo'q: so we need more."],
       ["The room is too small enough for ten people.", "too small enough", ["The room is", "for ten people"], "Too va enough birga kelmaydi: too small yoki big enough."],
       ["It's too cold for us go swimming.", "for us go", ["It's too cold", "swimming"], "For us to go swimming: to kerak."],
