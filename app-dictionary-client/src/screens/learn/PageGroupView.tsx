@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { colors, themed } from '../../theme/colors';
@@ -8,7 +7,8 @@ import * as learnApi from '../../api/learnApi';
 import { CheckResult, Skill } from '../../api/learnApi';
 import AudioPlayer from './AudioPlayer';
 import { ExerciseData } from './ExerciseView';
-import { SERIF, Steps } from './learnUi';
+import { Steps } from './learnUi';
+import ReadingText, { TextPeek } from './ReadingText';
 
 /**
  * Consecutive items that share the same text (reading) or audio (listening) form one page;
@@ -26,60 +26,6 @@ export function pageGroups(skill: Skill, items: ExerciseData[]): ExerciseData[][
     else groups.push([it]);
   }
   return groups;
-}
-
-const TEXT_SIZES = [15, 17, 19, 21];
-const SIZE_KEY = 'reading_size';
-
-/** The text of a reading page, with its length and a letter size the learner can change. */
-function ReadingText({ text, number, onQuestions }: { text: string; number: number; onQuestions: () => void }) {
-  const [size, setSize] = useState(1);
-  useEffect(() => {
-    AsyncStorage.getItem(SIZE_KEY)
-      .then((v) => {
-        const n = Number(v ?? 1);
-        if (TEXT_SIZES[n]) setSize(n);
-      })
-      .catch(() => undefined);
-  }, []);
-  const change = (n: number) => {
-    setSize(n);
-    AsyncStorage.setItem(SIZE_KEY, String(n)).catch(() => undefined);
-  };
-  const words = text.split(/\s+/).filter(Boolean).length;
-  const smallest = size === 0;
-  const biggest = size === TEXT_SIZES.length - 1;
-
-  return (
-    <View style={styles.card}>
-      <View style={styles.textHead}>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.textTitle}>Matn {number}</Text>
-          <Text style={styles.textSub}>
-            {words} ta so'z, taxminan {Math.max(1, Math.round(words / 100))} daqiqa
-          </Text>
-        </View>
-        <View style={styles.sizes}>
-          <Pressable style={[styles.sizeBtn, smallest && styles.off]} disabled={smallest} onPress={() => change(size - 1)} accessibilityLabel="Harfni kichraytirish">
-            <Text style={styles.sizeText}>A−</Text>
-          </Pressable>
-          <Pressable style={[styles.sizeBtn, biggest && styles.off]} disabled={biggest} onPress={() => change(size + 1)} accessibilityLabel="Harfni kattalashtirish">
-            <Text style={styles.sizeText}>A+</Text>
-          </Pressable>
-        </View>
-      </View>
-      <View style={styles.textBody}>
-        {text.split(/\n\s*\n/).map((p, i) => (
-          <Text key={i} selectable style={[styles.paragraph, { fontSize: TEXT_SIZES[size], lineHeight: Math.round(TEXT_SIZES[size] * 1.65) }]}>
-            {p}
-          </Text>
-        ))}
-        <Pressable style={({ pressed }) => [styles.more, pressed && { opacity: 0.8 }]} onPress={onQuestions}>
-          <Text style={styles.moreText}>Savollarga o'tish</Text>
-        </Pressable>
-      </View>
-    </View>
-  );
 }
 
 interface Props {
@@ -176,9 +122,11 @@ export default function PageGroupView({ code, reading, groups, onFinish }: Props
 
       <ScrollView ref={scroll} style={styles.flex} contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
         {showText ? (
-          <ReadingText key={gi} text={group[0].passage!} number={gi + 1} onQuestions={() => openTab('questions')} />
+          <ReadingText key={gi} text={group[0].passage!} number={gi + 1} total={groups.length} questions={group.length} onQuestions={() => openTab('questions')} />
         ) : (
-          group.map((it, n) => {
+          <>
+            {reading ? <TextPeek key={gi} text={group[0].passage!} /> : null}
+            {group.map((it, n) => {
             const fb = feedback?.[it.id];
             const v = values[it.id] ?? '';
             const blank = it.prompt.split('___');
@@ -244,7 +192,8 @@ export default function PageGroupView({ code, reading, groups, onFinish }: Props
                 ) : null}
               </View>
             );
-          })
+          })}
+          </>
         )}
         {error ? <Text style={styles.error}>{error}</Text> : null}
       </ScrollView>
@@ -298,17 +247,8 @@ const styles = themed(() =>
     audioHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
     list: { padding: 14, gap: 12 },
     card: { borderRadius: 20, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
-    textHead: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingLeft: 16, paddingRight: 12, borderBottomWidth: 1, borderBottomColor: colors.border },
     textTitle: { color: colors.text, fontSize: 16, fontWeight: '800' },
     textSub: { color: colors.textMuted, fontSize: 13 },
-    sizes: { flexDirection: 'row', padding: 3, borderRadius: 999, backgroundColor: colors.background },
-    sizeBtn: { minWidth: 42, alignItems: 'center', paddingVertical: 8, borderRadius: 999 },
-    sizeText: { color: colors.text, fontSize: 13, fontWeight: '800' },
-    off: { opacity: 0.35 },
-    textBody: { padding: 16, gap: 14 },
-    paragraph: { color: colors.text, fontFamily: SERIF },
-    more: { alignItems: 'center', paddingVertical: 14, borderRadius: 14, backgroundColor: colors.indigoBg, marginTop: 6 },
-    moreText: { color: colors.indigoText, fontSize: 15, fontWeight: '800' },
     q: { padding: 16, gap: 12 },
     qFilled: { borderColor: `${colors.primary}66` },
     qHead: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
