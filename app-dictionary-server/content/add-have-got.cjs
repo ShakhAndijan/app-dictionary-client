@@ -200,3 +200,6 @@ for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
 }
 const missing = [...SENTENCES, ...Object.keys(GAPS)].filter((k) => !found.has(k));
 console.log('total', changed, missing.length ? 'NOT FOUND: ' + missing.join(' | ') : 'all listed exercises found');
+
+// The other post-build step for typed and ordered answers: other right clause orders of word-order exercises.
+require('./add-order-variants.cjs');

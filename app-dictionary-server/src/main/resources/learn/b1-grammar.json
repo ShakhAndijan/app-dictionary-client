@@ -956,7 +956,10 @@
      "because"
     ],
     "answer": "My hands are dirty because I have been cooking",
-    "explain": "have / has been + fe'l-ing: ish davomiyligiga e'tibor beriladi (for, since, all day)."
+    "explain": "have / has been + fe'l-ing: ish davomiyligiga e'tibor beriladi (for, since, all day).",
+    "alsoAccept": [
+     "Because I have been cooking my hands are dirty"
+    ]
    },
    {
     "id": "11",
@@ -4886,7 +4889,10 @@
      "I"
     ],
     "answer": "When I arrived, the film had started",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "The film had started when I arrived"
+    ]
    },
    {
     "id": "2",
@@ -4901,7 +4907,10 @@
      "She"
     ],
     "answer": "She had left before I called",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "Before I called she had left"
+    ]
    },
    {
     "id": "3",
@@ -4917,7 +4926,10 @@
      "had"
     ],
     "answer": "They had eaten when we got there",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "When we got there they had eaten"
+    ]
    },
    {
     "id": "4",
@@ -4996,7 +5008,10 @@
      "before"
     ],
     "answer": "She hadn't called before she came",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "Before she came she hadn't called"
+    ]
    },
    {
     "id": "9",
@@ -5013,7 +5028,10 @@
      "bus"
     ],
     "answer": "I was late because the bus had left",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "Because the bus had left I was late"
+    ]
    },
    {
     "id": "10",
@@ -5048,7 +5066,10 @@
      "eaten,"
     ],
     "answer": "After he had eaten, he went to bed",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "He went to bed after he had eaten"
+    ]
    },
    {
     "id": "12",
@@ -5065,7 +5086,10 @@
      "the"
     ],
     "answer": "The thief had gone when the police came",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "When the police came the thief had gone"
+    ]
    },
    {
     "id": "13",
@@ -5101,7 +5125,10 @@
      "She"
     ],
     "answer": "She was sad because she had lost her ring",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "Because she had lost her ring she was sad"
+    ]
    },
    {
     "id": "15",
@@ -5117,7 +5144,10 @@
      "when"
     ],
     "answer": "He had already left when I arrived",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "When I arrived he had already left"
+    ]
    },
    {
     "id": "16",
@@ -5166,7 +5196,10 @@
      "left"
     ],
     "answer": "Had they already left when you arrived",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "When you arrived had they already left"
+    ]
    },
    {
     "id": "19",
@@ -5181,7 +5214,10 @@
      "failed"
     ],
     "answer": "He failed because he hadn't studied",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "Because he hadn't studied he failed"
+    ]
    },
    {
     "id": "20",
@@ -5213,7 +5249,10 @@
      "before"
     ],
     "answer": "The match had begun before we arrived",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "Before we arrived the match had begun"
+    ]
    },
    {
     "id": "22",
@@ -5231,7 +5270,10 @@
      "years"
     ],
     "answer": "I had known him for years before we married",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "Before we married I had known him for years"
+    ]
    },
    {
     "id": "23",
@@ -5247,7 +5289,10 @@
      "had"
     ],
     "answer": "They had finished dinner when I came",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "When I came they had finished dinner"
+    ]
    },
    {
     "id": "24",
@@ -5281,7 +5326,10 @@
      "We"
     ],
     "answer": "We were tired because we had walked all day",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "Because we had walked all day we were tired"
+    ]
    },
    {
     "id": "26",
@@ -5298,7 +5346,10 @@
      "he"
     ],
     "answer": "Before he came, I had cleaned the house",
-    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi."
+    "explain": "Ikki o'tgan voqeadan oldin sodir bo'lganiga had + 3-shakl ishlatiladi.",
+    "alsoAccept": [
+     "I had cleaned the house before he came"
+    ]
    },
    {
     "id": "27",
@@ -6459,7 +6510,10 @@
      "will"
     ],
     "answer": "Because it's cold, I will close the door",
-    "explain": "Reja yoki belgi bo'lsa going to, kelishilgan uchrashuv bo'lsa Present Continuous, shu zahoti qaror bo'lsa will."
+    "explain": "Reja yoki belgi bo'lsa going to, kelishilgan uchrashuv bo'lsa Present Continuous, shu zahoti qaror bo'lsa will.",
+    "alsoAccept": [
+     "I will close the door because it's cold"
+    ]
    },
    {
     "id": "14",
@@ -7629,7 +7683,10 @@
      "I"
     ],
     "answer": "I will call you when I arrive",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "When I arrive I will call you"
+    ]
    },
    {
     "id": "2",
@@ -7644,7 +7701,10 @@
      "until"
     ],
     "answer": "She will wait until he comes",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "Until he comes she will wait"
+    ]
    },
    {
     "id": "3",
@@ -7661,7 +7721,10 @@
      "rains"
     ],
     "answer": "If it rains tomorrow, we will stay home",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "We will stay home if it rains tomorrow"
+    ]
    },
    {
     "id": "4",
@@ -7695,7 +7758,10 @@
      "the"
     ],
     "answer": "Before you leave, please lock the door",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "Please lock the door before you leave"
+    ]
    },
    {
     "id": "6",
@@ -7713,7 +7779,10 @@
      "buy"
     ],
     "answer": "I'll buy milk when I go to the shop",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "When I go to the shop I'll buy milk"
+    ]
    },
    {
     "id": "7",
@@ -7728,7 +7797,10 @@
      "arrives"
     ],
     "answer": "We will start when everyone arrives",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "When everyone arrives we will start"
+    ]
    },
    {
     "id": "8",
@@ -7745,7 +7817,10 @@
      "passes"
     ],
     "answer": "He'll be happy if she passes the exam",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "If she passes the exam he'll be happy"
+    ]
    },
    {
     "id": "9",
@@ -7762,7 +7837,10 @@
      "rain"
     ],
     "answer": "I won't go out until the rain stops",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "Until the rain stops I won't go out"
+    ]
    },
    {
     "id": "10",
@@ -7778,7 +7856,10 @@
      "When"
     ],
     "answer": "When she gets home, she'll cook dinner",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "She'll cook dinner when she gets home"
+    ]
    },
    {
     "id": "11",
@@ -7811,7 +7892,10 @@
      "I'll"
     ],
     "answer": "I'll stay here until you come back",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "Until you come back I'll stay here"
+    ]
    },
    {
     "id": "13",
@@ -7828,7 +7912,10 @@
      "eat,"
     ],
     "answer": "After we eat, we'll go for a walk",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "We'll go for a walk after we eat"
+    ]
    },
    {
     "id": "14",
@@ -7844,7 +7931,10 @@
      "when"
     ],
     "answer": "They'll call us when they get there",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "When they get there they'll call us"
+    ]
    },
    {
     "id": "15",
@@ -7860,7 +7950,10 @@
      "it"
     ],
     "answer": "Don't open it before I say so",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "Before I say so don't open it"
+    ]
    },
    {
     "id": "16",
@@ -7877,7 +7970,10 @@
      "he'll"
     ],
     "answer": "If he doesn't hurry, he'll miss the bus",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "He'll miss the bus if he doesn't hurry"
+    ]
    },
    {
     "id": "17",
@@ -7894,7 +7990,10 @@
      "if"
     ],
     "answer": "I'll lend you money if you need it",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "If you need it I'll lend you money"
+    ]
    },
    {
     "id": "18",
@@ -7910,7 +8009,10 @@
      "we'll"
     ],
     "answer": "When the film ends, we'll go home",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "We'll go home when the film ends"
+    ]
    },
    {
     "id": "19",
@@ -7943,7 +8045,10 @@
      "She'll"
     ],
     "answer": "She'll be tired when she comes back",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "When she comes back she'll be tired"
+    ]
    },
    {
     "id": "21",
@@ -7959,7 +8064,10 @@
      "ready"
     ],
     "answer": "I'll wait here until you are ready",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "Until you are ready I'll wait here"
+    ]
    },
    {
     "id": "22",
@@ -7976,7 +8084,10 @@
      "we"
     ],
     "answer": "If we don't leave now, we'll be late",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "We'll be late if we don't leave now"
+    ]
    },
    {
     "id": "23",
@@ -7994,7 +8105,10 @@
      "he"
     ],
     "answer": "Before he goes to bed, he'll brush his teeth",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "He'll brush his teeth before he goes to bed"
+    ]
    },
    {
     "id": "24",
@@ -8009,7 +8123,10 @@
      "have"
     ],
     "answer": "Call me when you have time",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "When you have time call me"
+    ]
    },
    {
     "id": "25",
@@ -8027,7 +8144,10 @@
      "it"
     ],
     "answer": "I'll tell you the news when I know it",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "When I know it I'll tell you the news"
+    ]
    },
    {
     "id": "26",
@@ -8045,7 +8165,10 @@
      "sunny"
     ],
     "answer": "If it is sunny on Sunday, we'll go swimming",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "We'll go swimming if it is sunny on Sunday"
+    ]
    },
    {
     "id": "27",
@@ -8062,7 +8185,10 @@
      "your"
     ],
     "answer": "Please wait until the doctor calls your name",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "Until the doctor calls your name please wait"
+    ]
    },
    {
     "id": "28",
@@ -8096,7 +8222,10 @@
      "work"
     ],
     "answer": "He'll phone you after he finishes work",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "After he finishes work he'll phone you"
+    ]
    },
    {
     "id": "30",
@@ -8113,7 +8242,10 @@
      "the"
     ],
     "answer": "When I am older, I'll travel the world",
-    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple."
+    "explain": "When, if, as soon as, before, until dan keyin will yo'q, faqat Present Simple.",
+    "alsoAccept": [
+     "I'll travel the world when I am older"
+    ]
    }
   ],
   "theory": {
@@ -9041,7 +9173,10 @@
      "blue"
     ],
     "answer": "If you mix blue and yellow, you get green",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "You get green if you mix blue and yellow"
+    ]
    },
    {
     "id": "3",
@@ -9057,7 +9192,10 @@
      "heat"
     ],
     "answer": "Water boils if you heat it enough",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "If you heat it enough Water boils"
+    ]
    },
    {
     "id": "4",
@@ -9073,7 +9211,10 @@
      "If"
     ],
     "answer": "If it rains, the streets get wet",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "The streets get wet if it rains"
+    ]
    },
    {
     "id": "5",
@@ -9091,7 +9232,10 @@
      "take"
     ],
     "answer": "If I have a headache, I take a tablet",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "I take a tablet if I have a headache"
+    ]
    },
    {
     "id": "6",
@@ -9124,7 +9268,10 @@
      "door"
     ],
     "answer": "If you press this button, the door opens",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "The door opens if you press this button"
+    ]
    },
    {
     "id": "8",
@@ -9140,7 +9287,10 @@
      "her"
     ],
     "answer": "If she calls, I will tell her",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "I will tell her if she calls"
+    ]
    },
    {
     "id": "9",
@@ -9157,7 +9307,10 @@
      "will"
     ],
     "answer": "If it snows tonight, we will stay home",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "We will stay home if it snows tonight"
+    ]
    },
    {
     "id": "10",
@@ -9175,7 +9328,10 @@
      "you"
     ],
     "answer": "If you don't hurry, you will miss the train",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "You will miss the train if you don't hurry"
+    ]
    },
    {
     "id": "11",
@@ -9193,7 +9349,10 @@
      "my"
     ],
     "answer": "I will lend you my car if you ask",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "If you ask I will lend you my car"
+    ]
    },
    {
     "id": "12",
@@ -9210,7 +9369,10 @@
      "be"
     ],
     "answer": "She will be angry if you are late",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "If you are late she will be angry"
+    ]
    },
    {
     "id": "13",
@@ -9226,7 +9388,10 @@
      "If"
     ],
     "answer": "If he studies hard, he will pass",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "He will pass if he studies hard"
+    ]
    },
    {
     "id": "14",
@@ -9242,7 +9407,10 @@
      "We"
     ],
     "answer": "We won't go out if it rains",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "If it rains we won't go out"
+    ]
    },
    {
     "id": "15",
@@ -9259,7 +9427,10 @@
      "too"
     ],
     "answer": "If you eat too much, you feel sick",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "You feel sick if you eat too much"
+    ]
    },
    {
     "id": "16",
@@ -9309,7 +9480,10 @@
      "I"
     ],
     "answer": "If I don't understand, I ask the teacher",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "I ask the teacher if I don't understand"
+    ]
    },
    {
     "id": "19",
@@ -9327,7 +9501,10 @@
      "if"
     ],
     "answer": "He will get fat if he eats so much",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "If he eats so much he will get fat"
+    ]
    },
    {
     "id": "20",
@@ -9345,7 +9522,10 @@
      "What"
     ],
     "answer": "What will you do if you lose your job",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "If you lose your job what will you do"
+    ]
    },
    {
     "id": "21",
@@ -9378,7 +9558,10 @@
      "you"
     ],
     "answer": "If you lose your key, call me",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "Call me if you lose your key"
+    ]
    },
    {
     "id": "23",
@@ -9430,7 +9613,10 @@
      "him"
     ],
     "answer": "If he asks me, I will help him",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "I will help him if he asks me"
+    ]
    },
    {
     "id": "26",
@@ -9447,7 +9633,10 @@
      "seat"
     ],
     "answer": "Come early if you want a good seat",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "If you want a good seat come early"
+    ]
    },
    {
     "id": "27",
@@ -9463,7 +9652,10 @@
      "will"
     ],
     "answer": "You will feel better if you rest",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "If you rest you will feel better"
+    ]
    },
    {
     "id": "28",
@@ -9480,7 +9672,10 @@
      "exam,"
     ],
     "answer": "If I pass the exam, I will celebrate",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "I will celebrate if I pass the exam"
+    ]
    },
    {
     "id": "29",
@@ -9498,7 +9693,10 @@
      "coat,"
     ],
     "answer": "If you wear a coat, you won't be cold",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "You won't be cold if you wear a coat"
+    ]
    },
    {
     "id": "30",
@@ -9515,7 +9713,10 @@
      "needs"
     ],
     "answer": "She will call you if she needs help",
-    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will."
+    "explain": "Haqiqat bo'lsa ikkala qismda Present Simple, kelajak natija bo'lsa asosiy gapda will.",
+    "alsoAccept": [
+     "If she needs help she will call you"
+    ]
    }
   ],
   "theory": {
@@ -10423,7 +10624,10 @@
      "she"
     ],
     "answer": "If she lived here, we would meet more often",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "We would meet more often if she lived here"
+    ]
    },
    {
     "id": "2",
@@ -10441,7 +10645,10 @@
      "the"
     ],
     "answer": "I would travel the world if I were rich",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If I were rich I would travel the world"
+    ]
    },
    {
     "id": "3",
@@ -10458,7 +10665,10 @@
      "I"
     ],
     "answer": "If I were you, I would study more",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "I would study more if I were you"
+    ]
    },
    {
     "id": "4",
@@ -10476,7 +10686,10 @@
      "you"
     ],
     "answer": "What would you do if you won the lottery",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If you won the lottery what would you do"
+    ]
    },
    {
     "id": "5",
@@ -10494,7 +10707,10 @@
      "If"
     ],
     "answer": "If we had a garden, we would grow roses",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "We would grow roses if we had a garden"
+    ]
    },
    {
     "id": "6",
@@ -10511,7 +10727,10 @@
      "you"
     ],
     "answer": "He would help you if he knew how",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If he knew how he would help you"
+    ]
    },
    {
     "id": "7",
@@ -10529,7 +10748,10 @@
      "we"
     ],
     "answer": "If it wasn't so cold, we would go out",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "We would go out if it wasn't so cold"
+    ]
    },
    {
     "id": "8",
@@ -10546,7 +10768,10 @@
      "find"
     ],
     "answer": "If she moved, she would find a job",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "She would find a job if she moved"
+    ]
    },
    {
     "id": "9",
@@ -10563,7 +10788,10 @@
      "me"
     ],
     "answer": "I wouldn't tell anyone if you told me",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If you told me I wouldn't tell anyone"
+    ]
    },
    {
     "id": "10",
@@ -10581,7 +10809,10 @@
      "If"
     ],
     "answer": "If they knew the truth, they would be angry",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "They would be angry if they knew the truth"
+    ]
    },
    {
     "id": "11",
@@ -10598,7 +10829,10 @@
      "you"
     ],
     "answer": "Where would you live if you could choose",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If you could choose where would you live"
+    ]
    },
    {
     "id": "12",
@@ -10615,7 +10849,10 @@
      "sleep"
     ],
     "answer": "If I didn't work, I would sleep late",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "I would sleep late if I didn't work"
+    ]
    },
    {
     "id": "13",
@@ -10633,7 +10870,10 @@
      "My"
     ],
     "answer": "My brother would pass the exam if he studied",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If he studied my brother would pass the exam"
+    ]
    },
    {
     "id": "14",
@@ -10666,7 +10906,10 @@
      "We"
     ],
     "answer": "We would be late if we walked",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If we walked we would be late"
+    ]
    },
    {
     "id": "16",
@@ -10683,7 +10926,10 @@
      "ghost,"
     ],
     "answer": "If I saw a ghost, I would scream",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "I would scream if I saw a ghost"
+    ]
    },
    {
     "id": "17",
@@ -10700,7 +10946,10 @@
      "you"
     ],
     "answer": "What would you say if he asked you",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If he asked you what would you say"
+    ]
    },
    {
     "id": "18",
@@ -10718,7 +10967,10 @@
      "he"
     ],
     "answer": "If he earned more, he would buy a house",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "He would buy a house if he earned more"
+    ]
    },
    {
     "id": "19",
@@ -10735,7 +10987,10 @@
      "eat"
     ],
     "answer": "I wouldn't eat that if I were you",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If I were you I wouldn't eat that"
+    ]
    },
    {
     "id": "20",
@@ -10753,7 +11008,10 @@
      "If"
     ],
     "answer": "If the weather were better, we would go out",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "We would go out if the weather were better"
+    ]
    },
    {
     "id": "21",
@@ -10771,7 +11029,10 @@
      "she"
     ],
     "answer": "She would call you if she had your number",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If she had your number she would call you"
+    ]
    },
    {
     "id": "22",
@@ -10788,7 +11049,10 @@
      "Tom"
     ],
     "answer": "If Tom came early, we would start sooner",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "We would start sooner if Tom came early"
+    ]
    },
    {
     "id": "23",
@@ -10806,7 +11070,10 @@
      "They"
     ],
     "answer": "They would buy a house if they saved enough",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If they saved enough they would buy a house"
+    ]
    },
    {
     "id": "24",
@@ -10822,7 +11089,10 @@
      "Would"
     ],
     "answer": "Would you go if they invited you",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If they invited you would you go"
+    ]
    },
    {
     "id": "25",
@@ -10839,7 +11109,10 @@
      "he"
     ],
     "answer": "He would be fitter if he played sport",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If he played sport he would be fitter"
+    ]
    },
    {
     "id": "26",
@@ -10856,7 +11129,10 @@
      "play"
     ],
     "answer": "If I were taller, I would play basketball",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "I would play basketball if I were taller"
+    ]
    },
    {
     "id": "27",
@@ -10874,7 +11150,10 @@
      "you"
     ],
     "answer": "My mother would be proud if she saw you",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If she saw you my mother would be proud"
+    ]
    },
    {
     "id": "28",
@@ -10891,7 +11170,10 @@
      "didn't"
     ],
     "answer": "If you didn't smoke, you would feel better",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "You would feel better if you didn't smoke"
+    ]
    },
    {
     "id": "29",
@@ -10907,7 +11189,10 @@
      "the"
     ],
     "answer": "What would happen if the sun disappeared",
-    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q."
+    "explain": "Xayol qilsak: if + Past Simple, would + fe'l. If dan keyin would yo'q.",
+    "alsoAccept": [
+     "If the sun disappeared what would happen"
+    ]
    },
    {
     "id": "30",
@@ -11814,7 +12099,10 @@
      "would"
     ],
     "answer": "If I had known, I would have called",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "I would have called if I had known"
+    ]
    },
    {
     "id": "2",
@@ -11831,7 +12119,10 @@
      "she"
     ],
     "answer": "She would have passed if she had studied",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "If she had studied she would have passed"
+    ]
    },
    {
     "id": "3",
@@ -11848,7 +12139,10 @@
      "If"
     ],
     "answer": "If we had left earlier, we'd have arrived",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "We'd have arrived if we had left earlier"
+    ]
    },
    {
     "id": "4",
@@ -11866,7 +12160,10 @@
      "better"
     ],
     "answer": "They would have won if they had played better",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "If they had played better they would have won"
+    ]
    },
    {
     "id": "5",
@@ -11884,7 +12181,10 @@
      "If"
     ],
     "answer": "If it hadn't rained, we would have gone out",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "We would have gone out if it hadn't rained"
+    ]
    },
    {
     "id": "6",
@@ -11902,7 +12202,10 @@
      "if"
     ],
     "answer": "I wouldn't have missed the bus if I'd hurried",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "If I'd hurried I wouldn't have missed the bus"
+    ]
    },
    {
     "id": "7",
@@ -11919,7 +12222,10 @@
      "had"
     ],
     "answer": "If you had asked, I would have helped",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "I would have helped if you had asked"
+    ]
    },
    {
     "id": "8",
@@ -11937,7 +12243,10 @@
      "would"
     ],
     "answer": "If she had seen him, she would have waved",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "She would have waved if she had seen him"
+    ]
    },
    {
     "id": "9",
@@ -11955,7 +12264,10 @@
      "been"
     ],
     "answer": "If I had been rich, I would have travelled",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "I would have travelled if I had been rich"
+    ]
    },
    {
     "id": "10",
@@ -11973,7 +12285,10 @@
      "they"
     ],
     "answer": "If they had invited us, we would have come",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "We would have come if they had invited us"
+    ]
    },
    {
     "id": "11",
@@ -11991,7 +12306,10 @@
      "you"
     ],
     "answer": "She wouldn't have cried if you had been kinder",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "If you had been kinder she wouldn't have cried"
+    ]
    },
    {
     "id": "12",
@@ -12009,7 +12327,10 @@
      "carefully,"
     ],
     "answer": "If he had driven carefully, he wouldn't have crashed",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "He wouldn't have crashed if he had driven carefully"
+    ]
    },
    {
     "id": "13",
@@ -12027,7 +12348,10 @@
      "had"
     ],
     "answer": "If we had taken a taxi, we'd have arrived",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "We'd have arrived if we had taken a taxi"
+    ]
    },
    {
     "id": "14",
@@ -12045,7 +12369,10 @@
      "had"
     ],
     "answer": "Would you have gone if they had asked you",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "If they had asked you would you have gone"
+    ]
    },
    {
     "id": "15",
@@ -12063,7 +12390,10 @@
      "hadn't"
     ],
     "answer": "If I hadn't been ill, I would have come",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "I would have come if I hadn't been ill"
+    ]
    },
    {
     "id": "16",
@@ -12081,7 +12411,10 @@
      "had"
     ],
     "answer": "She would have called if she had had time",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "If she had had time she would have called"
+    ]
    },
    {
     "id": "17",
@@ -12115,7 +12448,10 @@
      "They"
     ],
     "answer": "They wouldn't have lost if they had trained",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "If they had trained they wouldn't have lost"
+    ]
    },
    {
     "id": "19",
@@ -12133,7 +12469,10 @@
      "had"
     ],
     "answer": "If you had told me, I would have stayed",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "I would have stayed if you had told me"
+    ]
    },
    {
     "id": "20",
@@ -12151,7 +12490,10 @@
      "I"
     ],
     "answer": "I would have helped you if I had known",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "If I had known I would have helped you"
+    ]
    },
    {
     "id": "21",
@@ -12169,7 +12511,10 @@
      "sunny,"
     ],
     "answer": "If it had been sunny, we would have swum",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "We would have swum if it had been sunny"
+    ]
    },
    {
     "id": "22",
@@ -12187,7 +12532,10 @@
      "I"
     ],
     "answer": "If I had studied harder, I would have passed",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "I would have passed if I had studied harder"
+    ]
    },
    {
     "id": "23",
@@ -12205,7 +12553,10 @@
      "forgotten,"
     ],
     "answer": "If she hadn't forgotten, she would have brought it",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "She would have brought it if she hadn't forgotten"
+    ]
    },
    {
     "id": "24",
@@ -12223,7 +12574,10 @@
      "We"
     ],
     "answer": "We would have been late if we had stopped",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "If we had stopped we would have been late"
+    ]
    },
    {
     "id": "25",
@@ -12241,7 +12595,10 @@
      "they"
     ],
     "answer": "If they had worked harder, they would have succeeded",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "They would have succeeded if they had worked harder"
+    ]
    },
    {
     "id": "26",
@@ -12258,7 +12615,10 @@
      "wouldn't"
     ],
     "answer": "I wouldn't have said that if I'd known",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "If I'd known I wouldn't have said that"
+    ]
    },
    {
     "id": "27",
@@ -12293,7 +12653,10 @@
      "asked"
     ],
     "answer": "She would have helped if you had asked",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "If you had asked she would have helped"
+    ]
    },
    {
     "id": "29",
@@ -12310,7 +12673,10 @@
      "we"
     ],
     "answer": "If we had known, we would have waited",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "We would have waited if we had known"
+    ]
    },
    {
     "id": "30",
@@ -12328,7 +12694,10 @@
      "had"
     ],
     "answer": "Where would you have gone if you had won",
-    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3."
+    "explain": "If dan keyin would ishlatilmaydi: if + had + V3, natijada would have + V3.",
+    "alsoAccept": [
+     "If you had won where would you have gone"
+    ]
    }
   ],
   "theory": {
@@ -14990,7 +15359,10 @@
      "You"
     ],
     "answer": "You shouldn't drive when you are tired",
-    "explain": "Must / have to: majburiyat; should / ought to: maslahat; don't have to: shart emas; mustn't: mumkin emas."
+    "explain": "Must / have to: majburiyat; should / ought to: maslahat; don't have to: shart emas; mustn't: mumkin emas.",
+    "alsoAccept": [
+     "When you are tired you shouldn't drive"
+    ]
    },
    {
     "id": "27",
@@ -32355,7 +32727,10 @@
      "because"
     ],
     "answer": "We stayed home because it was raining",
-    "explain": "Although + gap, despite / in spite of + ot yoki -ing. Because + gap, because of + ot. In order to + fe'l."
+    "explain": "Although + gap, despite / in spite of + ot yoki -ing. Because + gap, because of + ot. In order to + fe'l.",
+    "alsoAccept": [
+     "Because it was raining we stayed home"
+    ]
    },
    {
     "id": "7",
@@ -32592,7 +32967,10 @@
      "bed"
     ],
     "answer": "I stayed in bed because I felt sick",
-    "explain": "Although + gap, despite / in spite of + ot yoki -ing. Because + gap, because of + ot. In order to + fe'l."
+    "explain": "Although + gap, despite / in spite of + ot yoki -ing. Because + gap, because of + ot. In order to + fe'l.",
+    "alsoAccept": [
+     "Because I felt sick I stayed in bed"
+    ]
    },
    {
     "id": "21",
@@ -32661,7 +33039,10 @@
      "ate"
     ],
     "answer": "Because I was hungry, I ate a sandwich",
-    "explain": "Although + gap, despite / in spite of + ot yoki -ing. Because + gap, because of + ot. In order to + fe'l."
+    "explain": "Although + gap, despite / in spite of + ot yoki -ing. Because + gap, because of + ot. In order to + fe'l.",
+    "alsoAccept": [
+     "I ate a sandwich because I was hungry"
+    ]
    },
    {
     "id": "25",

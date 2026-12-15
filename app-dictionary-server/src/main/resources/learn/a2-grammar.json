@@ -576,7 +576,10 @@
      "her"
     ],
     "answer": "Dilnoza was cooking dinner when her brother called",
-    "explain": "Fon jarayon (was cooking) avval, so'ng uni to'xtatgan qisqa voqea (called)."
+    "explain": "Fon jarayon (was cooking) avval, so'ng uni to'xtatgan qisqa voqea (called).",
+    "alsoAccept": [
+     "When her brother called Dilnoza was cooking dinner"
+    ]
    },
    {
     "id": "8",
@@ -615,7 +618,12 @@
      "garden"
     ],
     "answer": "The children were playing in the garden while their parents were talking",
-    "explain": "Ikki parallel jarayon: while bilan ulangan ikkita Past Continuous."
+    "explain": "Ikki parallel jarayon: while bilan ulangan ikkita Past Continuous.",
+    "alsoAccept": [
+     "While their parents were talking the children were playing in the garden",
+     "While the children were playing in the garden their parents were talking",
+     "Their parents were talking while the children were playing in the garden"
+    ]
    },
    {
     "id": "10",
@@ -674,7 +682,10 @@
      "when"
     ],
     "answer": "Were they waiting for the bus when you saw them",
-    "explain": "Savolda Were gap boshiga chiqadi, ega o'rtada, vaqt ravishi oxirida."
+    "explain": "Savolda Were gap boshiga chiqadi, ega o'rtada, vaqt ravishi oxirida.",
+    "alsoAccept": [
+     "When you saw them were they waiting for the bus"
+    ]
    }
   ],
   "theory": {
@@ -1320,7 +1331,10 @@
      "work"
     ],
     "answer": "I was walking to work when I saw an accident",
-    "explain": "Jarayon (was walking) avval, uni to'xtatgan qisqa voqea (saw) when dan keyin."
+    "explain": "Jarayon (was walking) avval, uni to'xtatgan qisqa voqea (saw) when dan keyin.",
+    "alsoAccept": [
+     "When I saw an accident I was walking to work"
+    ]
    },
    {
     "id": "8",
@@ -1340,7 +1354,12 @@
      "my"
     ],
     "answer": "While my father was reading the news my mother was cooking",
-    "explain": "While qismi boshida: ikkita parallel Past Continuous."
+    "explain": "While qismi boshida: ikkita parallel Past Continuous.",
+    "alsoAccept": [
+     "My mother was cooking while my father was reading the news",
+     "While my mother was cooking my father was reading the news",
+     "My father was reading the news while my mother was cooking"
+    ]
    },
    {
     "id": "9",
@@ -1359,7 +1378,10 @@
      "came"
     ],
     "answer": "When the teacher came in the students were talking loudly",
-    "explain": "When + Past Simple (came), asosiy qism — Continuous (were talking)."
+    "explain": "When + Past Simple (came), asosiy qism — Continuous (were talking).",
+    "alsoAccept": [
+     "The students were talking loudly when the teacher came in"
+    ]
    },
    {
     "id": "10",
@@ -1378,7 +1400,10 @@
      "street"
     ],
     "answer": "She was crossing the street when she dropped her phone",
-    "explain": "Jarayon + qisqa voqea: ko'chadan o'tayotganida telefonni tushirib yubordi."
+    "explain": "Jarayon + qisqa voqea: ko'chadan o'tayotganida telefonni tushirib yubordi.",
+    "alsoAccept": [
+     "When she dropped her phone she was crossing the street"
+    ]
    },
    {
     "id": "11",
@@ -1412,7 +1437,10 @@
      "sleeping"
     ],
     "answer": "Were you sleeping when the earthquake started",
-    "explain": "Savol: Were + you + -ing, qisqa voqea (started) when dan keyin."
+    "explain": "Savol: Were + you + -ing, qisqa voqea (started) when dan keyin.",
+    "alsoAccept": [
+     "When the earthquake started were you sleeping"
+    ]
    }
   ],
   "theory": {
@@ -2070,7 +2098,10 @@
      "to"
     ],
     "answer": "Did you use to walk to school when you were young",
-    "explain": "Savolda did + you + use to + fe'l; use to d siz."
+    "explain": "Savolda did + you + use to + fe'l; use to d siz.",
+    "alsoAccept": [
+     "When you were young did you use to walk to school"
+    ]
    },
    {
     "id": "9",
@@ -2090,7 +2121,10 @@
      "car"
     ],
     "answer": "We didn't use to have a car when I was small",
-    "explain": "Inkor: didn't use to + have; vaqt qismi (when ...) oxirida."
+    "explain": "Inkor: didn't use to + have; vaqt qismi (when ...) oxirida.",
+    "alsoAccept": [
+     "When I was small we didn't use to have a car"
+    ]
    },
    {
     "id": "10",
@@ -6643,7 +6677,10 @@
      "because"
     ],
     "answer": "She won't come to the party because she is ill",
-    "explain": "Inkor: won't + come."
+    "explain": "Inkor: won't + come.",
+    "alsoAccept": [
+     "Because she is ill she won't come to the party"
+    ]
    },
    {
     "id": "10",
@@ -9564,7 +9601,10 @@
      "grandmother"
     ],
     "answer": "I must call my grandmother before it gets too late",
-    "explain": "Shaxsiy majburiyat: must + fe'l."
+    "explain": "Shaxsiy majburiyat: must + fe'l.",
+    "alsoAccept": [
+     "Before it gets too late I must call my grandmother"
+    ]
    },
    {
     "id": "9",
@@ -11038,7 +11078,10 @@
      "you"
     ],
     "answer": "You should see a doctor if you feel sick",
-    "explain": "Maslahat + shart: should + see."
+    "explain": "Maslahat + shart: should + see.",
+    "alsoAccept": [
+     "If you feel sick you should see a doctor"
+    ]
    },
    {
     "id": "8",
@@ -11055,7 +11098,10 @@
      "waste"
     ],
     "answer": "We shouldn't waste water because it is precious",
-    "explain": "Shouldn't + fe'l, because bilan sabab."
+    "explain": "Shouldn't + fe'l, because bilan sabab.",
+    "alsoAccept": [
+     "Because it is precious we shouldn't waste water"
+    ]
    },
    {
     "id": "9",
@@ -11073,7 +11119,10 @@
      "What"
     ],
     "answer": "What should I do if I lose my passport",
-    "explain": "What + should + I + do."
+    "explain": "What + should + I + do.",
+    "alsoAccept": [
+     "If I lose my passport what should I do"
+    ]
    },
    {
     "id": "10",
@@ -11845,7 +11894,10 @@
      "because"
     ],
     "answer": "The shop might be closed because it is Sunday",
-    "explain": "Might be + sabab."
+    "explain": "Might be + sabab.",
+    "alsoAccept": [
+     "Because it is Sunday the shop might be closed"
+    ]
    },
    {
     "id": "12",
@@ -11863,7 +11915,10 @@
      "if"
     ],
     "answer": "I may call you tomorrow if I have time",
-    "explain": "May + fe'l + shart."
+    "explain": "May + fe'l + shart.",
+    "alsoAccept": [
+     "If I have time I may call you tomorrow"
+    ]
    }
   ],
   "theory": {
@@ -17635,7 +17690,10 @@
      "up"
     ],
     "answer": "She wants to be a doctor when she grows up",
-    "explain": "Want + to + fe'l."
+    "explain": "Want + to + fe'l.",
+    "alsoAccept": [
+     "When she grows up she wants to be a doctor"
+    ]
    },
    {
     "id": "9",

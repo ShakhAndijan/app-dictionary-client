@@ -15272,7 +15272,10 @@
      "I"
     ],
     "answer": "I could swim when I was five",
-    "explain": "can / could dan keyin 'to' yo'q, fe'lga -s qo'shilmaydi."
+    "explain": "can / could dan keyin 'to' yo'q, fe'lga -s qo'shilmaydi.",
+    "alsoAccept": [
+     "When I was five I could swim"
+    ]
    },
    {
     "id": "8",
@@ -15488,7 +15491,10 @@
      "fast"
     ],
     "answer": "He could run very fast when he was young",
-    "explain": "can / could dan keyin 'to' yo'q, fe'lga -s qo'shilmaydi."
+    "explain": "can / could dan keyin 'to' yo'q, fe'lga -s qo'shilmaydi.",
+    "alsoAccept": [
+     "When he was young he could run very fast"
+    ]
    },
    {
     "id": "23",

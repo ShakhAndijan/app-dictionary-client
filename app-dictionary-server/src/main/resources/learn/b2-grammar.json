@@ -3706,7 +3706,10 @@
      "I"
     ],
     "answer": "When I arrived, the film had started",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "The film had started when I arrived"
+    ]
    },
    {
     "id": "2",
@@ -3724,7 +3727,10 @@
      "it"
     ],
     "answer": "I was walking home when it began to rain",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "When it began to rain I was walking home"
+    ]
    },
    {
     "id": "3",
@@ -3740,7 +3746,10 @@
      "cooking,"
     ],
     "answer": "While she was cooking, the phone rang",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "The phone rang while she was cooking"
+    ]
    },
    {
     "id": "4",
@@ -3775,7 +3784,10 @@
      "there"
     ],
     "answer": "He had already finished before I got there",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "Before I got there he had already finished"
+    ]
    },
    {
     "id": "6",
@@ -3793,7 +3805,10 @@
      "office,"
     ],
     "answer": "While I was leaving the office, my boss called",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "My boss called while I was leaving the office"
+    ]
    },
    {
     "id": "7",
@@ -3811,7 +3826,10 @@
      "went"
     ],
     "answer": "We were having dinner when the lights went out",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "When the lights went out we were having dinner"
+    ]
    },
    {
     "id": "8",
@@ -3846,7 +3864,10 @@
      "were"
     ],
     "answer": "When the teacher came in, the students were talking",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "The students were talking when the teacher came in"
+    ]
    },
    {
     "id": "10",
@@ -3862,7 +3883,10 @@
      "he"
     ],
     "answer": "He fell asleep while he was driving",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "While he was driving he fell asleep"
+    ]
    },
    {
     "id": "11",
@@ -3898,7 +3922,10 @@
      "bus"
     ],
     "answer": "We were still waiting when the bus finally arrived",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "When the bus finally arrived we were still waiting"
+    ]
    },
    {
     "id": "13",
@@ -3916,7 +3943,10 @@
      "I"
     ],
     "answer": "When I was a child, I broke my arm",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "I broke my arm when I was a child"
+    ]
    },
    {
     "id": "14",
@@ -3969,7 +3999,10 @@
      "because"
     ],
     "answer": "He was angry because I had broken his laptop",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "Because I had broken his laptop he was angry"
+    ]
    },
    {
     "id": "17",
@@ -3987,7 +4020,10 @@
      "phone"
     ],
     "answer": "The phone rang while I was taking a shower",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "While I was taking a shower the phone rang"
+    ]
    },
    {
     "id": "18",
@@ -4005,7 +4041,10 @@
      "After"
     ],
     "answer": "After they had eaten, they went for a walk",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "They went for a walk after they had eaten"
+    ]
    },
    {
     "id": "19",
@@ -4022,7 +4061,10 @@
      "see"
     ],
     "answer": "I didn't see anyone when I got there",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "When I got there I didn't see anyone"
+    ]
    },
    {
     "id": "20",
@@ -4037,7 +4079,10 @@
      "sleeping"
     ],
     "answer": "When he called, I was sleeping",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "I was sleeping when he called"
+    ]
    },
    {
     "id": "21",
@@ -4052,7 +4097,10 @@
      "was"
     ],
     "answer": "She was reading when I entered",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "When I entered she was reading"
+    ]
    },
    {
     "id": "22",
@@ -4102,7 +4150,10 @@
      "when"
     ],
     "answer": "The sun was shining when we left the hotel",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "When we left the hotel the sun was shining"
+    ]
    },
    {
     "id": "25",
@@ -4120,7 +4171,10 @@
      "alarm"
     ],
     "answer": "I was cooking when the smoke alarm went off",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "When the smoke alarm went off I was cooking"
+    ]
    },
    {
     "id": "26",
@@ -4138,7 +4192,10 @@
      "friends"
     ],
     "answer": "They had been friends for years before they argued",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "Before they argued they had been friends for years"
+    ]
    },
    {
     "id": "27",
@@ -4170,7 +4227,10 @@
      "was"
     ],
     "answer": "She was crying while she watched the film",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "While she watched the film she was crying"
+    ]
    },
    {
     "id": "29",
@@ -4186,7 +4246,10 @@
      "it"
     ],
     "answer": "I wasn't listening when she explained it",
-    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple."
+    "explain": "Avval bo'lgan ish had + V3, davom etayotgan fon ish was/were + -ing, qisqa voqea past simple.",
+    "alsoAccept": [
+     "When she explained it I wasn't listening"
+    ]
    },
    {
     "id": "30",
@@ -5144,7 +5207,10 @@
      "eyes"
     ],
     "answer": "His eyes were red because he had been crying",
-    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3."
+    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3.",
+    "alsoAccept": [
+     "Because he had been crying his eyes were red"
+    ]
    },
    {
     "id": "3",
@@ -5162,7 +5228,10 @@
      "had"
     ],
     "answer": "We had been waiting an hour when it came",
-    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3."
+    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3.",
+    "alsoAccept": [
+     "When it came we had been waiting an hour"
+    ]
    },
    {
     "id": "4",
@@ -5283,7 +5352,10 @@
      "he"
     ],
     "answer": "Until he met her, he had never been happy",
-    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3."
+    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3.",
+    "alsoAccept": [
+     "He had never been happy until he met her"
+    ]
    },
    {
     "id": "11",
@@ -5316,7 +5388,10 @@
      "until"
     ],
     "answer": "I won't leave until you apologise",
-    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3."
+    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3.",
+    "alsoAccept": [
+     "Until you apologise I won't leave"
+    ]
    },
    {
     "id": "13",
@@ -5385,7 +5460,10 @@
      "the"
     ],
     "answer": "She had been studying when the power failed",
-    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3."
+    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3.",
+    "alsoAccept": [
+     "When the power failed she had been studying"
+    ]
    },
    {
     "id": "17",
@@ -5437,7 +5515,10 @@
      "floor"
     ],
     "answer": "The floor was wet because it had been raining",
-    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3."
+    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3.",
+    "alsoAccept": [
+     "Because it had been raining the floor was wet"
+    ]
    },
    {
     "id": "20",
@@ -5573,7 +5654,10 @@
      "we"
     ],
     "answer": "Before we left, we had checked all the windows",
-    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3."
+    "explain": "Sabab uzoq davom etgan ish bo'lsa had been + -ing, sabab bo'lgan ish qisqa va tugagan bo'lsa had + V3.",
+    "alsoAccept": [
+     "We had checked all the windows before we left"
+    ]
    },
    {
     "id": "28",
@@ -8073,7 +8157,10 @@
      "the"
     ],
     "answer": "When she arrives, we'll start the meeting",
-    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present."
+    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present.",
+    "alsoAccept": [
+     "We'll start the meeting when she arrives"
+    ]
    },
    {
     "id": "6",
@@ -8107,7 +8194,10 @@
      "back"
     ],
     "answer": "Don't leave before the manager comes back",
-    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present."
+    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present.",
+    "alsoAccept": [
+     "Before the manager comes back don't leave"
+    ]
    },
    {
     "id": "8",
@@ -8122,7 +8212,10 @@
      "rain"
     ],
     "answer": "We'll wait until the rain stops",
-    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present."
+    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present.",
+    "alsoAccept": [
+     "Until the rain stops we'll wait"
+    ]
    },
    {
     "id": "9",
@@ -8240,7 +8333,10 @@
      "finishes"
     ],
     "answer": "After he finishes work, he will call us",
-    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present."
+    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present.",
+    "alsoAccept": [
+     "He will call us after he finishes work"
+    ]
    },
    {
     "id": "16",
@@ -8392,7 +8488,10 @@
      "come"
     ],
     "answer": "Wait here until I come back",
-    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present."
+    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present.",
+    "alsoAccept": [
+     "Until I come back wait here"
+    ]
    },
    {
     "id": "25",
@@ -8426,7 +8525,10 @@
      "waiting"
     ],
     "answer": "She will be waiting when you arrive",
-    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present."
+    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present.",
+    "alsoAccept": [
+     "When you arrive she will be waiting"
+    ]
    },
    {
     "id": "27",
@@ -8443,7 +8545,10 @@
      "finished"
     ],
     "answer": "She'll call you when she has finished cooking",
-    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present."
+    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present.",
+    "alsoAccept": [
+     "When she has finished cooking she'll call you"
+    ]
    },
    {
     "id": "28",
@@ -8460,7 +8565,10 @@
      "leave"
     ],
     "answer": "I'll text you before I leave the office",
-    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present."
+    "explain": "Vaqt gaplarida \"will\" yo'q: when/until/as soon as + present.",
+    "alsoAccept": [
+     "Before I leave the office I'll text you"
+    ]
    },
    {
     "id": "29",
@@ -9474,7 +9582,10 @@
      "tomorrow,"
     ],
     "answer": "If it rains tomorrow, we will stay home",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "We will stay home if it rains tomorrow"
+    ]
    },
    {
     "id": "3",
@@ -9492,7 +9603,10 @@
      "I"
     ],
     "answer": "If I had more time, I would learn Italian",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "I would learn Italian if I had more time"
+    ]
    },
    {
     "id": "4",
@@ -9593,7 +9707,10 @@
      "I"
     ],
     "answer": "If I were you, I would apologise",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "I would apologise if I were you"
+    ]
    },
    {
     "id": "10",
@@ -9609,7 +9726,10 @@
      "If"
     ],
     "answer": "If she studied harder, she would pass",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "She would pass if she studied harder"
+    ]
    },
    {
     "id": "11",
@@ -9644,7 +9764,10 @@
      "do"
     ],
     "answer": "What would you do if you lost your job",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "If you lost your job what would you do"
+    ]
    },
    {
     "id": "13",
@@ -9677,7 +9800,10 @@
      "I'll"
     ],
     "answer": "I'll call you if I need help",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "If I need help I'll call you"
+    ]
    },
    {
     "id": "15",
@@ -9694,7 +9820,10 @@
      "now,"
     ],
     "answer": "If we leave now, we'll arrive on time",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "We'll arrive on time if we leave now"
+    ]
    },
    {
     "id": "16",
@@ -9762,7 +9891,10 @@
      "the"
     ],
     "answer": "If he knew the answer, he'd tell us",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "He'd tell us if he knew the answer"
+    ]
    },
    {
     "id": "20",
@@ -9779,7 +9911,10 @@
      "She'd"
     ],
     "answer": "She'd travel more if she had enough money",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "If she had enough money she'd travel more"
+    ]
    },
    {
     "id": "21",
@@ -9797,7 +9932,10 @@
      "the"
     ],
     "answer": "If I lived by the sea, I'd swim daily",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "I'd swim daily if I lived by the sea"
+    ]
    },
    {
     "id": "22",
@@ -9812,7 +9950,10 @@
      "me"
     ],
     "answer": "Call me if you get lost",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "If you get lost call me"
+    ]
    },
    {
     "id": "23",
@@ -9830,7 +9971,10 @@
      "you"
     ],
     "answer": "If you mix red and blue, you get purple",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "You get purple if you mix red and blue"
+    ]
    },
    {
     "id": "24",
@@ -9866,7 +10010,10 @@
      "money"
     ],
     "answer": "I'd accept the job if they offered more money",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "If they offered more money I'd accept the job"
+    ]
    },
    {
     "id": "26",
@@ -9882,7 +10029,10 @@
      "basketball"
     ],
     "answer": "If I were taller, I'd play basketball",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "I'd play basketball if I were taller"
+    ]
    },
    {
     "id": "27",
@@ -9929,7 +10079,10 @@
      "call,"
     ],
     "answer": "If he doesn't call, I'll worry",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "I'll worry if he doesn't call"
+    ]
    },
    {
     "id": "30",
@@ -9946,7 +10099,10 @@
      "keep"
     ],
     "answer": "If they had a garden, they'd keep chickens",
-    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi."
+    "explain": "Unless o'zi inkor, \"if ... not\" kabi; in case = ehtiyot chorasi.",
+    "alsoAccept": [
+     "They'd keep chickens if they had a garden"
+    ]
    }
   ],
   "theory": {
@@ -10870,7 +11026,10 @@
      "I"
     ],
     "answer": "If I had studied, I would have passed",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "I would have passed if I had studied"
+    ]
    },
    {
     "id": "2",
@@ -10888,7 +11047,10 @@
      "it"
     ],
     "answer": "She'd have caught it if she had left earlier",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "If she had left earlier she'd have caught it"
+    ]
    },
    {
     "id": "3",
@@ -10905,7 +11067,10 @@
      "have"
     ],
     "answer": "They'd have stayed friends if they hadn't argued",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "If they hadn't argued they'd have stayed friends"
+    ]
    },
    {
     "id": "4",
@@ -10922,7 +11087,10 @@
      "would"
     ],
     "answer": "If I had known, I would have called",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "I would have called if I had known"
+    ]
    },
    {
     "id": "5",
@@ -10939,7 +11107,10 @@
      "We'd"
     ],
     "answer": "We'd have won if we had played better",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "If we had played better we'd have won"
+    ]
    },
    {
     "id": "6",
@@ -10956,7 +11127,10 @@
      "told"
     ],
     "answer": "If you had told me, I'd have helped",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "I'd have helped if you had told me"
+    ]
    },
    {
     "id": "7",
@@ -10992,7 +11166,10 @@
      "in"
     ],
     "answer": "If he'd flown, he would be in Paris now",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "He would be in Paris now if he'd flown"
+    ]
    },
    {
     "id": "9",
@@ -11010,7 +11187,10 @@
      "well"
     ],
     "answer": "She wouldn't be tired if she had slept well",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "If she had slept well she wouldn't be tired"
+    ]
    },
    {
     "id": "10",
@@ -11028,7 +11208,10 @@
      "If"
     ],
     "answer": "If we had taken a map, we'd have won",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "We'd have won if we had taken a map"
+    ]
    },
    {
     "id": "11",
@@ -11064,7 +11247,10 @@
      "had"
     ],
     "answer": "I would have helped you if you had asked",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "If you had asked I would have helped you"
+    ]
    },
    {
     "id": "13",
@@ -11082,7 +11268,10 @@
      "If"
     ],
     "answer": "If it hadn't rained, we would have gone hiking",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "We would have gone hiking if it hadn't rained"
+    ]
    },
    {
     "id": "14",
@@ -11099,7 +11288,10 @@
      "Would"
     ],
     "answer": "Would you have accepted if they'd offered more",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "If they'd offered more would you have accepted"
+    ]
    },
    {
     "id": "15",
@@ -11134,7 +11326,10 @@
      "would"
     ],
     "answer": "If you'd saved money, you would be rich today",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "You would be rich today if you'd saved money"
+    ]
    },
    {
     "id": "17",
@@ -11152,7 +11347,10 @@
      "inside"
     ],
     "answer": "If she hadn't forgotten her keys, she'd be inside",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "She'd be inside if she hadn't forgotten her keys"
+    ]
    },
    {
     "id": "18",
@@ -11170,7 +11368,10 @@
      "I"
     ],
     "answer": "If I had slept, I wouldn't be tired now",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "I wouldn't be tired now if I had slept"
+    ]
    },
    {
     "id": "19",
@@ -11187,7 +11388,10 @@
      "won"
     ],
     "answer": "They'd have won if he hadn't made errors",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "If he hadn't made errors they'd have won"
+    ]
    },
    {
     "id": "20",
@@ -11205,7 +11409,10 @@
      "If"
     ],
     "answer": "If we hadn't met, I wouldn't be happy now",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "I wouldn't be happy now if we hadn't met"
+    ]
    },
    {
     "id": "21",
@@ -11223,7 +11430,10 @@
      "if"
     ],
     "answer": "I wouldn't have bought it if I had known",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "If I had known I wouldn't have bought it"
+    ]
    },
    {
     "id": "22",
@@ -11241,7 +11451,10 @@
      "he"
     ],
     "answer": "If he had worked harder, he'd have been promoted",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "He'd have been promoted if he had worked harder"
+    ]
    },
    {
     "id": "23",
@@ -11259,7 +11472,10 @@
      "If"
     ],
     "answer": "If I hadn't been ill, I would have come",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "I would have come if I hadn't been ill"
+    ]
    },
    {
     "id": "24",
@@ -11277,7 +11493,10 @@
      "What"
     ],
     "answer": "What would you have done if you'd lost it",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "If you'd lost it what would you have done"
+    ]
    },
    {
     "id": "25",
@@ -11295,7 +11514,10 @@
      "I'd"
     ],
     "answer": "If Tom had asked me, I'd have said yes",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "I'd have said yes if Tom had asked me"
+    ]
    },
    {
     "id": "26",
@@ -11313,7 +11535,10 @@
      "your"
     ],
     "answer": "She'd have called if she had known your number",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "If she had known your number she'd have called"
+    ]
    },
    {
     "id": "27",
@@ -11331,7 +11556,10 @@
      "now"
     ],
     "answer": "If he hadn't lied, we would trust him now",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "We would trust him now if he hadn't lied"
+    ]
    },
    {
     "id": "28",
@@ -11349,7 +11577,10 @@
      "invested"
     ],
     "answer": "If they'd invested earlier, they would be millionaires now",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "They would be millionaires now if they'd invested earlier"
+    ]
    },
    {
     "id": "29",
@@ -11366,7 +11597,10 @@
      "I'd"
     ],
     "answer": "If you had warned me, I'd have stayed",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "I'd have stayed if you had warned me"
+    ]
    },
    {
     "id": "30",
@@ -11384,7 +11618,10 @@
      "the"
     ],
     "answer": "If I had seen the sign, I'd have stopped",
-    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1."
+    "explain": "If + had + V3, natija esa would have + V3 yoki hozirgi would + V1.",
+    "alsoAccept": [
+     "I'd have stopped if I had seen the sign"
+    ]
    }
   ],
   "theory": {
@@ -12698,7 +12935,10 @@
      "leave"
     ],
     "answer": "We'd better leave before the traffic builds up",
-    "explain": "Hozirgi afsus = had/were, o'tgan afsus = had + V3, xafagarchilik = would, had better dan keyin to kerak emas."
+    "explain": "Hozirgi afsus = had/were, o'tgan afsus = had + V3, xafagarchilik = would, had better dan keyin to kerak emas.",
+    "alsoAccept": [
+     "Before the traffic builds up we'd better leave"
+    ]
    },
    {
     "id": "24",
@@ -14039,7 +14279,10 @@
      "we"
     ],
     "answer": "Dinner had been served when we arrived",
-    "explain": "Passive = be + V3; have/get + narsa + V3 = ishni boshqa kishiga qildirish."
+    "explain": "Passive = be + V3; have/get + narsa + V3 = ishni boshqa kishiga qildirish.",
+    "alsoAccept": [
+     "When we arrived dinner had been served"
+    ]
    },
    {
     "id": "19",
@@ -20870,7 +21113,10 @@
      "Remember"
     ],
     "answer": "Remember to lock the door when you leave",
-    "explain": "O'tmishdagi voqea uchun -ing, kelajak yoki maqsad uchun to + infinitive."
+    "explain": "O'tmishdagi voqea uchun -ing, kelajak yoki maqsad uchun to + infinitive.",
+    "alsoAccept": [
+     "When you leave remember to lock the door"
+    ]
    },
    {
     "id": "5",
@@ -20937,7 +21183,10 @@
      "drinking"
     ],
     "answer": "If you have a headache, try drinking more water",
-    "explain": "O'tmishdagi voqea uchun -ing, kelajak yoki maqsad uchun to + infinitive."
+    "explain": "O'tmishdagi voqea uchun -ing, kelajak yoki maqsad uchun to + infinitive.",
+    "alsoAccept": [
+     "Try drinking more water if you have a headache"
+    ]
    },
    {
     "id": "9",
@@ -21103,7 +21352,10 @@
      "tired"
     ],
     "answer": "We stopped to rest because we were tired",
-    "explain": "O'tmishdagi voqea uchun -ing, kelajak yoki maqsad uchun to + infinitive."
+    "explain": "O'tmishdagi voqea uchun -ing, kelajak yoki maqsad uchun to + infinitive.",
+    "alsoAccept": [
+     "Because we were tired we stopped to rest"
+    ]
    },
    {
     "id": "19",
@@ -21120,7 +21372,10 @@
      "when"
     ],
     "answer": "He stopped playing when his knee got injured",
-    "explain": "O'tmishdagi voqea uchun -ing, kelajak yoki maqsad uchun to + infinitive."
+    "explain": "O'tmishdagi voqea uchun -ing, kelajak yoki maqsad uchun to + infinitive.",
+    "alsoAccept": [
+     "When his knee got injured he stopped playing"
+    ]
    },
    {
     "id": "20",
@@ -30935,7 +31190,10 @@
      "I"
     ],
     "answer": "I fell asleep while I was reading",
-    "explain": "Fe'l yoki sifatni predlogi bilan birga yodlang, o'zbekcha tarjimaga tayanmang."
+    "explain": "Fe'l yoki sifatni predlogi bilan birga yodlang, o'zbekcha tarjimaga tayanmang.",
+    "alsoAccept": [
+     "While I was reading I fell asleep"
+    ]
    },
    {
     "id": "21",
@@ -32281,7 +32539,10 @@
      "Please"
     ],
     "answer": "Please turn it off before you leave",
-    "explain": "Olmosh bo'lsa, ajraladigan fe'lni ikkiga bo'ling: put it off, give it up."
+    "explain": "Olmosh bo'lsa, ajraladigan fe'lni ikkiga bo'ling: put it off, give it up.",
+    "alsoAccept": [
+     "Before you leave please turn it off"
+    ]
    },
    {
     "id": "20",
@@ -33468,7 +33729,10 @@
      "I"
     ],
     "answer": "I stayed home because it was storming",
-    "explain": "Despite dan keyin gap qo'ymang, so do/neither do uchun avval yordamchi fe'lni toping."
+    "explain": "Despite dan keyin gap qo'ymang, so do/neither do uchun avval yordamchi fe'lni toping.",
+    "alsoAccept": [
+     "Because it was storming I stayed home"
+    ]
    },
    {
     "id": "9",
@@ -33504,7 +33768,10 @@
      "will"
     ],
     "answer": "If it rains tomorrow, the match will be cancelled",
-    "explain": "Despite dan keyin gap qo'ymang, so do/neither do uchun avval yordamchi fe'lni toping."
+    "explain": "Despite dan keyin gap qo'ymang, so do/neither do uchun avval yordamchi fe'lni toping.",
+    "alsoAccept": [
+     "The match will be cancelled if it rains tomorrow"
+    ]
    },
    {
     "id": "11",
