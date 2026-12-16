@@ -50,18 +50,28 @@ export function TappableText({
   fontSize,
   active,
   onWord,
+  known,
+  onKnown,
 }: {
   text: string;
   fontSize: number;
   active: string | null;
   onWord: (p: Picked) => void;
+  /** The Uzbek meaning when the word is in the learner's dictionary; such words are marked. */
+  known?: (word: string) => string | null;
+  /** One tap on a dictionary word: show its meaning. */
+  onKnown?: (p: Picked & { text: string }) => void;
 }) {
   const last = useRef<{ key: string; at: number } | null>(null);
   const tap = (e: GestureResponderEvent, word: string, key: string) => {
     const now = Date.now();
     const prev = last.current;
     last.current = { key, at: now };
-    if (!prev || prev.key !== key || now - prev.at > 400) return;
+    if (!prev || prev.key !== key || now - prev.at > 400) {
+      const uz = known?.(word);
+      if (uz) onKnown?.({ word, key, x: e.nativeEvent.pageX, y: e.nativeEvent.pageY, text: uz });
+      return;
+    }
     last.current = null;
     onWord({ word, key, x: e.nativeEvent.pageX, y: e.nativeEvent.pageY });
   };
@@ -74,7 +84,13 @@ export function TappableText({
               <Text
                 key={j}
                 onPress={(e) => tap(e, t, `${i}-${j}`)}
-                style={active === `${i}-${j}` || (active && t.toLowerCase() === active) ? styles.wordOn : undefined}
+                style={
+                  active === `${i}-${j}` || (active && t.toLowerCase() === active)
+                    ? styles.wordOn
+                    : known?.(t)
+                      ? styles.wordKnown
+                      : undefined
+                }
               >
                 {t}
               </Text>
@@ -88,6 +104,52 @@ export function TappableText({
   );
 }
 
+/** The learner's own words (english → uzbek), shared by the reading pages and reloaded after a while. */
+let knownWords: Promise<Map<string, string>> | null = null;
+let knownAt = 0;
+const knownKey = (english: string) => english.trim().toLowerCase().replace(/^to /, '');
+function loadKnown() {
+  if (knownWords && Date.now() - knownAt > 120_000) knownWords = null;
+  if (!knownWords) {
+    knownAt = Date.now();
+    knownWords = wordsApi
+      .getWords()
+      .then((list) => new Map(list.filter((w) => !/\s/.test(knownKey(w.english))).map((w) => [knownKey(w.english), w.uzbek] as [string, string])))
+      .catch(() => {
+        knownWords = null;
+        return new Map<string, string>();
+      });
+  }
+  return knownWords;
+}
+
+function useKnownWords() {
+  const [map, setMap] = useState<Map<string, string>>(new Map());
+  useEffect(() => {
+    let live = true;
+    loadKnown().then((m) => live && setMap(new Map(m)));
+    return () => {
+      live = false;
+    };
+  }, []);
+  const add = (english: string, uzbek: string) => {
+    loadKnown().then((m) => {
+      m.set(knownKey(english), uzbek);
+      setMap(new Map(m));
+    });
+  };
+  /** The Uzbek meaning when the word, or its base form (walked → walk), is in the learner's dictionary. */
+  const find = (word: string) => {
+    if (!map.size) return null;
+    for (const f of baseForms(word)) {
+      const uz = map.get(f);
+      if (uz) return uz;
+    }
+    return null;
+  };
+  return { find, add };
+}
+
 /**
  * What a double-tapped word offers: a small menu next to it with "Tarjima" (opens the translation sheet)
  * and "Nusxa olish" (copies the word). Returns the props for TappableText and the elements to render.
@@ -97,6 +159,16 @@ function useWordActions() {
   const [word, setWord] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const { width, height } = useWindowDimensions();
+  const { find, add } = useKnownWords();
+  const [tip, setTip] = useState<(Picked & { text: string }) | null>(null);
+  useEffect(() => {
+    if (!tip) return;
+    const t = setTimeout(() => setTip(null), 2600);
+    return () => clearTimeout(t);
+  }, [tip]);
+  const TIP_W = 220;
+  const tipLeft = tip ? Math.min(Math.max(tip.x - TIP_W / 2, 12), width - TIP_W - 12) : 0;
+  const tipTop = tip ? (tip.y > 110 ? tip.y - 82 : tip.y + 26) : 0;
 
   const copy = async () => {
     if (!picked) return;
@@ -136,16 +208,26 @@ function useWordActions() {
           </Pressable>
         </View>
       </Modal>
-      <WordSheet word={word} onClose={() => setWord(null)} />
+      <Modal visible={!!tip} transparent animationType="fade" onRequestClose={() => setTip(null)} statusBarTranslucent>
+        <Pressable style={StyleSheet.absoluteFill} onPress={() => setTip(null)} accessibilityLabel="Yopish" />
+        <View style={[styles.tip, { left: tipLeft, top: tipTop, width: TIP_W }]} accessibilityLiveRegion="polite">
+          <Text style={styles.tipLabel}>Lug'atingizda</Text>
+          <Text style={styles.tipText}>{tip?.text}</Text>
+        </View>
+      </Modal>
+      <WordSheet word={word} onClose={() => setWord(null)} onSaved={add} />
     </>
   );
 
   return {
-    active: picked?.key ?? word?.toLowerCase() ?? null,
+    active: picked?.key ?? tip?.key ?? word?.toLowerCase() ?? null,
     onWord: (p: Picked) => {
+      setTip(null);
       setCopied(false);
       setPicked(p);
     },
+    known: find,
+    onKnown: setTip,
     elements,
   };
 }
@@ -185,7 +267,15 @@ async function lookUp(word: string): Promise<WordSuggestion | null> {
 }
 
 /** A bottom sheet with the translation of a tapped word, its sound and a button to keep it in the dictionary. */
-export function WordSheet({ word, onClose }: { word: string | null; onClose: () => void }) {
+export function WordSheet({
+  word,
+  onClose,
+  onSaved,
+}: {
+  word: string | null;
+  onClose: () => void;
+  onSaved?: (english: string, uzbek: string) => void;
+}) {
   const [info, setInfo] = useState<WordSuggestion | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'missing'>('loading');
   const [saved, setSaved] = useState<'no' | 'busy' | 'yes' | 'error'>('no');
@@ -217,6 +307,7 @@ export function WordSheet({ word, onClose }: { word: string | null; onClose: () 
         definition: info.definition ?? undefined,
       });
       setSaved('yes');
+      onSaved?.(head, info.uzbek);
     } catch {
       setSaved('error');
     }
@@ -369,12 +460,12 @@ export default function ReadingText({ text, number, total, questions, onQuestion
       </View>
 
       <View style={styles.sheetPaper}>
-        <TappableText text={text} fontSize={TEXT_SIZES[size]} active={actions.active} onWord={actions.onWord} />
+        <TappableText text={text} fontSize={TEXT_SIZES[size]} active={actions.active} onWord={actions.onWord} known={actions.known} onKnown={actions.onKnown} />
       </View>
 
       <View style={styles.hint}>
         <Ionicons name="finger-print" size={15} color={colors.textMuted} />
-        <Text style={styles.hintText}>So'zni ikki marta bosing: tarjimasini ko'rish yoki nusxa olish mumkin.</Text>
+        <Text style={styles.hintText}>Sariq so'zlar lug'atingizda bor: bir marta bosing, tarjimasi chiqadi. Istalgan so'zni ikki marta bossangiz, tarjima qilish yoki nusxa olish mumkin.</Text>
       </View>
 
       <Pressable style={({ pressed }) => [styles.more, pressed && { opacity: 0.88 }]} onPress={onQuestions}>
@@ -403,7 +494,7 @@ export function TextPeek({ text }: { text: string }) {
       </Pressable>
       {open ? (
         <ScrollView style={styles.peekBody} contentContainerStyle={{ padding: 14, gap: 12 }} nestedScrollEnabled>
-          <TappableText text={text} fontSize={TEXT_SIZES[Math.max(0, size - 1)]} active={actions.active} onWord={actions.onWord} />
+          <TappableText text={text} fontSize={TEXT_SIZES[Math.max(0, size - 1)]} active={actions.active} onWord={actions.onWord} known={actions.known} onKnown={actions.onKnown} />
         </ScrollView>
       ) : null}
       {actions.elements}
@@ -468,6 +559,28 @@ const styles = themed(() =>
     },
     paragraph: { color: colors.text, fontFamily: SERIF },
     wordOn: { backgroundColor: colors.amberBg, color: colors.amberText },
+    wordKnown: {
+      backgroundColor: `${colors.amberText}22`,
+      textDecorationLine: 'underline',
+      textDecorationStyle: 'dotted',
+      textDecorationColor: '#eab308',
+    },
+    tip: {
+      position: 'absolute',
+      alignItems: 'center',
+      gap: 1,
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      borderRadius: 12,
+      backgroundColor: '#fef3c7',
+      shadowColor: '#000',
+      shadowOpacity: 0.2,
+      shadowRadius: 14,
+      shadowOffset: { width: 0, height: 6 },
+      elevation: 8,
+    },
+    tipLabel: { color: '#a16207', fontSize: 11, fontWeight: '700' },
+    tipText: { color: '#78350f', fontSize: 15, fontWeight: '800', textAlign: 'center' },
     hint: {
       flexDirection: 'row',
       alignItems: 'center',

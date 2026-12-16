@@ -41,6 +41,55 @@ async function lookUp(word: string): Promise<WordSuggestion | null> {
   return null;
 }
 
+/** The learner's own words (english → uzbek), shared by the reading pages and reloaded after a while. */
+let known: Promise<Map<string, string>> | null = null;
+let knownAt = 0;
+const knownKey = (english: string) => english.trim().toLowerCase().replace(/^to /, '');
+function loadKnown() {
+  if (known && Date.now() - knownAt > 120_000) known = null;
+  if (!known) knownAt = Date.now();
+  known ??= wordsApi
+    .list()
+    .then((list) => new Map(list.filter((w) => !/\s/.test(knownKey(w.english))).map((w) => [knownKey(w.english), w.uzbek])))
+    .catch(() => {
+      known = null;
+      return new Map<string, string>();
+    });
+  return known;
+}
+/** Adds a word saved from the translation window, so it is marked right away. */
+function rememberKnown(english: string, uzbek: string) {
+  loadKnown().then((m) => m.set(knownKey(english), uzbek));
+}
+function useKnownWords() {
+  const [map, setMap] = useState<Map<string, string>>(new Map());
+  useEffect(() => {
+    let live = true;
+    loadKnown().then((m) => live && setMap(new Map(m)));
+    return () => {
+      live = false;
+    };
+  }, []);
+  const refresh = () => loadKnown().then((m) => setMap(new Map(m)));
+  /** The Uzbek meaning when the word, or its base form (walked → walk), is in the learner's dictionary. */
+  const find = (word: string) => {
+    if (!map.size) return null;
+    for (const f of baseForms(word)) {
+      const uz = map.get(f);
+      if (uz) return uz;
+    }
+    return null;
+  };
+  return { find, refresh };
+}
+
+interface Tip {
+  text: string;
+  key: string;
+  x: number;
+  top: number;
+}
+
 async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
@@ -76,13 +125,33 @@ export function WordText({ text }: { text: string }) {
   const [translate, setTranslate] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const last = useRef<{ key: string; at: number } | null>(null);
+  const { find, refresh } = useKnownWords();
+  const [tip, setTip] = useState<Tip | null>(null);
+  const showTip = (el: HTMLElement, text: string, key: string) => {
+    const r = el.getBoundingClientRect();
+    setTip({ text, key, x: r.left + r.width / 2, top: r.top });
+  };
+
+  // The hint follows the word it belongs to: scrolling hides it.
+  useEffect(() => {
+    if (!tip) return;
+    const hide = () => setTip(null);
+    window.addEventListener('scroll', hide, true);
+    return () => window.removeEventListener('scroll', hide, true);
+  }, [tip]);
 
   const tap = (e: React.MouseEvent<HTMLSpanElement>, word: string, key: string) => {
     const now = Date.now();
     const prev = last.current;
     last.current = { key, at: now };
-    if (!prev || prev.key !== key || now - prev.at > 400) return;
+    if (!prev || prev.key !== key || now - prev.at > 400) {
+      // Touch screens have no hover: one tap on a dictionary word shows its meaning.
+      const uz = find(word);
+      if (uz) showTip(e.currentTarget, uz, key);
+      return;
+    }
     last.current = null;
+    setTip(null);
     const r = e.currentTarget.getBoundingClientRect();
     window.getSelection()?.removeAllRanges();
     setCopied(false);
@@ -121,10 +190,14 @@ export function WordText({ text }: { text: string }) {
             if (!isWord(t)) return t;
             const key = `${i}-${j}`;
             const on = picked?.key === key || (translate !== null && !picked && t.toLowerCase() === translate.toLowerCase());
+            const uz = find(t);
             return (
               <span
                 key={j}
-                className={`rw-word${on ? ' on' : ''}`}
+                className={`rw-word${uz ? ' known' : ''}${on ? ' on' : ''}`}
+                aria-describedby={tip?.key === key ? 'rw-tip' : undefined}
+                onMouseEnter={uz ? (e) => showTip(e.currentTarget, uz, key) : undefined}
+                onMouseLeave={uz ? () => setTip((v) => (v?.key === key ? null : v)) : undefined}
                 // A double click would select the word; the menu replaces that.
                 onMouseDown={(e) => e.detail > 1 && e.preventDefault()}
                 onClick={(e) => tap(e, t, key)}
@@ -135,6 +208,16 @@ export function WordText({ text }: { text: string }) {
           })}
         </p>
       ))}
+
+      {tip &&
+        !picked &&
+        createPortal(
+          <div id="rw-tip" role="tooltip" className="rw-tip" style={{ left: Math.min(Math.max(tip.x, 90), window.innerWidth - 90), top: tip.top - 8 }}>
+            <small>Lug'atingizda</small>
+            {tip.text}
+          </div>,
+          document.body,
+        )}
 
       {picked &&
         createPortal(
@@ -174,13 +257,13 @@ export function WordText({ text }: { text: string }) {
           document.body,
         )}
 
-      <WordModal word={translate} onClose={() => setTranslate(null)} />
+      <WordModal word={translate} onClose={() => setTranslate(null)} onSaved={refresh} />
     </>
   );
 }
 
 /** The translation of one word: its sound, Uzbek meaning, definition and example, and a button to keep it. */
-function WordModal({ word, onClose }: { word: string | null; onClose: () => void }) {
+function WordModal({ word, onClose, onSaved }: { word: string | null; onClose: () => void; onSaved: () => void }) {
   const [info, setInfo] = useState<WordSuggestion | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'missing'>('loading');
   const [saved, setSaved] = useState<'no' | 'busy' | 'yes' | 'error'>('no');
@@ -215,6 +298,8 @@ function WordModal({ word, onClose }: { word: string | null; onClose: () => void
     try {
       await wordsApi.add({ english: head, uzbek: info.uzbek, definition: info.definition ?? undefined });
       setSaved('yes');
+      rememberKnown(head, info.uzbek);
+      onSaved();
     } catch {
       setSaved('error');
     }
