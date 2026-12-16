@@ -23,6 +23,7 @@ import { GameResult } from './StudyGames';
 import { useAuth } from '../auth';
 import Theory, { parseTheory } from './Theory';
 import { LessonWordsDock } from './LessonWords';
+import { WordText } from './ReadingWords';
 
 export const SKILL_META: Record<Skill, { icon: string; label: string; tone: string; tip: string }> = {
   READING: { icon: '📖', label: "O'qish", tone: '#6366f1', tip: "Har kuni 1–2 ta qisqa matn o'qing va noma'lum so'zlarni lug'atingizga qo'shing." },
@@ -878,7 +879,8 @@ function ReadingText({ text, number, onQuestions }: { text: string; number: numb
         </div>
       </header>
       <div className="rd-body" lang="en" style={{ fontSize: TEXT_SIZES[size] }}>
-        {text.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}
+        <WordText text={text} />
+        <p className="rw-hint">So'zni ikki marta bosing: tarjimasini ko'rish yoki nusxa olish mumkin.</p>
         <button className="rd-more" onClick={onQuestions}>Savollarga o'tish</button>
       </div>
     </article>

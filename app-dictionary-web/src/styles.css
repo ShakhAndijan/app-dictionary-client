@@ -6200,3 +6200,35 @@ a.act-card:hover { transform: translateY(-2px); border-color: var(--act); }
 .pt-levels button:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 55%, transparent); outline-offset: 2px; }
 @media (max-width: 640px) { .pt-levels { width: 100%; } .pt-levels button { flex: 1; } }
 @media (prefers-reduced-motion: reduce) { .pt-levels button { transition: none; } }
+
+/* Reading: double click / double tap a word to translate or copy it */
+.rw-word { border-radius: 4px; cursor: pointer; transition: background-color 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; }
+.rw-word:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.rw-word.on { background: color-mix(in srgb, #f59e0b 26%, transparent); color: inherit; box-shadow: 0 0 0 2px color-mix(in srgb, #f59e0b 26%, transparent); }
+.rd-body p.rw-hint { margin: 1.4em 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; font-family: system-ui, sans-serif; }
+.rw-veil { position: fixed; inset: 0; z-index: 70; }
+.rw-menu { position: fixed; z-index: 71; display: flex; align-items: center; padding: 4px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); transform: translate(-50%, -100%); animation: rw-pop 0.14s ease-out both; }
+.rw-menu.down { transform: translate(-50%, 0); }
+.rw-menu button { display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.rw-menu button:hover, .rw-menu button:focus-visible { background: color-mix(in srgb, var(--primary) 14%, transparent); outline: none; }
+.rw-menu svg { width: 17px; height: 17px; fill: none; stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rw-sep { width: 1px; height: 22px; background: var(--border); }
+@keyframes rw-pop { from { opacity: 0; scale: 0.94; } }
+.rw-card { display: grid; gap: 16px; }
+.rw-head { display: flex; align-items: center; gap: 10px; }
+.rw-head > div { flex: 1; min-width: 0; }
+.rw-card h3 { margin: 0; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-size: 28px; overflow-wrap: anywhere; }
+.rw-head small { color: var(--muted); font-size: 15px; }
+.rw-sound { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--primary) 14%, transparent); cursor: pointer; }
+.rw-sound svg { width: 22px; height: 22px; fill: none; stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rw-close { align-self: flex-start; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; }
+.rw-close:hover { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); }
+.rw-wait, .rw-missing { margin: 0; padding: 10px 0; color: var(--muted); font-size: 15px; }
+.rw-info { display: grid; gap: 10px; }
+.rw-uz { color: var(--primary); font-size: 21px; font-weight: 800; }
+.rw-info p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text); }
+.rw-info q { color: var(--muted); font-size: 14.5px; font-style: italic; line-height: 1.5; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; }
+.rw-save { padding: 13px; border: 0; border-radius: 14px; background: var(--primary); color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+.rw-save:disabled { cursor: default; }
+.rw-save.done { background: color-mix(in srgb, #22c55e 18%, transparent); color: #16a34a; }
+@media (prefers-reduced-motion: reduce) { .rw-menu { animation: none; } }

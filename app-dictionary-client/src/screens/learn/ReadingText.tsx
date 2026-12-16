@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, GestureResponderEvent, Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import * as Clipboard from 'expo-clipboard';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Speech from 'expo-speech';
 import { Ionicons } from '@expo/vector-icons';
@@ -36,15 +37,45 @@ function tokens(paragraph: string) {
 }
 const isWord = (t: string) => /^[A-Za-z]/.test(t);
 
-/** The text with every English word tappable; the tapped word stays highlighted. */
-export function TappableText({ text, fontSize, active, onWord }: { text: string; fontSize: number; active: string | null; onWord: (w: string) => void }) {
+interface Picked {
+  word: string;
+  key: string;
+  x: number;
+  y: number;
+}
+
+/** The text with every English word answering a double tap; the picked word stays highlighted. */
+export function TappableText({
+  text,
+  fontSize,
+  active,
+  onWord,
+}: {
+  text: string;
+  fontSize: number;
+  active: string | null;
+  onWord: (p: Picked) => void;
+}) {
+  const last = useRef<{ key: string; at: number } | null>(null);
+  const tap = (e: GestureResponderEvent, word: string, key: string) => {
+    const now = Date.now();
+    const prev = last.current;
+    last.current = { key, at: now };
+    if (!prev || prev.key !== key || now - prev.at > 400) return;
+    last.current = null;
+    onWord({ word, key, x: e.nativeEvent.pageX, y: e.nativeEvent.pageY });
+  };
   return (
     <>
       {text.split(/\n\s*\n/).map((p, i) => (
         <Text key={i} style={[styles.paragraph, { fontSize, lineHeight: Math.round(fontSize * 1.7) }]}>
           {tokens(p).map((t, j) =>
             isWord(t) ? (
-              <Text key={j} onPress={() => onWord(t)} style={active && t.toLowerCase() === active ? styles.wordOn : undefined}>
+              <Text
+                key={j}
+                onPress={(e) => tap(e, t, `${i}-${j}`)}
+                style={active === `${i}-${j}` || (active && t.toLowerCase() === active) ? styles.wordOn : undefined}
+              >
                 {t}
               </Text>
             ) : (
@@ -55,6 +86,68 @@ export function TappableText({ text, fontSize, active, onWord }: { text: string;
       ))}
     </>
   );
+}
+
+/**
+ * What a double-tapped word offers: a small menu next to it with "Tarjima" (opens the translation sheet)
+ * and "Nusxa olish" (copies the word). Returns the props for TappableText and the elements to render.
+ */
+function useWordActions() {
+  const [picked, setPicked] = useState<Picked | null>(null);
+  const [word, setWord] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const { width, height } = useWindowDimensions();
+
+  const copy = async () => {
+    if (!picked) return;
+    try {
+      await Clipboard.setStringAsync(picked.word);
+      setCopied(true);
+      setTimeout(() => setPicked(null), 700);
+    } catch {
+      setPicked(null);
+    }
+  };
+
+  const MENU_W = 236;
+  const left = picked ? Math.min(Math.max(picked.x - MENU_W / 2, 12), width - MENU_W - 12) : 0;
+  const top = picked ? (picked.y > 110 ? picked.y - 74 : Math.min(picked.y + 26, height - 80)) : 0;
+
+  const elements = (
+    <>
+      <Modal visible={!!picked} transparent animationType="fade" onRequestClose={() => setPicked(null)} statusBarTranslucent>
+        <Pressable style={StyleSheet.absoluteFill} onPress={() => setPicked(null)} accessibilityLabel="Yopish" />
+        <View style={[styles.menu, { left, top, width: MENU_W }]} accessibilityRole="menu">
+          <Pressable
+            style={({ pressed }) => [styles.menuItem, pressed && styles.menuPressed]}
+            accessibilityRole="menuitem"
+            onPress={() => {
+              setWord(picked!.word);
+              setPicked(null);
+            }}
+          >
+            <Ionicons name="language" size={18} color={colors.primary} />
+            <Text style={styles.menuText}>Tarjima</Text>
+          </Pressable>
+          <View style={styles.menuSep} />
+          <Pressable style={({ pressed }) => [styles.menuItem, pressed && styles.menuPressed]} accessibilityRole="menuitem" onPress={copy}>
+            <Ionicons name={copied ? 'checkmark' : 'copy-outline'} size={18} color={copied ? colors.greenText : colors.primary} />
+            <Text style={styles.menuText}>{copied ? 'Nusxa olindi' : 'Nusxa olish'}</Text>
+          </Pressable>
+        </View>
+      </Modal>
+      <WordSheet word={word} onClose={() => setWord(null)} />
+    </>
+  );
+
+  return {
+    active: picked?.key ?? word?.toLowerCase() ?? null,
+    onWord: (p: Picked) => {
+      setCopied(false);
+      setPicked(p);
+    },
+    elements,
+  };
 }
 
 /** Forms to try when the dictionary has no entry for the word as written (walked → walk, cities → city). */
@@ -197,7 +290,7 @@ interface Props {
 /** A reading page: the text set like a book page, read aloud on request, with tap-to-translate words. */
 export default function ReadingText({ text, number, total, questions, onQuestions }: Props) {
   const [size, setSize] = useTextSize();
-  const [word, setWord] = useState<string | null>(null);
+  const actions = useWordActions();
   const [speaking, setSpeaking] = useState(false);
   const live = useRef(true);
 
@@ -276,12 +369,12 @@ export default function ReadingText({ text, number, total, questions, onQuestion
       </View>
 
       <View style={styles.sheetPaper}>
-        <TappableText text={text} fontSize={TEXT_SIZES[size]} active={word?.toLowerCase() ?? null} onWord={setWord} />
+        <TappableText text={text} fontSize={TEXT_SIZES[size]} active={actions.active} onWord={actions.onWord} />
       </View>
 
       <View style={styles.hint}>
         <Ionicons name="finger-print" size={15} color={colors.textMuted} />
-        <Text style={styles.hintText}>Notanish so'zga bosing: tarjimasi chiqadi va uni lug'atga qo'shish mumkin.</Text>
+        <Text style={styles.hintText}>So'zni ikki marta bosing: tarjimasini ko'rish yoki nusxa olish mumkin.</Text>
       </View>
 
       <Pressable style={({ pressed }) => [styles.more, pressed && { opacity: 0.88 }]} onPress={onQuestions}>
@@ -291,7 +384,7 @@ export default function ReadingText({ text, number, total, questions, onQuestion
         </View>
       </Pressable>
 
-      <WordSheet word={word} onClose={() => setWord(null)} />
+      {actions.elements}
     </View>
   );
 }
@@ -300,7 +393,7 @@ export default function ReadingText({ text, number, total, questions, onQuestion
 export function TextPeek({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
   const [size] = useTextSize();
-  const [word, setWord] = useState<string | null>(null);
+  const actions = useWordActions();
   return (
     <View style={styles.peek}>
       <Pressable style={styles.peekHead} onPress={() => setOpen(!open)} accessibilityState={{ expanded: open }}>
@@ -310,10 +403,10 @@ export function TextPeek({ text }: { text: string }) {
       </Pressable>
       {open ? (
         <ScrollView style={styles.peekBody} contentContainerStyle={{ padding: 14, gap: 12 }} nestedScrollEnabled>
-          <TappableText text={text} fontSize={TEXT_SIZES[Math.max(0, size - 1)]} active={word?.toLowerCase() ?? null} onWord={setWord} />
+          <TappableText text={text} fontSize={TEXT_SIZES[Math.max(0, size - 1)]} active={actions.active} onWord={actions.onWord} />
         </ScrollView>
       ) : null}
-      <WordSheet word={word} onClose={() => setWord(null)} />
+      {actions.elements}
     </View>
   );
 }
@@ -428,6 +521,33 @@ const styles = themed(() =>
       borderTopColor: colors.border,
     },
     backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
+    menu: {
+      position: 'absolute',
+      flexDirection: 'row',
+      alignItems: 'center',
+      padding: 4,
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.surface,
+      shadowColor: '#000',
+      shadowOpacity: 0.22,
+      shadowRadius: 18,
+      shadowOffset: { width: 0, height: 8 },
+      elevation: 10,
+    },
+    menuItem: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 7,
+      paddingVertical: 12,
+      borderRadius: 12,
+    },
+    menuPressed: { backgroundColor: colors.indigoBg },
+    menuText: { color: colors.text, fontSize: 14.5, fontWeight: '800' },
+    menuSep: { width: 1, height: 24, backgroundColor: colors.border },
     sheet: {
       gap: 16,
       paddingHorizontal: 22,
