@@ -2,3 +2,6 @@ report/
 
 # Server secrets (see .env.example)
 /.env
+
+# Recordings of the listening texts (made by tools/listening-audio, copied to the server by hand)
+/audio/

@@ -12,9 +12,8 @@
     "android": {
       "package": "com.appdictionary.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#4f46e5",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
@@ -32,6 +31,14 @@
         {
           "photosPermission": "Lug'at so'zlariga rasm tanlash uchun galereyaga ruxsat kerak.",
           "cameraPermission": "So'zga rasm olish uchun kameraga ruxsat kerak."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
         }
       ]
     ],

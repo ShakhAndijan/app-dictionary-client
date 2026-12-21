@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, themed } from '../../theme/colors';
 import { speakEnglish } from '../../services/speech';
 import { CheckResult, ItemKind } from '../../api/learnApi';
+import AudioPlayer from './AudioPlayer';
 import { Bar, SERIF } from './learnUi';
 import { diffSentence, DiffWord, SentenceDiff } from '../../utils/wordDiff';
 
@@ -89,17 +90,7 @@ export function Context({ passage, audioText }: { passage?: string | null; audio
   if (!passage && !audioText) return null;
   return (
     <View style={styles.context}>
-      {audioText ? (
-        <View style={styles.audioRow}>
-          <Pressable style={({ pressed }) => [styles.play, pressed && { opacity: 0.85 }]} onPress={() => speakEnglish(audioText)} onLongPress={() => speakEnglish(audioText, true)} accessibilityLabel="Tinglash">
-            <Ionicons name="play" size={24} color="#fff" style={{ marginLeft: 3 }} />
-          </Pressable>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.audioTitle}>Tinglash</Text>
-            <Text style={styles.audioHint}>Bosing. Uzoq bosib tursangiz, sekinroq o'qiladi.</Text>
-          </View>
-        </View>
-      ) : null}
+      {audioText ? <AudioPlayer text={audioText} /> : null}
       {passage ? (
         <ScrollView style={styles.passageBox} nestedScrollEnabled>
           <Text style={styles.passage}>{passage}</Text>
@@ -322,10 +313,6 @@ const styles = themed(() =>
     diffBad: { backgroundColor: '#FACC1559', color: colors.text, fontWeight: '800' },
     diffGood: { backgroundColor: colors.greenBg, color: colors.greenText, fontWeight: '800' },
     diffNote: { color: colors.textMuted, fontSize: 12 },
-    audioRow: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 18, padding: 14 },
-    play: { width: 54, height: 54, borderRadius: 27, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
-    audioTitle: { color: colors.text, fontSize: 16, fontWeight: '700' },
-    audioHint: { color: colors.textMuted, fontSize: 13, marginTop: 2, lineHeight: 18 },
     passageBox: { maxHeight: 250, backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, padding: 16 },
     passage: { color: colors.text, fontSize: 16.5, lineHeight: 26, fontFamily: SERIF },
     tag: { color: colors.indigoText, fontWeight: '700', fontSize: 14 },

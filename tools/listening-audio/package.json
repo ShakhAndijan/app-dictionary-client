@@ -1,0 +1,10 @@
+{
+  "name": "listening-audio",
+  "private": true,
+  "description": "Turns the listening texts of the English course into audio files",
+  "type": "module",
+  "dependencies": {
+    "@breezystack/lamejs": "1.2.7",
+    "kokoro-js": "1.2.1"
+  }
+}

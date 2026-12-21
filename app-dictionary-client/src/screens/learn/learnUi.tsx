@@ -1,8 +1,24 @@
-import React from 'react';
-import { Platform, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { AccessibilityInfo, Animated, Easing, Platform, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, themed } from '../../theme/colors';
-import { Skill } from '../../api/learnApi';
+import { LessonSummary, Skill } from '../../api/learnApi';
+
+/** The logo's colours, the same in both themes: the steps already taken are lime on indigo. */
+export const LIME = '#CDFF3F';
+export const INDIGO = '#4F46E5';
+export const INK = '#16133A';
+
+/** The flat colour of a skill's own surfaces. Ink text reads on all of them, so they do not change with the theme. */
+export const SKILL_FILL: Record<Skill, string> = {
+  READING: '#FFB08F',
+  LISTENING: '#93CEFF',
+  SPEAKING: '#FFC9DE',
+  WRITING: '#FFD75E',
+  GRAMMAR: '#C6B8FF',
+};
 
 export type IconName = keyof typeof Ionicons.glyphMap;
 /** One drawn icon per skill, same family and weight everywhere in the course. */
@@ -14,42 +30,22 @@ export const SKILL_ICON: Record<Skill, IconName> = {
   GRAMMAR: 'extension-puzzle',
 };
 
-const TOPIC_ICONS: [RegExp, IconName][] = [
-  [/family|oila/i, 'people'], [/pet\b|zoo|animal/i, 'paw'], [/teacher|school|maktab|library/i, 'school'], [/sport|football|volley/i, 'football'],
-  [/birthday|party/i, 'gift'], [/doctor|pharmacy|nurse|health/i, 'medkit'], [/letter|email|message/i, 'mail'], [/phone|call/i, 'call'],
-  [/clothes|shopping|shop|market/i, 'bag-handle'], [/food|café|cafe|lunch|cook|restaurant|dinner|breakfast/i, 'restaurant'],
-  [/work|job|office/i, 'briefcase'], [/transport|station|airport|bus|train/i, 'bus'], [/mountain|trip|holiday|beach|travel|hotel/i, 'airplane'],
-  [/morning|routine|weekend|busy|day\b/i, 'sunny'], [/room|home|house/i, 'home'], [/book|reading/i, 'book'], [/tashkent|town|city|direction/i, 'business'],
-  [/season|weather|forecast/i, 'partly-sunny'], [/colour|color/i, 'color-palette'], [/neighbour|friend/i, 'happy'], [/new year|picnic|park/i, 'leaf'],
-  [/hobb|interview/i, 'game-controller'], [/greeting|introduc|about me|salom/i, 'hand-left'], [/time|date/i, 'time'], [/question|savol|who|what/i, 'help-circle'],
-  [/yesterday|past|was|were|did/i, 'arrow-undo'], [/going to|plan/i, 'map'], [/can|could/i, 'barbell'], [/would like/i, 'heart'], [/to be/i, 'cube'],
-  [/continuous/i, 'sync'], [/simple/i, 'calendar'], [/have/i, 'hand-right'], [/countable/i, 'calculator'], [/there is|there are/i, 'location'],
-];
-const SKILL_FALLBACK: Record<Skill, IconName[]> = {
-  READING: ['newspaper', 'book', 'document-text', 'bookmark', 'library', 'reader'],
-  LISTENING: ['headset', 'volume-high', 'musical-notes', 'radio', 'mic-circle', 'ear'],
-  SPEAKING: ['chatbubbles', 'mic', 'megaphone', 'chatbubble-ellipses', 'people-circle', 'recording'],
-  WRITING: ['create', 'pencil', 'document', 'journal', 'brush', 'clipboard'],
-  GRAMMAR: ['extension-puzzle', 'construct', 'bulb', 'git-branch', 'text', 'shapes'],
-};
-
-/** An icon for a lesson: by what it is about, otherwise rotating through a set that belongs to its skill. */
-export function lessonIcon(l: { skill: Skill; topic: string; title: string }): IconName {
-  const first = l.skill === 'GRAMMAR' ? l.topic : l.topic.split(',')[0];
-  const hit = TOPIC_ICONS.find(([re]) => re.test(first));
-  if (hit) return hit[1];
-  const n = parseInt(l.title.replace(/\D+/g, ''), 10) || 1;
-  const set = SKILL_FALLBACK[l.skill];
-  return set[(n - 1) % set.length];
+/** What to call a lesson: reading and listening are known by their texts, the rest by their title. */
+export function lessonText(l: Pick<LessonSummary, 'skill' | 'topic' | 'title'>): { title: string; sub: string } {
+  if (l.skill === 'READING' || l.skill === 'LISTENING') {
+    const [first, ...rest] = l.topic.replace(/,?\s*\.\.\.$/, '').split(', ');
+    return { title: first, sub: rest.join(', ') };
+  }
+  return { title: l.title, sub: l.skill === 'WRITING' ? l.topic : '' };
 }
 
 /** The pass mark of a lesson (kept in step with the server). */
 export const PASS_MARK = 70;
 
-/** A tinted circle holding an icon. */
+/** A tinted block holding an icon. */
 export function IconBadge({ name, tone, size = 44 }: { name: IconName; tone: string; size?: number }) {
   return (
-    <View style={[styles.badge, { width: size, height: size, borderRadius: size / 2, backgroundColor: `${tone}22` }]}>
+    <View style={[styles.badge, { width: size, height: size, borderRadius: size * 0.3, backgroundColor: `${tone}22` }]}>
       <Ionicons name={name} size={Math.round(size * 0.48)} color={tone} />
     </View>
   );
@@ -91,16 +87,100 @@ export function Steps({ total, index, marks, style }: { total: number; index: nu
   );
 }
 
+/** Status bar icons for a coloured header. Where the system keeps its own strip above the app, they follow the theme instead. */
+export function CourseStatusBar({ style }: { style: 'light' | 'dark' }) {
+  const { top } = useSafeAreaInsets();
+  return <StatusBar style={top > 0 ? style : 'auto'} />;
+}
+
+/** A pressable that gives way slightly under the finger. */
+export function Tap({ style, children, ...rest }: Omit<PressableProps, 'style' | 'children'> & { style?: StyleProp<ViewStyle>; children: React.ReactNode }) {
+  const scale = useRef(new Animated.Value(1)).current;
+  const to = (toValue: number) => Animated.spring(scale, { toValue, speed: 40, bounciness: 0, useNativeDriver: true }).start();
+  return (
+    <Pressable accessibilityRole="button" {...rest} onPressIn={() => to(0.97)} onPressOut={() => to(1)}>
+      <Animated.View style={[style, { transform: [{ scale }] }]}>{children}</Animated.View>
+    </Pressable>
+  );
+}
+
+interface StairsProps {
+  /** How much of each step is climbed, 0 to 1. */
+  parts: number[];
+  height: number;
+  labels?: string[];
+  /** The step one stands on. */
+  current?: number;
+}
+
+/** A flight of steps on indigo, the course's own way of showing how far one has come. The lime rises once, when it appears. */
+export function Stairs({ parts, height, labels, current }: StairsProps) {
+  const rise = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    let live = true;
+    AccessibilityInfo.isReduceMotionEnabled().then((still) => {
+      if (!live) return;
+      if (still) rise.setValue(1);
+      else Animated.timing(rise, { toValue: 1, duration: 700, delay: 120, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+    });
+    return () => {
+      live = false;
+    };
+  }, [rise]);
+  return (
+    <View style={styles.stairs}>
+      {parts.map((p, i) => {
+        const h = (height * (i + 1)) / parts.length;
+        return (
+          <View key={i} style={styles.stairCol}>
+            {labels ? <Text style={[styles.stairLabel, i === current && styles.stairLabelOn]}>{labels[i]}</Text> : null}
+            <View style={[styles.stair, { height: h }]}>
+              <Animated.View style={{ height: h * p, backgroundColor: LIME, transformOrigin: 'bottom', transform: [{ scaleY: rise }] }} />
+            </View>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+/** The one next thing to do, always lime. */
+export function NextCard({ icon, label, title, onPress }: { icon: IconName; label: string; title: string; onPress: () => void }) {
+  return (
+    <Tap style={styles.next} onPress={onPress}>
+      <View style={styles.nextIcon}>
+        <Ionicons name={icon} size={22} color={LIME} />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.nextLabel}>{label}</Text>
+        <Text style={styles.nextTitle} numberOfLines={2}>
+          {title}
+        </Text>
+      </View>
+      <Ionicons name="play" size={22} color={INK} />
+    </Tap>
+  );
+}
+
 /** Shared surface for the course screens: flat, hairline border, no drop shadow. */
 export const courseStyles = themed(() =>
   StyleSheet.create({
-    surface: { backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border },
+    surface: { backgroundColor: colors.surface, borderRadius: 20, borderWidth: 1, borderColor: colors.border },
     rowDivider: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
   }),
 );
 
 const styles = themed(() =>
   StyleSheet.create({
+    stairs: { flexDirection: 'row', alignItems: 'flex-end' },
+    stairCol: { flex: 1 },
+    stairLabel: { color: 'rgba(255,255,255,0.75)', fontSize: 14, fontWeight: '700', textAlign: 'center', marginBottom: 5 },
+    stairLabelOn: { color: '#fff', fontWeight: '900' },
+    stair: { justifyContent: 'flex-end', backgroundColor: 'rgba(255,255,255,0.16)' },
+    next: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 76, padding: 14, paddingRight: 18, borderRadius: 20, backgroundColor: LIME },
+    nextIcon: { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: INK },
+    nextLabel: { color: INK, opacity: 0.75, fontSize: 13, fontWeight: '600' },
+    nextTitle: { color: INK, fontSize: 17, lineHeight: 22, fontWeight: '800', letterSpacing: -0.2 },
     badge: { alignItems: 'center', justifyContent: 'center' },
     segs: { flexDirection: 'row', gap: 2 },
     seg: { flex: 1, height: 6, borderRadius: 99 },

@@ -18,6 +18,7 @@ import {
 } from '../api';
 import { Button, Card, Notice, PageHeader, ProgressBar, Spinner } from '../ui';
 import { requestProgressCheck, shuffleLesson, speakEnglish, stopSpeaking } from '../util';
+import { ListeningAudio, loadListeningAudio } from '../listeningAudio';
 import { diffSentence, DiffWord, SentenceDiff } from '../wordDiff';
 import { GameResult } from './StudyGames';
 import { useAuth } from '../auth';
@@ -695,12 +696,7 @@ function Context({ passage, audioText }: { passage: string | null; audioText: st
   return (
     <Card className="lr-context">
       {passage && <p className="lr-passage">{passage}</p>}
-      {audioText && (
-        <div className="lr-listen">
-          <Button onClick={() => speakEnglish(audioText)}>🔊 Tinglash</Button>
-          <Button variant="outline" onClick={() => speakEnglish(audioText, true)}>🐢 Sekin</Button>
-        </div>
-      )}
+      {audioText && <AudioPlayer text={audioText} />}
     </Card>
   );
 }
@@ -715,19 +711,85 @@ function splitSentences(text: string): string[] {
   return list.length ? list : [text];
 }
 
+function clock(seconds: number): string {
+  const s = Math.max(0, Math.floor(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
 /**
- * Audio player on top of the browser's speech synthesis. The text is spoken sentence by sentence,
- * so the player can jump forward and back, seek with a slider and change the speed.
+ * Plays a listening text sentence by sentence, so the learner can jump, seek and change the speed.
+ * It is a recording; the browser's own voice reads the text only when the recording cannot be loaded.
  */
 function AudioPlayer({ text }: { text: string }) {
+  const [audio, setAudio] = useState<ListeningAudio | 'loading' | 'failed'>('loading');
+
+  useEffect(() => {
+    let alive = true;
+    setAudio('loading');
+    loadListeningAudio(text).then((a) => alive && setAudio(a), () => alive && setAudio('failed'));
+    return () => { alive = false; };
+  }, [text]);
+
+  if (audio === 'loading') return <div className="ap-loading" role="status">Audio yuklanmoqda…</div>;
+  if (audio === 'failed') return <BrowserVoice key={text} text={text} />;
+  return <Recording key={audio.url} audio={audio} onError={() => setAudio('failed')} />;
+}
+
+function Recording({ audio, onError }: { audio: ListeningAudio; onError: () => void }) {
+  const el = useRef<HTMLAudioElement>(null);
+  const [time, setTime] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [rate, setRate] = useState(1);
+  const { parts } = audio;
+  let idx = 0;
+  while (idx < parts.length - 1 && parts[idx + 1][1] <= time + 0.05) idx += 1;
+
+  const seek = (to: number) => {
+    const at = parts[Math.max(0, Math.min(to, parts.length - 1))][1];
+    if (el.current) el.current.currentTime = at;
+    setTime(at);
+  };
+  const toggle = () => {
+    if (playing) el.current?.pause();
+    else el.current?.play().catch(() => setPlaying(false));
+  };
+
+  return (
+    <>
+      <audio
+        ref={el}
+        src={audio.url}
+        preload="auto"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onEnded={() => seek(0)}
+        onError={onError}
+      />
+      <Controls
+        sentences={parts.map((p) => p[0])}
+        idx={idx}
+        playing={playing}
+        rate={rate}
+        time={`${clock(time)} / ${clock(audio.duration)}`}
+        onToggle={toggle}
+        onSeek={seek}
+        onRate={(r) => {
+          setRate(r);
+          if (el.current) el.current.playbackRate = r;
+        }}
+      />
+    </>
+  );
+}
+
+function BrowserVoice({ text }: { text: string }) {
   const sentences = useMemo(() => splitSentences(text), [text]);
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(1);
   const token = useRef(0);
   const supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
-  // Every sentence takes the same width, so the slider on top of the wave lines up with it.
-  const perSentence = Math.max(3, Math.round(60 / sentences.length));
 
   const stop = () => {
     token.current += 1;
@@ -777,7 +839,34 @@ function AudioPlayer({ text }: { text: string }) {
 
   if (!supported) return <Notice>Brauzer ovozni ijro eta olmaydi. Boshqa brauzerda (Chrome, Edge) oching.</Notice>;
 
-  const toggle = () => (playing ? pause() : playFrom(idx, rate));
+  return (
+    <>
+      <Controls
+        sentences={sentences}
+        idx={idx}
+        playing={playing}
+        rate={rate}
+        onToggle={() => (playing ? pause() : playFrom(idx, rate))}
+        onSeek={seek}
+        onRate={changeRate}
+      />
+      <p className="ap-note">Audio yuklanmadi, matnni brauzer ovozi o'qiydi.</p>
+    </>
+  );
+}
+
+function Controls({ sentences, idx, playing, rate, time, onToggle, onSeek, onRate }: {
+  sentences: string[];
+  idx: number;
+  playing: boolean;
+  rate: number;
+  time?: string;
+  onToggle: () => void;
+  onSeek: (sentence: number) => void;
+  onRate: (rate: number) => void;
+}) {
+  // Every sentence takes the same width, so the slider on top of the wave lines up with it.
+  const perSentence = Math.max(3, Math.round(60 / sentences.length));
 
   return (
     <div className={`ap ${playing ? 'playing' : ''}`}>
@@ -796,30 +885,30 @@ function AudioPlayer({ text }: { text: string }) {
           min={0}
           max={sentences.length - 1}
           value={idx}
-          onChange={(e) => seek(Number(e.target.value))}
+          onChange={(e) => onSeek(Number(e.target.value))}
           aria-label="Audio joylashuvi"
           aria-valuetext={`${idx + 1}-gap, jami ${sentences.length}`}
         />
       </div>
 
       <div className="ap-row">
-        <span className="ap-pos"><b>{idx + 1}</b> / {sentences.length}-gap</span>
+        <span className="ap-pos"><b>{idx + 1}</b> / {sentences.length}-gap{time && <small>{time}</small>}</span>
         <div className="ap-controls">
-          <button className="ap-btn" onClick={() => seek(idx - 1)} disabled={idx === 0} aria-label="Oldingi gap" title="Oldingi gap">
+          <button className="ap-btn" onClick={() => onSeek(idx - 1)} disabled={idx === 0} aria-label="Oldingi gap" title="Oldingi gap">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M18 6.5v11L9.5 12z" /></svg>
           </button>
-          <button className="ap-play" onClick={toggle} aria-label={playing ? "To'xtatish" : 'Ijro etish'}>
+          <button className="ap-play" onClick={onToggle} aria-label={playing ? "To'xtatish" : 'Ijro etish'}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               {playing ? <path d="M8.5 6v12M15.5 6v12" /> : <path d="M8 5.5v13l11-6.5z" />}
             </svg>
           </button>
-          <button className="ap-btn" onClick={() => seek(idx + 1)} disabled={idx === sentences.length - 1} aria-label="Keyingi gap" title="Keyingi gap">
+          <button className="ap-btn" onClick={() => onSeek(idx + 1)} disabled={idx === sentences.length - 1} aria-label="Keyingi gap" title="Keyingi gap">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12M6 6.5v11l8.5-5.5z" /></svg>
           </button>
         </div>
         <div className="ap-speeds" role="group" aria-label="Tezlik">
           {SPEEDS.map((s) => (
-            <button key={s} className={`ap-speed ${rate === s ? 'on' : ''}`} aria-pressed={rate === s} onClick={() => changeRate(s)}>{s}×</button>
+            <button key={s} className={`ap-speed ${rate === s ? 'on' : ''}`} aria-pressed={rate === s} onClick={() => onRate(s)}>{s}×</button>
           ))}
         </div>
       </div>
@@ -1579,21 +1668,31 @@ function ExamAudio({ text }: { text: string }) {
   const [playing, setPlaying] = useState(false);
   const [plays, setPlays] = useState(0);
   const run = useRef(0);
+  /** The recording; null when it cannot be loaded, then the browser's voice reads the text. */
+  const sound = useRef<Promise<HTMLAudioElement | null>>(Promise.resolve(null));
 
-  // A new recording (or leaving the page) stops whatever is still being read.
+  // A new recording (or leaving the page) stops whatever is still being played.
   useEffect(() => {
     setPlaying(false);
     setPlays(0);
+    const mine = loadListeningAudio(text).then((a) => {
+      const el = new Audio(a.url);
+      el.preload = 'auto';
+      return el;
+    }, () => null);
+    sound.current = mine;
     return () => {
       run.current++;
       stopSpeaking();
+      mine.then((el) => el?.pause());
     };
   }, [text]);
 
-  const toggle = () => {
+  const toggle = async () => {
     if (playing) {
       run.current++;
       stopSpeaking();
+      sound.current.then((el) => el?.pause());
       setPlaying(false);
       return;
     }
@@ -1603,6 +1702,15 @@ function ExamAudio({ text }: { text: string }) {
     };
     setPlaying(true);
     setPlays((n) => n + 1);
+    const el = await sound.current;
+    if (run.current !== id) return;
+    if (el && !el.error) {
+      el.currentTime = 0;
+      el.playbackRate = slow ? 0.75 : 1;
+      el.onended = done;
+      el.play().catch(done);
+      return;
+    }
     speakEnglish(text, slow, done);
     // Some browsers never fire onend (no voices installed): give up after a generous reading time.
     const words = text.trim().split(/\s+/).length;
@@ -1627,7 +1735,7 @@ function ExamAudio({ text }: { text: string }) {
         </span>
         <div className="xm-speed" role="radiogroup" aria-label="Tezlik">
           <button role="radio" aria-checked={!slow} className={!slow ? 'on' : ''} onClick={() => setSlow(false)} disabled={playing}>1×</button>
-          <button role="radio" aria-checked={slow} className={slow ? 'on' : ''} onClick={() => setSlow(true)} disabled={playing}>0.6×</button>
+          <button role="radio" aria-checked={slow} className={slow ? 'on' : ''} onClick={() => setSlow(true)} disabled={playing}>0.75×</button>
         </div>
       </div>
       <p className="xm-audio-tip">Matn ko'rsatilmaydi: savolga eshitganingiz bo'yicha javob bering. Kerak bo'lsa qayta tinglang.</p>

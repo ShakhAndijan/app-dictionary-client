@@ -130,11 +130,11 @@ export const submitExam = (answers: { ref: string; answer: string }[]) =>
   apiClient.post<ExamResult>('/learn/exam', { answers }).then((r) => r.data);
 
 export const SKILL_META: Record<Skill, { icon: string; label: string; tone: string }> = {
-  READING: { icon: '📖', label: "O'qish", tone: '#6366F1' },
-  LISTENING: { icon: '🎧', label: 'Tinglash', tone: '#0EA5E9' },
+  READING: { icon: '📖', label: "O'qish", tone: '#E2571E' },
+  LISTENING: { icon: '🎧', label: 'Tinglash', tone: '#1C7ED6' },
   SPEAKING: { icon: '🎤', label: 'Gapirish', tone: '#F59E0B' },
-  WRITING: { icon: '✍️', label: 'Yozish', tone: '#10B981' },
-  GRAMMAR: { icon: '🧩', label: 'Grammatika', tone: '#A855F7' },
+  WRITING: { icon: '✍️', label: 'Yozish', tone: '#B9770E' },
+  GRAMMAR: { icon: '🧩', label: 'Grammatika', tone: '#7C5CE6' },
 };
 
 export const SKILL_ORDER: Skill[] = ['READING', 'LISTENING', 'WRITING', 'GRAMMAR'];

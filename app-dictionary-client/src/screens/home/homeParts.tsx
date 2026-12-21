@@ -4,12 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { GoalProgress } from '../../api/goalsApi';
 import { ActivityDay, ActivityReport } from '../../api/statsApi';
 import { colors, themed } from '../../theme/colors';
-import { Bar, IconBadge, IconName, SKILL_ICON, courseStyles } from '../learn/learnUi';
-
-/** The logo's colours: the steps already taken are lime on indigo. */
-const LIME = '#CDFF3F';
-const INDIGO = '#4F46E5';
-const INK = '#16133A';
+import { Bar, INDIGO, INK, IconBadge, IconName, LIME, SKILL_ICON, courseStyles } from '../learn/learnUi';
 
 export type AreaKey = 'words' | 'english' | 'dev';
 const AREA: Record<AreaKey, { label: string; icon: IconName; tone: string }> = {

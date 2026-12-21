@@ -1,14 +1,14 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { colors, themed } from '../../theme/colors';
-import * as learnApi from '../../api/learnApi';
-import { CheckResult, Skill } from '../../api/learnApi';
+import { Skill } from '../../api/learnApi';
+import { prefetchListeningAudio } from '../../services/listeningAudio';
 import AudioPlayer from './AudioPlayer';
 import { ExerciseData } from './ExerciseView';
 import { Steps } from './learnUi';
-import ReadingText, { TextPeek } from './ReadingText';
+import { PageProps, usePageAnswers } from './usePageAnswers';
 
 /**
  * Consecutive items that share the same text (reading) or audio (listening) form one page;
@@ -28,68 +28,19 @@ export function pageGroups(skill: Skill, items: ExerciseData[]): ExerciseData[][
   return groups;
 }
 
-interface Props {
-  code: string;
-  reading: boolean;
-  groups: ExerciseData[][];
-  onFinish: (answers: { key: string; answer: string }[]) => void;
-}
-
-/** One text or audio with all of its questions on a page; they are checked together. */
-export default function PageGroupView({ code, reading, groups, onFinish }: Props) {
-  const [gi, setGi] = useState(0);
-  const [tab, setTab] = useState<'text' | 'questions'>(reading ? 'text' : 'questions');
-  const [values, setValues] = useState<Record<string, string>>({});
-  const [feedback, setFeedback] = useState<Record<string, CheckResult> | null>(null);
-  const [collected, setCollected] = useState<{ key: string; answer: string }[]>([]);
-  const [marks, setMarks] = useState<(boolean | undefined)[]>([]);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+/** One audio with all of its questions on a page; they are checked together. Reading has its own view, ReadingPages. */
+export default function PageGroupView(props: PageProps) {
+  const { groups } = props;
+  const { gi, group, last, values, answer, answered, feedback, correct, marks, busy, error, check, next: nextPage } = usePageAnswers(props);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const headerHeight = useHeaderHeight();
 
-  const group = groups[gi];
-  const last = gi + 1 === groups.length;
-  const answered = group.filter((it) => (values[it.id] ?? '').trim()).length;
-  const correct = feedback ? group.filter((it) => feedback[it.id]?.correct).length : 0;
-  const showText = reading && tab === 'text';
+  useEffect(() => {
+    prefetchListeningAudio(groups.map((g) => g[0].audioText!));
+  }, [groups]);
 
-  const toTop = () => scroll.current?.scrollTo({ y: 0, animated: false });
-  const openTab = (t: 'text' | 'questions') => {
-    setTab(t);
-    toTop();
-  };
-
-  const check = async () => {
-    if (busy || answered < group.length) return;
-    setBusy(true);
-    setError('');
-    try {
-      const res = await Promise.all(group.map((it) => learnApi.checkAnswer(code, it.id, values[it.id].trim())));
-      const map: Record<string, CheckResult> = {};
-      group.forEach((it, i) => {
-        map[it.id] = res[i];
-      });
-      setFeedback(map);
-      setMarks((p) => {
-        const n = [...p];
-        n[gi] = group.every((it) => map[it.id]?.correct);
-        return n;
-      });
-    } catch {
-      setError("Tekshirib bo'lmadi. Aloqani tekshirib, qayta urinib ko'ring.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const next = () => {
-    const all = [...collected, ...group.map((it) => ({ key: it.id, answer: values[it.id].trim() }))];
-    if (last) return onFinish(all);
-    setCollected(all);
-    setFeedback(null);
-    setGi(gi + 1);
-    openTab(reading ? 'text' : 'questions');
+  const next = async () => {
+    if (await nextPage()) scroll.current?.scrollTo({ y: 0, animated: false });
   };
 
   const barTone = feedback ? (correct >= group.length * 0.7 ? colors.secondary : colors.danger) : null;
@@ -99,137 +50,116 @@ export default function PageGroupView({ code, reading, groups, onFinish }: Props
       <View style={styles.top}>
         <Steps total={groups.length} index={gi} marks={marks} />
 
-        {reading ? (
-          <View style={styles.tabs}>
-            <Pressable style={[styles.tab, showText && styles.tabOn]} onPress={() => openTab('text')} accessibilityState={{ selected: showText }}>
-              <Text style={[styles.tabText, showText && styles.tabTextOn]}>Matn</Text>
-            </Pressable>
-            <Pressable style={[styles.tab, !showText && styles.tabOn]} onPress={() => openTab('questions')} accessibilityState={{ selected: !showText }}>
-              <Text style={[styles.tabText, !showText && styles.tabTextOn]}>Savollar ({group.length})</Text>
-            </Pressable>
+        {/* Stays above the questions, so the audio can be replayed while answering. */}
+        <View style={styles.audio}>
+          <View style={styles.audioHead}>
+            <Text style={styles.textTitle}>Audio {gi + 1}</Text>
+            <Text style={styles.textSub}>{group.length} ta savol</Text>
           </View>
-        ) : (
-          // Stays above the questions, so the audio can be replayed while answering.
-          <View style={styles.audio}>
-            <View style={styles.audioHead}>
-              <Text style={styles.textTitle}>Audio {gi + 1}</Text>
-              <Text style={styles.textSub}>{group.length} ta savol</Text>
-            </View>
-            <AudioPlayer key={gi} text={group[0].audioText!} />
-          </View>
-        )}
+          <AudioPlayer key={gi} text={group[0].audioText!} />
+        </View>
       </View>
 
       <ScrollView ref={scroll} style={styles.flex} contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
-        {showText ? (
-          <ReadingText key={gi} text={group[0].passage!} number={gi + 1} total={groups.length} questions={group.length} onQuestions={() => openTab('questions')} />
-        ) : (
-          <>
-            {reading ? <TextPeek key={gi} text={group[0].passage!} /> : null}
-            {group.map((it, n) => {
-            const fb = feedback?.[it.id];
-            const v = values[it.id] ?? '';
-            const blank = it.prompt.split('___');
-            const tone = fb ? (fb.correct ? colors.secondary : colors.danger) : null;
-            return (
-              <View key={it.id} style={[styles.card, styles.q, !!v.trim() && styles.qFilled, tone ? { borderColor: tone } : null]}>
-                <View style={styles.qHead}>
-                  <View style={[styles.num, tone ? { backgroundColor: tone } : null]}>
-                    <Text style={[styles.numText, !!tone && { color: '#fff' }]}>{fb ? (fb.correct ? '✓' : '✕') : n + 1}</Text>
-                  </View>
-                  <Text style={styles.prompt}>
-                    {blank.map((part, i) => (
-                      <Text key={i}>
-                        {part}
-                        {i < blank.length - 1 ? <Text style={styles.blank}>{v ? ` ${v} ` : ' ______ '}</Text> : null}
-                      </Text>
-                    ))}
-                  </Text>
+        {group.map((it, n) => {
+          const fb = feedback?.[it.id];
+          const v = values[it.id] ?? '';
+          const blank = it.prompt.split('___');
+          const tone = fb ? (fb.correct ? colors.secondary : colors.danger) : null;
+          return (
+            <View key={it.id} style={[styles.card, styles.q, !!v.trim() && styles.qFilled, tone ? { borderColor: tone } : null]}>
+              <View style={styles.qHead}>
+                <View style={[styles.num, tone ? { backgroundColor: tone } : null]}>
+                  <Text style={[styles.numText, !!tone && { color: '#fff' }]}>{fb ? (fb.correct ? '✓' : '✕') : n + 1}</Text>
                 </View>
-
-                {it.kind === 'CHOICE' ? (
-                  <View style={{ gap: 8 }}>
-                    {it.options!.map((opt, o) => {
-                      const right = !!fb && opt.toLowerCase() === fb.answer.toLowerCase();
-                      const wrong = !!fb && !fb.correct && opt === v;
-                      const sel = v === opt && !fb;
-                      return (
-                        <Pressable
-                          key={opt}
-                          disabled={!!fb}
-                          onPress={() => setValues((p) => ({ ...p, [it.id]: opt }))}
-                          style={[styles.opt, sel && styles.optSel, right && styles.optRight, wrong && styles.optWrong, !!fb && !right && !wrong && styles.dim]}
-                          accessibilityState={{ selected: v === opt }}
-                        >
-                          <View style={[styles.key, sel && { backgroundColor: colors.primary }, right && { backgroundColor: colors.secondary }, wrong && { backgroundColor: colors.danger }]}>
-                            <Text style={[styles.keyText, (sel || right || wrong) && { color: '#fff' }]}>{String.fromCharCode(65 + o)}</Text>
-                          </View>
-                          <Text style={styles.optText}>{opt}</Text>
-                        </Pressable>
-                      );
-                    })}
-                  </View>
-                ) : (
-                  <TextInput
-                    style={[styles.input, fb && (fb.correct ? styles.optRight : styles.optWrong)]}
-                    value={v}
-                    editable={!fb}
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                    placeholder="Javobni yozing…"
-                    placeholderTextColor={colors.textMuted}
-                    accessibilityLabel={`${n + 1}-savolga javob`}
-                    onChangeText={(t) => setValues((p) => ({ ...p, [it.id]: t }))}
-                  />
-                )}
-
-                {fb ? (
-                  <View style={{ gap: 2 }}>
-                    <Text style={[styles.fbTitle, { color: tone! }]}>{fb.correct ? "✓ To'g'ri" : "✕ Noto'g'ri"}</Text>
-                    {!fb.correct ? <Text style={styles.fbText}>To'g'ri javob: {fb.answer}</Text> : null}
-                    {fb.explain ? <Text style={styles.fbExplain}>{fb.explain}</Text> : null}
-                  </View>
-                ) : null}
+                <Text style={styles.prompt}>
+                  {blank.map((part, i) => (
+                    <Text key={i}>
+                      {part}
+                      {i < blank.length - 1 ? <Text style={styles.blank}>{v ? ` ${v} ` : ' ______ '}</Text> : null}
+                    </Text>
+                  ))}
+                </Text>
               </View>
-            );
-          })}
-          </>
-        )}
+
+              {it.kind === 'CHOICE' ? (
+                <View style={{ gap: 8 }}>
+                  {it.options!.map((opt, o) => {
+                    const right = !!fb && opt.toLowerCase() === fb.answer.toLowerCase();
+                    const wrong = !!fb && !fb.correct && opt === v;
+                    const sel = v === opt && !fb;
+                    return (
+                      <Pressable
+                        key={opt}
+                        disabled={!!fb}
+                        onPress={() => answer(it.id, opt)}
+                        style={[styles.opt, sel && styles.optSel, right && styles.optRight, wrong && styles.optWrong, !!fb && !right && !wrong && styles.dim]}
+                        accessibilityState={{ selected: v === opt }}
+                      >
+                        <View style={[styles.key, sel && { backgroundColor: colors.primary }, right && { backgroundColor: colors.secondary }, wrong && { backgroundColor: colors.danger }]}>
+                          <Text style={[styles.keyText, (sel || right || wrong) && { color: '#fff' }]}>{String.fromCharCode(65 + o)}</Text>
+                        </View>
+                        <Text style={styles.optText}>{opt}</Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              ) : (
+                <TextInput
+                  style={[styles.input, fb && (fb.correct ? styles.optRight : styles.optWrong)]}
+                  value={v}
+                  editable={!fb}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  placeholder="Javobni yozing…"
+                  placeholderTextColor={colors.textMuted}
+                  accessibilityLabel={`${n + 1}-savolga javob`}
+                  onChangeText={(t) => answer(it.id, t)}
+                />
+              )}
+
+              {fb ? (
+                <View style={{ gap: 2 }}>
+                  <Text style={[styles.fbTitle, { color: tone! }]}>{fb.correct ? "✓ To'g'ri" : "✕ Noto'g'ri"}</Text>
+                  {!fb.correct ? <Text style={styles.fbText}>To'g'ri javob: {fb.answer}</Text> : null}
+                  {fb.explain ? <Text style={styles.fbExplain}>{fb.explain}</Text> : null}
+                </View>
+              ) : null}
+            </View>
+          );
+        })}
         {error ? <Text style={styles.error}>{error}</Text> : null}
       </ScrollView>
 
-      {/* The text tab has its own "go to the questions" button, so the check bar belongs to the questions. */}
-      {showText ? null : (
-        <View style={[styles.bar, barTone ? { borderTopColor: barTone } : null]}>
-          {feedback ? (
-            <>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.barScore}>
-                  {correct} / {group.length} to'g'ri
-                </Text>
-                <Text style={styles.textSub}>Xatolarni ko'rib chiqing</Text>
+      <View style={[styles.bar, barTone ? { borderTopColor: barTone } : null]}>
+        {feedback ? (
+          <>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.barScore}>
+                {correct} / {group.length} to'g'ri
+              </Text>
+              <Text style={styles.textSub}>Xatolarni ko'rib chiqing</Text>
+            </View>
+            <Pressable style={[styles.go, busy && styles.goOff]} disabled={busy} onPress={next}>
+              <Text style={styles.goText}>{last ? 'Natija' : `Keyingi ${groups[gi + 1].length} ta`} →</Text>
+            </Pressable>
+          </>
+        ) : (
+          <>
+            <View style={{ flex: 1, gap: 6 }}>
+              <Text style={styles.progressText}>
+                {answered} / {group.length} belgilandi
+              </Text>
+              <View style={styles.meter}>
+                <View style={[styles.meterFill, { width: `${(answered / group.length) * 100}%` }]} />
               </View>
-              <Pressable style={styles.go} onPress={next}>
-                <Text style={styles.goText}>{last ? 'Natija' : reading ? 'Keyingi matn' : `Keyingi ${groups[gi + 1].length} ta`} →</Text>
-              </Pressable>
-            </>
-          ) : (
-            <>
-              <View style={{ flex: 1, gap: 6 }}>
-                <Text style={styles.progressText}>
-                  {answered} / {group.length} belgilandi
-                </Text>
-                <View style={styles.meter}>
-                  <View style={[styles.meterFill, { width: `${(answered / group.length) * 100}%` }]} />
-                </View>
-              </View>
-              <Pressable style={[styles.go, (answered < group.length || busy) && styles.goOff]} disabled={answered < group.length || busy} onPress={check}>
-                <Text style={styles.goText}>{busy ? '…' : 'Tekshirish'}</Text>
-              </Pressable>
-            </>
-          )}
-        </View>
-      )}
+            </View>
+            <Pressable style={[styles.go, (answered < group.length || busy) && styles.goOff]} disabled={answered < group.length || busy} onPress={check}>
+              <Text style={styles.goText}>{busy ? '…' : 'Tekshirish'}</Text>
+            </Pressable>
+          </>
+        )}
+      </View>
     </KeyboardAvoidingView>
   );
 }
@@ -238,11 +168,6 @@ const styles = themed(() =>
   StyleSheet.create({
     flex: { flex: 1, backgroundColor: colors.background },
     top: { paddingHorizontal: 14, paddingTop: 10, gap: 10 },
-    tabs: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 999, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
-    tab: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 999 },
-    tabOn: { backgroundColor: colors.primary },
-    tabText: { color: colors.textMuted, fontSize: 14, fontWeight: '800' },
-    tabTextOn: { color: '#fff' },
     audio: { gap: 8, padding: 14, borderRadius: 20, borderWidth: 1, borderColor: `${colors.primary}55`, backgroundColor: colors.surface },
     audioHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
     list: { padding: 14, gap: 12 },

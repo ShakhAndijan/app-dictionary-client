@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MainTabParamList } from './types';
@@ -83,7 +84,17 @@ export default function MainTabs() {
     >
       <Tab.Screen name="Asosiy" component={HomeScreen} options={{ title: 'Asosiy' }} />
       {has('words') && <Tab.Screen name="Baholash" component={QuizScreen} options={{ title: 'Baholash' }} />}
-      {has('course', 'ielts') && <Tab.Screen name="Kurs" component={LearnNavigator} options={{ title: "Ingliz tili" }} />}
+      {has('course', 'ielts') && (
+        <Tab.Screen
+          name="Kurs"
+          component={LearnNavigator}
+          // A lesson takes the whole screen; its own back button leads out of it.
+          options={({ route }) => ({
+            title: 'Ingliz tili',
+            ...(getFocusedRouteNameFromRoute(route) === 'LearnPlay' ? { tabBarStyle: { display: 'none' as const } } : null),
+          })}
+        />
+      )}
       {has('words') && <Tab.Screen name="Sozlar" component={WordsScreen} options={{ title: "So'zlar" }} />}
       {has('frontend') && (
         <Tab.Screen name="Frontend" options={{ title: 'Dasturlash' }}>

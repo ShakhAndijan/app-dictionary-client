@@ -1,22 +1,21 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, GestureResponderEvent, Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, GestureResponderEvent, LayoutChangeEvent, Modal, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Speech from 'expo-speech';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, themed } from '../../theme/colors';
+import { colors, currentTheme, themed } from '../../theme/colors';
 import * as wordsApi from '../../api/wordsApi';
 import { WordSuggestion } from '../../api/wordsApi';
 import { speakEnglish } from '../../services/speech';
-import { SERIF } from './learnUi';
-import { grow, isWord, knownKey, lookUpForms, markKnown, rangeText, tokens, WordRange } from './phrases';
+import { INK, LIME, SERIF, SKILL_FILL } from './learnUi';
+import { grow, isWord, knownKey, lookUpForms, Mark, markKnown, rangeText, tokens, WordRange } from './phrases';
 
-const TEXT_SIZES = [15, 17, 19, 21];
+export const TEXT_SIZES = [15, 17, 19, 21];
 const SIZE_KEY = 'reading_size';
 const DOUBLE_TAP_MS = 320;
 
 /** The letter size the learner picked for texts, kept on the phone. */
-function useTextSize() {
+export function useTextSize() {
   const [size, setSize] = useState(1);
   useEffect(() => {
     AsyncStorage.getItem(SIZE_KEY)
@@ -33,7 +32,7 @@ function useTextSize() {
   return [size, change] as const;
 }
 
-interface Picked {
+export interface Picked {
   /** The paragraph's words and gaps, and which of them are picked. */
   toks: string[];
   range: WordRange;
@@ -41,23 +40,73 @@ interface Picked {
   y: number;
 }
 
+/** Characters start..end of paragraph `p`. */
+export interface Span {
+  p: number;
+  start: number;
+  end: number;
+}
+
+interface ParagraphProps {
+  p: number;
+  toks: string[];
+  marks: (Mark | null)[];
+  fontSize: number;
+  active: WordRange | null;
+  spoken: Span | null;
+  onTap: (e: GestureResponderEvent, p: number, j: number) => void;
+  onPlace?: (p: number, y: number, height: number) => void;
+}
+
+/** Long texts hold hundreds of words, so only the paragraph that changed is drawn again. */
+const Paragraph = memo(function Paragraph({ p, toks, marks, fontSize, active, spoken, onTap, onPlace }: ParagraphProps) {
+  let at = 0;
+  return (
+    <Text
+      style={[styles.paragraph, { fontSize, lineHeight: Math.round(fontSize * 1.7) }]}
+      onLayout={onPlace ? (e: LayoutChangeEvent) => onPlace(p, e.nativeEvent.layout.y, e.nativeEvent.layout.height) : undefined}
+    >
+      {toks.map((t, j) => {
+        const start = at;
+        at += t.length;
+        const said = !!spoken && start >= spoken.start && start < spoken.end;
+        const on = !!active && j >= active.from && j <= active.to;
+        const style = on ? styles.wordOn : said || marks[j] ? [marks[j] && styles.wordKnown, said && styles.said] : undefined;
+        // The gaps inside a word group are painted too, so it reads as one piece.
+        if (!isWord(t)) return style ? <Text key={j} style={style}>{t}</Text> : t;
+        return (
+          <Text key={j} onPress={(e) => onTap(e, p, j)} style={style}>
+            {t}
+          </Text>
+        );
+      })}
+    </Text>
+  );
+});
+
 /** The text with every English word answering a double tap; the picked words stay highlighted. */
 export function TappableText({
   text,
   fontSize,
   active,
+  spoken = null,
   onWord,
   known,
   onKnown,
+  onPlace,
 }: {
   text: string;
   fontSize: number;
   active: WordRange | null;
+  /** The sentence being read aloud. */
+  spoken?: Span | null;
   onWord: (p: Picked) => void;
   /** The learner's dictionary (english → uzbek); its words and word groups are marked. */
   known: Map<string, string>;
   /** One tap on a dictionary word: show its meaning. */
   onKnown: (p: Picked & { text: string }) => void;
+  /** Where each paragraph landed, for scrolling to the sentence being read. */
+  onPlace?: (p: number, y: number, height: number) => void;
 }) {
   const last = useRef<{ key: string; at: number } | null>(null);
   // The meaning waits for a possible second tap: its window would otherwise catch that tap.
@@ -65,39 +114,42 @@ export function TappableText({
   useEffect(() => () => clearTimeout(tipTimer.current), []);
   const paragraphs = useMemo(() => text.split(/\n\s*\n/).map(tokens), [text]);
   const marks = useMemo(() => paragraphs.map((toks) => markKnown(toks, known)), [paragraphs, known]);
-  const tap = (e: GestureResponderEvent, p: number, j: number) => {
+  // Read through a ref, so the paragraphs keep the same handler from one render to the next.
+  const now = useRef({ paragraphs, marks, onWord, onKnown });
+  useEffect(() => {
+    now.current = { paragraphs, marks, onWord, onKnown };
+  });
+  const tap = useCallback((e: GestureResponderEvent, p: number, j: number) => {
     const key = `${p}-${j}`;
     clearTimeout(tipTimer.current);
-    const now = Date.now();
+    const time = Date.now();
     const prev = last.current;
-    last.current = { key, at: now };
-    const at = { toks: paragraphs[p], x: e.nativeEvent.pageX, y: e.nativeEvent.pageY };
-    if (!prev || prev.key !== key || now - prev.at > DOUBLE_TAP_MS) {
-      const mark = marks[p][j];
+    last.current = { key, at: time };
+    const at = { toks: now.current.paragraphs[p], x: e.nativeEvent.pageX, y: e.nativeEvent.pageY };
+    if (!prev || prev.key !== key || time - prev.at > DOUBLE_TAP_MS) {
+      const mark = now.current.marks[p][j];
       if (mark) {
-        tipTimer.current = setTimeout(() => onKnown({ ...at, range: { p, from: mark.from, to: mark.to }, text: mark.uz }), DOUBLE_TAP_MS);
+        tipTimer.current = setTimeout(() => now.current.onKnown({ ...at, range: { p, from: mark.from, to: mark.to }, text: mark.uz }), DOUBLE_TAP_MS);
       }
       return;
     }
     last.current = null;
-    onWord({ ...at, range: { p, from: j, to: j } });
-  };
+    now.current.onWord({ ...at, range: { p, from: j, to: j } });
+  }, []);
   return (
     <>
       {paragraphs.map((toks, i) => (
-        <Text key={i} style={[styles.paragraph, { fontSize, lineHeight: Math.round(fontSize * 1.7) }]}>
-          {toks.map((t, j) => {
-            const on = !!active && active.p === i && j >= active.from && j <= active.to;
-            const style = on ? styles.wordOn : marks[i][j] ? styles.wordKnown : undefined;
-            // The gaps inside a word group are painted too, so it reads as one piece.
-            if (!isWord(t)) return style ? <Text key={j} style={style}>{t}</Text> : t;
-            return (
-              <Text key={j} onPress={(e) => tap(e, i, j)} style={style}>
-                {t}
-              </Text>
-            );
-          })}
-        </Text>
+        <Paragraph
+          key={i}
+          p={i}
+          toks={toks}
+          marks={marks[i]}
+          fontSize={fontSize}
+          active={active?.p === i ? active : null}
+          spoken={spoken?.p === i ? spoken : null}
+          onTap={tap}
+          onPlace={onPlace}
+        />
       ))}
     </>
   );
@@ -144,7 +196,7 @@ function useKnownWords() {
  * and "Nusxa olish" (copies it), and arrows that add the neighbouring words, for phrases like "get up".
  * Returns the props for TappableText and the elements to render.
  */
-function useWordActions() {
+export function useWordActions() {
   const [picked, setPicked] = useState<Picked | null>(null);
   const [word, setWord] = useState<{ text: string; range: WordRange } | null>(null);
   const [copied, setCopied] = useState(false);
@@ -271,7 +323,7 @@ async function lookUp(word: string): Promise<WordSuggestion | null> {
 }
 
 /** A bottom sheet with the translation of a tapped word, its sound and a button to keep it in the dictionary. */
-export function WordSheet({
+function WordSheet({
   word,
   onClose,
   onSaved,
@@ -357,7 +409,7 @@ export function WordSheet({
             onPress={save}
             disabled={saved === 'busy' || saved === 'yes'}
           >
-            <Ionicons name={saved === 'yes' ? 'checkmark-circle' : 'add-circle'} size={20} color={saved === 'yes' ? colors.greenText : '#fff'} />
+            <Ionicons name={saved === 'yes' ? 'checkmark-circle' : 'add-circle'} size={20} color={saved === 'yes' ? colors.greenText : INK} />
             <Text style={[styles.saveText, saved === 'yes' && { color: colors.greenText }]}>
               {saved === 'busy'
                 ? 'Saqlanmoqda…'
@@ -374,197 +426,14 @@ export function WordSheet({
   );
 }
 
-interface Props {
-  text: string;
-  number: number;
-  total: number;
-  questions: number;
-  onQuestions: () => void;
-}
-
-/** A reading page: the text set like a book page, read aloud on request, with tap-to-translate words. */
-export default function ReadingText({ text, number, total, questions, onQuestions }: Props) {
-  const [size, setSize] = useTextSize();
-  const actions = useWordActions();
-  const [speaking, setSpeaking] = useState(false);
-  const live = useRef(true);
-
-  useEffect(() => {
-    live.current = true;
-    return () => {
-      live.current = false;
-      Speech.stop().catch(() => undefined);
-    };
-  }, []);
-
-  const words = text.split(/\s+/).filter(Boolean).length;
-  const minutes = Math.max(1, Math.round(words / 120));
-
-  const toggleSpeech = async () => {
-    await Speech.stop().catch(() => undefined);
-    if (speaking) {
-      setSpeaking(false);
-      return;
-    }
-    setSpeaking(true);
-    const done = () => {
-      if (live.current) setSpeaking(false);
-    };
-    Speech.speak(text.replace(/\n+/g, ' '), {
-      language: 'en-US',
-      rate: 0.9,
-      onDone: done,
-      onStopped: done,
-      onError: done,
-    });
-  };
-
-  return (
-    <View style={styles.page}>
-      <View style={styles.meta}>
-        <View style={styles.chip}>
-          <Ionicons name="book" size={13} color={colors.indigoText} />
-          <Text style={styles.chipText}>
-            Matn {number} / {total}
-          </Text>
-        </View>
-        <Text style={styles.metaText}>
-          {words} so'z, taxminan {minutes} daqiqa
-        </Text>
-      </View>
-
-      <View style={styles.tools}>
-        <Pressable
-          style={({ pressed }) => [styles.listen, speaking && styles.listenOn, pressed && { opacity: 0.85 }]}
-          onPress={toggleSpeech}
-          accessibilityRole="button"
-        >
-          <Ionicons name={speaking ? 'stop' : 'play'} size={16} color={speaking ? '#fff' : colors.primary} />
-          <Text style={[styles.listenText, speaking && { color: '#fff' }]}>{speaking ? "To'xtatish" : 'Tinglash'}</Text>
-        </Pressable>
-        <View style={{ flex: 1 }} />
-        <View style={styles.sizes}>
-          <Pressable
-            style={[styles.sizeBtn, size === 0 && styles.off]}
-            disabled={size === 0}
-            onPress={() => setSize(size - 1)}
-            accessibilityLabel="Harfni kichraytirish"
-          >
-            <Text style={[styles.sizeText, { fontSize: 12 }]}>A</Text>
-          </Pressable>
-          <Pressable
-            style={[styles.sizeBtn, size === TEXT_SIZES.length - 1 && styles.off]}
-            disabled={size === TEXT_SIZES.length - 1}
-            onPress={() => setSize(size + 1)}
-            accessibilityLabel="Harfni kattalashtirish"
-          >
-            <Text style={[styles.sizeText, { fontSize: 17 }]}>A</Text>
-          </Pressable>
-        </View>
-      </View>
-
-      <View style={styles.sheetPaper}>
-        <TappableText text={text} fontSize={TEXT_SIZES[size]} active={actions.active} onWord={actions.onWord} known={actions.known} onKnown={actions.onKnown} />
-      </View>
-
-      <View style={styles.hint}>
-        <Ionicons name="finger-print" size={15} color={colors.textMuted} />
-        <Text style={styles.hintText}>Sariq so'zlar lug'atingizda bor: bir marta bosing, tarjimasi chiqadi. Istalgan so'zni ikki marta bossangiz, tarjima qilish yoki nusxa olish mumkin. Birikma uchun menyudagi strelkalar bilan qo'shni so'zlarni qo'shing.</Text>
-      </View>
-
-      <Pressable style={({ pressed }) => [styles.more, pressed && { opacity: 0.88 }]} onPress={onQuestions}>
-        <Text style={styles.moreText}>Savollarga o'tish</Text>
-        <View style={styles.moreCount}>
-          <Text style={styles.moreCountText}>{questions}</Text>
-        </View>
-      </Pressable>
-
-      {actions.elements}
-    </View>
-  );
-}
-
-/** The text above the questions, folded by default, so the learner can check it without leaving the questions. */
-export function TextPeek({ text }: { text: string }) {
-  const [open, setOpen] = useState(false);
-  const [size] = useTextSize();
-  const actions = useWordActions();
-  return (
-    <View style={styles.peek}>
-      <Pressable style={styles.peekHead} onPress={() => setOpen(!open)} accessibilityState={{ expanded: open }}>
-        <Ionicons name="document-text" size={18} color={colors.primary} />
-        <Text style={styles.peekTitle}>{open ? 'Matnni yopish' : "Matnni ko'rish"}</Text>
-        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={colors.textMuted} />
-      </Pressable>
-      {open ? (
-        <ScrollView style={styles.peekBody} contentContainerStyle={{ padding: 14, gap: 12 }} nestedScrollEnabled>
-          <TappableText text={text} fontSize={TEXT_SIZES[Math.max(0, size - 1)]} active={actions.active} onWord={actions.onWord} known={actions.known} onKnown={actions.onKnown} />
-        </ScrollView>
-      ) : null}
-      {actions.elements}
-    </View>
-  );
-}
-
 const styles = themed(() =>
   StyleSheet.create({
-    page: { gap: 14 },
-    meta: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-    chip: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 6,
-      paddingHorizontal: 10,
-      paddingVertical: 5,
-      borderRadius: 999,
-      backgroundColor: colors.indigoBg,
-    },
-    chipText: { color: colors.indigoText, fontSize: 12.5, fontWeight: '800' },
-    metaText: { color: colors.textMuted, fontSize: 13 },
-    tools: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-    listen: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 8,
-      paddingHorizontal: 16,
-      paddingVertical: 10,
-      borderRadius: 999,
-      borderWidth: 1.5,
-      borderColor: colors.primary,
-    },
-    listenOn: { backgroundColor: colors.primary },
-    listenText: { color: colors.primary, fontSize: 14, fontWeight: '800' },
-    sizes: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      padding: 3,
-      borderRadius: 999,
-      borderWidth: 1,
-      borderColor: colors.border,
-      backgroundColor: colors.surface,
-    },
-    sizeBtn: {
-      width: 40,
-      height: 34,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 999,
-    },
-    sizeText: { color: colors.text, fontWeight: '800', fontFamily: SERIF },
     off: { opacity: 0.3 },
-    sheetPaper: {
-      gap: 16,
-      paddingHorizontal: 20,
-      paddingVertical: 22,
-      borderRadius: 22,
-      borderWidth: 1,
-      borderColor: colors.border,
-      backgroundColor: colors.surface,
-    },
     paragraph: { color: colors.text, fontFamily: SERIF },
-    wordOn: { backgroundColor: colors.amberBg, color: colors.amberText },
+    wordOn: currentTheme() === 'dark' ? { backgroundColor: LIME, color: INK } : { backgroundColor: INK, color: '#fff' },
+    said: { backgroundColor: `${SKILL_FILL.READING}${currentTheme() === 'dark' ? '40' : '80'}` },
     wordKnown: {
-      backgroundColor: `${colors.amberText}22`,
+      backgroundColor: currentTheme() === 'dark' ? '#EAB30840' : '#FFE58A',
       textDecorationLine: 'underline',
       textDecorationStyle: 'dotted',
       textDecorationColor: '#eab308',
@@ -585,58 +454,6 @@ const styles = themed(() =>
     },
     tipLabel: { color: '#a16207', fontSize: 11, fontWeight: '700' },
     tipText: { color: '#78350f', fontSize: 15, fontWeight: '800', textAlign: 'center' },
-    hint: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 8,
-      paddingHorizontal: 4,
-    },
-    hintText: {
-      flex: 1,
-      color: colors.textMuted,
-      fontSize: 12.5,
-      lineHeight: 17,
-    },
-    more: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 10,
-      paddingVertical: 15,
-      borderRadius: 16,
-      backgroundColor: colors.primary,
-    },
-    moreText: { color: '#fff', fontSize: 16, fontWeight: '800' },
-    moreCount: {
-      minWidth: 26,
-      height: 26,
-      paddingHorizontal: 6,
-      borderRadius: 13,
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: 'rgba(255,255,255,0.22)',
-    },
-    moreCountText: { color: '#fff', fontSize: 13, fontWeight: '800' },
-    peek: {
-      borderRadius: 18,
-      borderWidth: 1,
-      borderColor: `${colors.primary}44`,
-      backgroundColor: colors.surface,
-      overflow: 'hidden',
-    },
-    peekHead: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 10,
-      paddingHorizontal: 14,
-      paddingVertical: 13,
-    },
-    peekTitle: { flex: 1, color: colors.text, fontSize: 15, fontWeight: '800' },
-    peekBody: {
-      maxHeight: 280,
-      borderTopWidth: 1,
-      borderTopColor: colors.border,
-    },
     backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
     menuRow: { flexDirection: 'row', alignItems: 'center' },
     pickRow: {
@@ -709,7 +526,7 @@ const styles = themed(() =>
       backgroundColor: colors.indigoBg,
     },
     sheetBody: { paddingVertical: 18, alignItems: 'center' },
-    uzbek: { color: colors.primary, fontSize: 20, fontWeight: '800' },
+    uzbek: { color: colors.text, fontSize: 20, fontWeight: '800' },
     definition: { color: colors.text, fontSize: 15, lineHeight: 22 },
     example: {
       color: colors.textMuted,
@@ -724,11 +541,11 @@ const styles = themed(() =>
       alignItems: 'center',
       justifyContent: 'center',
       gap: 8,
-      paddingVertical: 14,
+      paddingVertical: 15,
       borderRadius: 16,
-      backgroundColor: colors.primary,
+      backgroundColor: LIME,
     },
     saved: { backgroundColor: colors.greenBg },
-    saveText: { color: '#fff', fontSize: 15, fontWeight: '800' },
+    saveText: { color: INK, fontSize: 15, fontWeight: '800' },
   }),
 );

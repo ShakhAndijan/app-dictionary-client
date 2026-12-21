@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Button from '../../components/Button';
 import { colors, themed } from '../../theme/colors';
 import * as learnApi from '../../api/learnApi';
@@ -12,8 +13,9 @@ import { shuffleLesson } from '../../utils/shuffleLesson';
 import { LearnStackParamList } from '../../navigation/types';
 import ExerciseView, { Context, ExerciseData } from './ExerciseView';
 import PageGroupView, { pageGroups } from './PageGroupView';
+import ReadingPages, { textTitles } from './ReadingPages';
 import TheoryView, { parseTheory } from './TheoryView';
-import { Bar, IconBadge, PASS_MARK, SKILL_ICON, Steps, courseStyles } from './learnUi';
+import { Bar, CourseStatusBar, INDIGO, INK, IconBadge, PASS_MARK, SKILL_FILL, SKILL_ICON, Stairs, Steps, courseStyles, lessonText } from './learnUi';
 
 type Props = NativeStackScreenProps<LearnStackParamList, 'LearnPlay'>;
 
@@ -60,9 +62,27 @@ export default function LearnPlayScreen({ route, navigation }: Props) {
     if (exam) navigation.setOptions({ title: 'Daraja imtihoni' });
   }, [exam, navigation]);
 
-  const items: ExerciseData[] | null = exam
-    ? questions?.map((q) => ({ ...q, id: q.ref })) ?? null
-    : shuffled;
+  const items: ExerciseData[] | null = useMemo(() => (exam ? questions?.map((q) => ({ ...q, id: q.ref })) ?? null : shuffled), [exam, questions, shuffled]);
+  // Reading and listening show one text or audio with all its questions, as on the website.
+  const pages = useMemo(() => (lesson && items ? pageGroups(lesson.skill, items) : null), [lesson, items]);
+  const reading = stage === 'play' && !!pages && lesson?.skill === 'READING';
+  const [pageTitle, setPageTitle] = useState('');
+
+  // The lesson opens on its skill's colour, which runs up into the header; the exercises stay neutral,
+  // except reading, whose texts keep the colour as their cover.
+  const cover = lesson && (stage === 'intro' || reading) ? SKILL_FILL[lesson.skill] : null;
+  const coverTitle = reading ? pageTitle : '';
+  useEffect(() => {
+    navigation.setOptions({
+      headerStyle: { backgroundColor: cover ?? colors.background },
+      headerTintColor: cover ? INK : colors.text,
+      headerTitle: cover ? coverTitle : undefined,
+    });
+  }, [cover, coverTitle, navigation]);
+
+  // The tab bar is hidden during a lesson, so the lesson itself keeps clear of the system's bottom bar.
+  const { bottom } = useSafeAreaInsets();
+  const flex = [styles.flex, { paddingBottom: bottom }];
 
   if (!items) {
     return (
@@ -118,16 +138,23 @@ export default function LearnPlayScreen({ route, navigation }: Props) {
   if (stage === 'intro' && lesson) {
     const m = SKILL_META[lesson.skill];
     const theory = parseTheory(lesson.theory);
+    // These lessons hold several texts: the first gives the lesson its name, as in the list.
+    const bundle = lesson.skill === 'READING' || lesson.skill === 'LISTENING';
+    const text = lessonText(lesson);
     return (
-      <View style={styles.flex}>
-        <ScrollView contentContainerStyle={styles.page}>
-          <View style={styles.introHead}>
-            <IconBadge name={SKILL_ICON[lesson.skill]} tone={m.tone} size={56} />
-            <Text style={[styles.introSkill, { color: m.tone }]}>
-              {m.label} · {lesson.level}
-            </Text>
+      <View style={flex}>
+        <CourseStatusBar style="dark" />
+        <ScrollView contentContainerStyle={styles.page} bounces={false} overScrollMode="never">
+          <View style={[styles.cover, { backgroundColor: SKILL_FILL[lesson.skill] }]}>
+            <View style={styles.introHead}>
+              <Ionicons name={SKILL_ICON[lesson.skill]} size={20} color={INK} />
+              <Text style={styles.introSkill}>
+                {bundle ? lesson.title : m.label}, {lesson.level} daraja
+              </Text>
+            </View>
+            <Text style={styles.h1}>{bundle ? text.title : lesson.topic}</Text>
+            {bundle && text.sub ? <Text style={styles.coverText}>Yana: {text.sub}</Text> : null}
           </View>
-          <Text style={styles.h1}>{lesson.topic}</Text>
           {theory ? <TheoryView data={theory} /> : lesson.intro ? <Text style={styles.body}>{lesson.intro}</Text> : null}
           <Context passage={lesson.passage} audioText={lesson.audioText} />
           <View style={[courseStyles.surface, styles.facts]}>
@@ -145,7 +172,7 @@ export default function LearnPlayScreen({ route, navigation }: Props) {
   if (stage === 'done' && (lessonResult || examResult)) {
     if (examResult) {
       return (
-        <View style={styles.flex}>
+        <View style={flex}>
           <ScrollView contentContainerStyle={styles.page}>
             <ResultHead ok={examResult.passed} title={examResult.passed ? 'Imtihon topshirildi!' : 'Imtihon topshirilmadi'} percent={examResult.percent} sub={`+${examResult.xpGained} XP`} />
             {examResult.newLevel ? (
@@ -180,7 +207,7 @@ export default function LearnPlayScreen({ route, navigation }: Props) {
     const r = lessonResult!;
     const wrong = r.results.filter((x) => !x.correct);
     return (
-      <View style={styles.flex}>
+      <View style={flex}>
         <ScrollView contentContainerStyle={styles.page}>
           <ResultHead
             ok={r.passed}
@@ -215,20 +242,22 @@ export default function LearnPlayScreen({ route, navigation }: Props) {
     );
   }
 
-  // Reading and listening show one text or audio with all its questions, as on the website.
-  const pages = lesson && stage === 'play' ? pageGroups(lesson.skill, items) : null;
-  if (pages) {
+  if (pages && lesson) {
     return (
-      <View style={styles.flex}>
+      <View style={flex}>
         {error ? <Text style={[styles.error, { paddingHorizontal: 20, paddingTop: 10 }]}>{error}</Text> : null}
-        <PageGroupView key={round} code={code} reading={lesson!.skill === 'READING'} groups={pages} onFinish={finish} />
+        {reading ? (
+          <ReadingPages key={round} code={code} groups={pages} titles={textTitles(lesson.topic, pages.length)} onFinish={finish} onTitle={setPageTitle} />
+        ) : (
+          <PageGroupView key={round} code={code} groups={pages} onFinish={finish} />
+        )}
       </View>
     );
   }
 
   const item = items[index];
   return (
-    <View style={styles.flex}>
+    <View style={flex}>
       <View style={styles.topBar}>
         <Steps total={items.length} index={index} marks={marks} style={{ flex: 1 }} />
         <Text style={styles.counter}>
@@ -258,16 +287,16 @@ function Fact({ icon, text }: { icon: keyof typeof Ionicons.glyphMap; text: stri
 }
 
 function ResultHead({ ok, title, percent, sub }: { ok: boolean; title: string; percent: number; sub: string }) {
-  const tone = ok ? colors.secondary : colors.primary;
+  const climbed = percent / 20;
   return (
     <View style={styles.resultHead}>
-      <View style={[styles.resultIcon, { backgroundColor: `${tone}22` }]}>
-        <Ionicons name={ok ? 'trophy' : 'refresh'} size={34} color={tone} />
+      <View style={styles.resultText}>
+        <Text style={styles.score}>{percent}%</Text>
+        <Text style={styles.resultTitle}>{title}</Text>
+        <Text style={styles.resultSub}>{sub}</Text>
+        {ok ? null : <Text style={styles.resultSub}>O'tish chegarasi {PASS_MARK}%</Text>}
       </View>
-      <Text style={styles.resultTitle}>{title}</Text>
-      <Text style={[styles.score, { color: tone }]}>{percent}%</Text>
-      <Bar pct={percent} tone={tone} height={8} mark={PASS_MARK} style={{ alignSelf: 'stretch' }} />
-      <Text style={styles.meta}>{sub}</Text>
+      <Stairs parts={[0, 1, 2, 3, 4].map((i) => Math.max(0, Math.min(1, climbed - i)))} height={110} />
     </View>
   );
 }
@@ -279,21 +308,24 @@ const styles = themed(() =>
     page: { padding: 20, gap: 16, flexGrow: 1 },
     footer: { padding: 20, paddingTop: 12, gap: 10, backgroundColor: colors.background, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
     error: { color: colors.danger, textAlign: 'center' },
-    introHead: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-    introSkill: { fontWeight: '700', fontSize: 15 },
-    h1: { color: colors.text, fontSize: 28, fontWeight: '800', letterSpacing: -0.5, lineHeight: 34 },
+    cover: { marginHorizontal: -20, marginTop: -20, paddingHorizontal: 20, paddingTop: 6, paddingBottom: 24, gap: 8, borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
+    coverText: { color: INK, fontSize: 15.5, lineHeight: 22 },
+    introHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    introSkill: { color: INK, fontWeight: '700', fontSize: 15 },
+    h1: { color: INK, fontSize: 30, fontWeight: '800', letterSpacing: -0.7, lineHeight: 36 },
     h2: { color: colors.text, fontSize: 18, fontWeight: '800' },
     body: { color: colors.text, fontSize: 16, lineHeight: 24 },
-    meta: { color: colors.textMuted, fontSize: 14, lineHeight: 20, textAlign: 'center' },
+    meta: { color: colors.textMuted, fontSize: 14, lineHeight: 20 },
     facts: { padding: 16, gap: 12 },
     fact: { flexDirection: 'row', alignItems: 'center', gap: 12 },
     factText: { color: colors.text, fontSize: 15, flex: 1, lineHeight: 21 },
     topBar: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 20, paddingTop: 14, paddingBottom: 4 },
     counter: { color: colors.textMuted, fontWeight: '700', fontSize: 14, fontVariant: ['tabular-nums'] },
-    resultHead: { alignItems: 'center', gap: 12, paddingTop: 12 },
-    resultIcon: { width: 76, height: 76, borderRadius: 38, alignItems: 'center', justifyContent: 'center' },
-    resultTitle: { color: colors.text, fontSize: 24, fontWeight: '800', letterSpacing: -0.4, textAlign: 'center' },
-    score: { fontSize: 54, fontWeight: '800', letterSpacing: -1.5 },
+    resultHead: { borderRadius: 26, overflow: 'hidden', backgroundColor: INDIGO },
+    resultText: { padding: 22, paddingBottom: 6, gap: 4 },
+    resultTitle: { color: '#fff', fontSize: 22, lineHeight: 28, fontWeight: '800', letterSpacing: -0.4 },
+    resultSub: { color: 'rgba(255,255,255,0.88)', fontSize: 14.5, lineHeight: 20 },
+    score: { color: '#fff', fontSize: 64, lineHeight: 72, fontWeight: '800', letterSpacing: -2.5 },
     newLevel: { flexDirection: 'row', alignItems: 'center', gap: 10, justifyContent: 'center', backgroundColor: colors.greenBg, borderRadius: 14, padding: 14 },
     newLevelText: { color: colors.greenText, fontWeight: '800', fontSize: 16 },
     skillRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 },
