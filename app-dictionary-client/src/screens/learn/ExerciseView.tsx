@@ -90,7 +90,7 @@ export function Context({ passage, audioText }: { passage?: string | null; audio
   if (!passage && !audioText) return null;
   return (
     <View style={styles.context}>
-      {audioText ? <AudioPlayer text={audioText} /> : null}
+      {audioText ? <AudioPlayer key={audioText} text={audioText} /> : null}
       {passage ? (
         <ScrollView style={styles.passageBox} nestedScrollEnabled>
           <Text style={styles.passage}>{passage}</Text>

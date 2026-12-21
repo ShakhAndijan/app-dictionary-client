@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { MutableRefObject, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -18,7 +18,7 @@ import {
 } from '../api';
 import { Button, Card, Notice, PageHeader, ProgressBar, Spinner } from '../ui';
 import { requestProgressCheck, shuffleLesson, speakEnglish, stopSpeaking } from '../util';
-import { ListeningAudio, loadListeningAudio } from '../listeningAudio';
+import { chooseVoice, ListeningAudio, loadListeningAudio, useVoiceChoice, VOICES } from '../listeningAudio';
 import { diffSentence, DiffWord, SentenceDiff } from '../wordDiff';
 import { GameResult } from './StudyGames';
 import { useAuth } from '../auth';
@@ -711,6 +711,18 @@ function splitSentences(text: string): string[] {
   return list.length ? list : [text];
 }
 
+/** Who reads the text; the choice stays for all listening lessons. */
+function VoicePicker() {
+  const choice = useVoiceChoice();
+  return (
+    <div className="ap-speeds ap-voices" role="group" aria-label="Kim o'qiydi">
+      {VOICES.map((v) => (
+        <button key={v.value} className={`ap-speed ${choice === v.value ? 'on' : ''}`} aria-pressed={choice === v.value} onClick={() => chooseVoice(v.value)}>{v.label}</button>
+      ))}
+    </div>
+  );
+}
+
 function clock(seconds: number): string {
   const s = Math.max(0, Math.floor(seconds));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -722,34 +734,68 @@ function clock(seconds: number): string {
  */
 function AudioPlayer({ text }: { text: string }) {
   const [audio, setAudio] = useState<ListeningAudio | 'loading' | 'failed'>('loading');
+  const choice = useVoiceChoice();
+  /** Where the learner is, so that the other voice goes on from there. */
+  const kept = useRef<Kept>({ sentence: 0, rate: 1, playing: false });
+
+  useEffect(() => { kept.current = { sentence: 0, rate: 1, playing: false }; }, [text]);
 
   useEffect(() => {
     let alive = true;
     setAudio('loading');
-    loadListeningAudio(text).then((a) => alive && setAudio(a), () => alive && setAudio('failed'));
+    loadListeningAudio(text, choice).then((a) => alive && setAudio(a), () => alive && setAudio('failed'));
     return () => { alive = false; };
-  }, [text]);
+  }, [text, choice]);
 
   if (audio === 'loading') return <div className="ap-loading" role="status">Audio yuklanmoqda…</div>;
   if (audio === 'failed') return <BrowserVoice key={text} text={text} />;
-  return <Recording key={audio.url} audio={audio} onError={() => setAudio('failed')} />;
+  return (
+    <>
+      <Recording key={audio.url} audio={audio} kept={kept} onError={() => setAudio('failed')} />
+      {choice !== 'AUTO' && audio.reader !== choice && (
+        <p className="ap-note">{choice === 'MAN' ? 'Erkak' : 'Ayol'} ovozi yuklanmadi, matnni boshqa ovoz o'qiydi.</p>
+      )}
+    </>
+  );
 }
 
-function Recording({ audio, onError }: { audio: ListeningAudio; onError: () => void }) {
+interface Kept {
+  sentence: number;
+  rate: number;
+  playing: boolean;
+}
+
+function Recording({ audio, kept, onError }: { audio: ListeningAudio; kept: MutableRefObject<Kept>; onError: () => void }) {
   const el = useRef<HTMLAudioElement>(null);
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [rate, setRate] = useState(1);
+  const [rate, setRate] = useState(kept.current.rate);
   const { parts } = audio;
   let idx = 0;
   while (idx < parts.length - 1 && parts[idx + 1][1] <= time + 0.05) idx += 1;
 
+  useEffect(() => {
+    const { sentence, playing: goOn } = kept.current;
+    if (sentence > 0) seek(sentence);
+    if (el.current) el.current.playbackRate = rate;
+    if (goOn) el.current?.play().catch(() => undefined);
+    // Only once, for the sentence where the previous voice stopped.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const go = (seconds: number) => {
+    setTime(seconds);
+    let k = 0;
+    while (k < parts.length - 1 && parts[k + 1][1] <= seconds + 0.05) k += 1;
+    kept.current.sentence = k;
+  };
+
   const seek = (to: number) => {
     const at = parts[Math.max(0, Math.min(to, parts.length - 1))][1];
     if (el.current) el.current.currentTime = at;
-    setTime(at);
+    go(at);
   };
   const toggle = () => {
+    kept.current.playing = !playing;
     if (playing) el.current?.pause();
     else el.current?.play().catch(() => setPlaying(false));
   };
@@ -762,8 +808,11 @@ function Recording({ audio, onError }: { audio: ListeningAudio; onError: () => v
         preload="auto"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-        onEnded={() => seek(0)}
+        onTimeUpdate={(e) => go(e.currentTarget.currentTime)}
+        onEnded={() => {
+          kept.current.playing = false;
+          seek(0);
+        }}
         onError={onError}
       />
       <Controls
@@ -776,6 +825,7 @@ function Recording({ audio, onError }: { audio: ListeningAudio; onError: () => v
         onSeek={seek}
         onRate={(r) => {
           setRate(r);
+          kept.current.rate = r;
           if (el.current) el.current.playbackRate = r;
         }}
       />
@@ -1059,6 +1109,7 @@ function GroupPage({ lesson, onFinish, onExit, error }: {
             <div className="ls-audio-head">
               <b>Audio {gi + 1}</b>
               <small>Avval tinglang, keyin {group.length} ta savolga javob bering</small>
+              <VoicePicker />
             </div>
             <AudioPlayer text={group[0].audioText!} />
           </div>
@@ -1668,6 +1719,7 @@ function ExamAudio({ text }: { text: string }) {
   const [playing, setPlaying] = useState(false);
   const [plays, setPlays] = useState(0);
   const run = useRef(0);
+  const choice = useVoiceChoice();
   /** The recording; null when it cannot be loaded, then the browser's voice reads the text. */
   const sound = useRef<Promise<HTMLAudioElement | null>>(Promise.resolve(null));
 
@@ -1675,7 +1727,7 @@ function ExamAudio({ text }: { text: string }) {
   useEffect(() => {
     setPlaying(false);
     setPlays(0);
-    const mine = loadListeningAudio(text).then((a) => {
+    const mine = loadListeningAudio(text, choice).then((a) => {
       const el = new Audio(a.url);
       el.preload = 'auto';
       return el;
@@ -1686,7 +1738,7 @@ function ExamAudio({ text }: { text: string }) {
       stopSpeaking();
       mine.then((el) => el?.pause());
     };
-  }, [text]);
+  }, [text, choice]);
 
   const toggle = async () => {
     if (playing) {

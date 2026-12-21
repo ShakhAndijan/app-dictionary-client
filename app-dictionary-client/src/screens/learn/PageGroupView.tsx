@@ -5,7 +5,7 @@ import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { colors, themed } from '../../theme/colors';
 import { Skill } from '../../api/learnApi';
 import { prefetchListeningAudio } from '../../services/listeningAudio';
-import AudioPlayer from './AudioPlayer';
+import AudioPlayer, { VoicePicker } from './AudioPlayer';
 import { ExerciseData } from './ExerciseView';
 import { Steps } from './learnUi';
 import { PageProps, usePageAnswers } from './usePageAnswers';
@@ -54,7 +54,7 @@ export default function PageGroupView(props: PageProps) {
         <View style={styles.audio}>
           <View style={styles.audioHead}>
             <Text style={styles.textTitle}>Audio {gi + 1}</Text>
-            <Text style={styles.textSub}>{group.length} ta savol</Text>
+            <VoicePicker />
           </View>
           <AudioPlayer key={gi} text={group[0].audioText!} />
         </View>
@@ -169,7 +169,7 @@ const styles = themed(() =>
     flex: { flex: 1, backgroundColor: colors.background },
     top: { paddingHorizontal: 14, paddingTop: 10, gap: 10 },
     audio: { gap: 8, padding: 14, borderRadius: 20, borderWidth: 1, borderColor: `${colors.primary}55`, backgroundColor: colors.surface },
-    audioHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+    audioHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
     list: { padding: 14, gap: 12 },
     card: { borderRadius: 20, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
     textTitle: { color: colors.text, fontSize: 16, fontWeight: '800' },

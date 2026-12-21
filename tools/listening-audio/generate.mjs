@@ -6,6 +6,9 @@
  *   node generate.mjs <output folder> [--only a2] [--part 1/4] [--model <folder with onnx-community/...>]
  *   node generate.mjs <output folder> --sample af_heart,am_michael    (the first A2 text in several voices)
  *
+ * With --second every text is read by the other voice (a man instead of a woman or the other way round) into <key>-2.*,
+ * so the learner can choose who reads.
+ *
  * Existing files are kept, so it can be stopped and started again. The model (326 MB) is downloaded on the first run.
  */
 import fs from 'node:fs';
@@ -107,7 +110,8 @@ for (const level of Object.keys(SPEED)) {
       seen.add(audio);
       // The storyteller changes from text to text, except where the text itself says who is speaking.
       const voice = speakerOf(audio) ?? (n % 2 ? MAN : WOMAN);
-      texts.push({ level, code: lesson.code, audio, voice });
+      const second = voice === MAN ? WOMAN : MAN;
+      texts.push({ level, code: lesson.code, audio, voice: args.includes('--second') ? second : voice });
       n += 1;
     }
   }
@@ -166,7 +170,7 @@ if (option('--sample')) {
   const [part, of] = (option('--part') ?? '1/1').split('/').map(Number);
   const mine = texts.filter((_, i) => i % of === part - 1);
   for (const [i, t] of mine.entries()) {
-    const file = path.join(outDir, audioKey(t.audio));
+    const file = path.join(outDir, audioKey(t.audio) + (args.includes('--second') ? '-2' : ''));
     if (fs.existsSync(`${file}.json`)) continue;
     const { mp3, info } = await render(t.audio, t.voice, SPEED[t.level]);
     fs.writeFileSync(`${file}.mp3`, mp3);

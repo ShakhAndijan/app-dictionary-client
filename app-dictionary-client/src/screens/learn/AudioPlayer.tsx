@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import { ListeningAudio, loadListeningAudio } from '../../services/listeningAudio';
+import { chooseVoice, currentVoice, useVoiceChoice, VOICES } from '../../services/voiceChoice';
 import { colors, themed } from '../../theme/colors';
 import { sentencesOf } from './sentences';
 
@@ -13,6 +14,27 @@ const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 function barHeight(sentence: string, k: number, b: number): number {
   const code = sentence.charCodeAt((b * 7 + k) % sentence.length) || 1;
   return 22 + ((code * (b + 3) + k * 17) % 79);
+}
+
+/** Who reads the text; the choice stays for all listening lessons. */
+export function VoicePicker() {
+  const choice = useVoiceChoice();
+  return (
+    <View style={styles.voices} accessibilityRole="radiogroup" accessibilityLabel="Kim o'qiydi">
+      {VOICES.map((v) => (
+        <Pressable
+          key={v.value}
+          onPress={() => chooseVoice(v.value)}
+          hitSlop={{ top: 8, bottom: 8 }}
+          style={[styles.voice, choice === v.value && styles.speedOn]}
+          accessibilityRole="radio"
+          accessibilityState={{ checked: choice === v.value }}
+        >
+          <Text style={[styles.speedText, choice === v.value && { color: '#fff' }]}>{v.label}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
 }
 
 function clock(seconds: number): string {
@@ -27,18 +49,23 @@ function clock(seconds: number): string {
 export default function AudioPlayer({ text }: { text: string }) {
   const [audio, setAudio] = useState<ListeningAudio | 'loading' | 'failed'>('loading');
   const [attempt, setAttempt] = useState(0);
+  const choice = useVoiceChoice();
+  /** Where the learner is, so that the other voice goes on from there. */
+  const kept = useRef<Kept>({ sentence: 0, rate: 1, playing: false });
 
   useEffect(() => {
     let alive = true;
     setAudio('loading');
-    loadListeningAudio(text).then(
-      (a) => alive && setAudio(a),
-      () => alive && setAudio('failed')
-    );
+    currentVoice()
+      .then((voice) => loadListeningAudio(text, voice))
+      .then(
+        (a) => alive && setAudio(a),
+        () => alive && setAudio('failed')
+      );
     return () => {
       alive = false;
     };
-  }, [text, attempt]);
+  }, [text, choice, attempt]);
 
   if (audio === 'loading') {
     return (
@@ -61,14 +88,27 @@ export default function AudioPlayer({ text }: { text: string }) {
       </View>
     );
   }
-  return <Recording audio={audio} />;
+  return (
+    <View style={styles.player}>
+      <Recording key={audio.uri} audio={audio} kept={kept} />
+      {choice !== 'AUTO' && audio.reader !== choice ? (
+        <Text style={styles.loadingText}>{choice === 'MAN' ? 'Erkak' : 'Ayol'} ovozi yuklanmadi, matnni boshqa ovoz o'qiydi.</Text>
+      ) : null}
+    </View>
+  );
 }
 
-function Recording({ audio }: { audio: ListeningAudio }) {
+interface Kept {
+  sentence: number;
+  rate: number;
+  playing: boolean;
+}
+
+function Recording({ audio, kept }: { audio: ListeningAudio; kept: React.RefObject<Kept> }) {
   const player = useAudioPlayer(audio.uri, { updateInterval: 100 });
   const status = useAudioPlayerStatus(player);
   const [time, setTime] = useState(0);
-  const [rate, setRate] = useState(1);
+  const [rate, setRate] = useState(kept.current.rate);
   /** Where a seek is going; older positions still reported on the way there are skipped. */
   const target = useRef<number | null>(null);
 
@@ -77,8 +117,27 @@ function Recording({ audio }: { audio: ListeningAudio }) {
     setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'doNotMix' }).catch(() => undefined);
   }, []);
 
+  const { parts } = audio;
+  const seek = (k: number) => {
+    const to = parts[k][1];
+    target.current = to;
+    setTime(to);
+    player.seekTo(to, 0, 0).catch(() => undefined);
+  };
+
+  useEffect(() => {
+    if (!status.isLoaded) return;
+    const { sentence, playing } = kept.current;
+    if (sentence > 0) seek(Math.min(sentence, parts.length - 1));
+    if (rate !== 1) player.setPlaybackRate(rate, 'high');
+    if (playing) player.play();
+    // Only once, when the sound is ready.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status.isLoaded]);
+
   useEffect(() => {
     if (status.didJustFinish) {
+      kept.current.playing = false;
       player.pause();
       target.current = 0;
       setTime(0);
@@ -90,18 +149,13 @@ function Recording({ audio }: { audio: ListeningAudio }) {
       target.current = null;
     }
     setTime(status.currentTime);
-  }, [status.currentTime, status.didJustFinish, player]);
+  }, [status.currentTime, status.didJustFinish, player, kept]);
 
-  const { parts } = audio;
   let idx = 0;
   while (idx < parts.length - 1 && parts[idx + 1][1] <= time + 0.05) idx += 1;
-
-  const seek = (k: number) => {
-    const to = parts[k][1];
-    target.current = to;
-    setTime(to);
-    player.seekTo(to, 0, 0).catch(() => undefined);
-  };
+  useEffect(() => {
+    if (status.isLoaded) kept.current.sentence = idx;
+  }, [idx, status.isLoaded, kept]);
 
   return (
     <Controls
@@ -110,10 +164,15 @@ function Recording({ audio }: { audio: ListeningAudio }) {
       playing={status.playing}
       rate={rate}
       time={`${clock(time)} / ${clock(audio.duration)}`}
-      onToggle={() => (status.playing ? player.pause() : player.play())}
+      onToggle={() => {
+        kept.current.playing = !status.playing;
+        if (status.playing) player.pause();
+        else player.play();
+      }}
       onSeek={seek}
       onRate={(r) => {
         setRate(r);
+        kept.current.rate = r;
         player.setPlaybackRate(r, 'high');
       }}
     />
@@ -250,6 +309,8 @@ function Controls({ sentences, idx, playing, rate, time, onToggle, onSeek, onRat
 const styles = themed(() =>
   StyleSheet.create({
     player: { gap: 10 },
+    voices: { flexDirection: 'row', padding: 3, borderRadius: 999, backgroundColor: colors.background },
+    voice: { alignItems: 'center', justifyContent: 'center', minHeight: 30, paddingHorizontal: 12, borderRadius: 999 },
     loading: { height: 146, alignItems: 'center', justifyContent: 'center', gap: 10 },
     note: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     noteText: { flex: 1, color: colors.textMuted, fontSize: 12.5, lineHeight: 17 },

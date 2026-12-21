@@ -4891,9 +4891,10 @@ i.bad,
 /* ---- listening page: one audio + a list of questions ---- */
 .ls { max-width: 760px; margin: 0 auto; display: grid; gap: 16px; padding-bottom: 24px; }
 .ls-audio { position: sticky; top: 76px; z-index: 5; display: grid; gap: 12px; padding: 18px 20px 16px; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--border)); background: linear-gradient(160deg, color-mix(in srgb, var(--primary) 16%, var(--surface)), var(--surface) 62%); box-shadow: var(--shadow); }
-.ls-audio-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.ls-audio-head { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
 .ls-audio-head b { font-size: 17px; font-weight: 800; }
-.ls-audio-head small { color: var(--muted); font-size: 13px; }
+.ls-audio-head small { flex: 1; color: var(--muted); font-size: 13px; }
+.ap-voices .ap-speed { padding: 6px 13px; }
 
 /* The wave is drawn from the sentences; a transparent slider on top of it does the seeking. */
 .ap { display: grid; gap: 12px; }
@@ -4971,7 +4972,9 @@ i.bad,
 .ls-meter i { display: block; height: 100%; border-radius: 99px; background: var(--primary); transition: width 0.25s; }
 @media (max-width: 640px) {
   .ls-audio { top: 64px; padding: 14px 14px 12px; border-radius: 20px; gap: 8px; }
-  .ls-audio-head { display: none; }
+  .ls-audio-head small { display: none; }
+  .ap-voices .ap-speed { padding: 8px 14px; }
+  .ls-audio-head .ap-speeds { justify-content: flex-end; }
   .ap { gap: 8px; }
   .ap-wave { height: 40px; }
   .ap-bars { gap: 1px; }
