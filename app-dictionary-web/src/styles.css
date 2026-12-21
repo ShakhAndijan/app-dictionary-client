@@ -5402,6 +5402,38 @@ i.bad,
 @media (prefers-reduced-motion: reduce) { .dv-level, .dv-mod, .dv-lesson, .dv-exam, .dv-meter-fg { transition: none; } }
 .dv-levels .dv-hero .dx-title { margin: 2px 0 10px; }
 
+/* Live CSS results in lesson theory (pages/CssDemo.tsx): the code and, beside it, what the browser makes of it */
+.cd { container-type: inline-size; display: grid; border-radius: 14px; overflow: hidden; border: 1px solid #1e2a4a; background: #0b1020; }
+.dv-list .cd, .dv-list .cd-result, .dv-def .cd, .dv-def .cd-result { margin-top: 10px; }
+.th-err .cd, .th-err .cd-result { margin: 8px 0 12px; }
+.cd-code { min-width: 0; display: grid; align-content: start; }
+.cd-code pre { margin: 0; padding: 26px 14px 12px; position: relative; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 13px; line-height: 1.6; color: #e2e8f8; }
+.cd-code pre + pre { border-top: 1px solid #1e2a4a; }
+.cd-code pre::before { content: attr(data-lang); position: absolute; top: 7px; left: 14px; font-family: system-ui, sans-serif; font-size: 11px; font-weight: 700; line-height: 1.4; color: #8b9bc2; }
+.cd-result { margin: 0; min-width: 0; display: grid; align-content: start; border-radius: 14px; overflow: hidden; border: 1px solid #c5d4d4; background: #f3f7f7; }
+.cd > .cd-result { margin: 0; border: 0; border-radius: 0; }
+.cd-frame { min-width: 0; overflow: hidden; }
+.cd-result iframe { display: block; border: 0; background: #f3f7f7; transform-origin: 0 0; }
+.cd-result figcaption { padding: 7px 12px 9px; font-size: 12.5px; line-height: 1.45; color: #37474f; border-top: 1px dashed #c5d4d4; }
+.cd-widths { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; overflow-x: auto; padding: 8px 12px 12px; }
+.cd-widths > div { flex: none; }
+.cd-widths small { display: block; margin-bottom: 4px; font-size: 11.5px; font-weight: 700; color: #55666f; }
+.cd-widths iframe { outline: 2px solid #0f5257; border-radius: 4px; }
+.dv-td-demo { width: 46%; min-width: 250px; }
+.dv-table td.dv-td-demo { padding: 8px; }
+.dv-table td.dv-td-demo .cd-result { border-radius: 10px; }
+.dv-defs.wide { grid-template-columns: minmax(0, 1fr); }
+/* On a phone the result goes under its row instead of off the right edge. */
+@media (max-width: 640px) {
+  .dv-table.has-demo, .dv-table.has-demo tbody, .dv-table.has-demo thead { display: block; min-width: 0; }
+  .dv-table.has-demo tr { display: flex; flex-wrap: wrap; }
+  .dv-table.has-demo :is(th, td) { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+  .dv-table td:first-child { white-space: normal; }
+  .dv-table.has-demo th.dv-td-demo { display: none; }
+  .dv-table.has-demo td.dv-td-demo { flex: 1 0 100%; width: auto; padding: 0 8px 10px; }
+}
+@supports (width: 1cqi) { .cd { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); } .cd.wide { grid-template-columns: minmax(0, 1fr); } }
+
 /* Definitions and real-life examples in lesson theory */
 .dv-defs { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
 .dv-def { background: var(--indigo-bg); border: 1px solid #c7d2fe; border-left: 4px solid var(--primary); border-radius: 14px; padding: 12px 14px; }

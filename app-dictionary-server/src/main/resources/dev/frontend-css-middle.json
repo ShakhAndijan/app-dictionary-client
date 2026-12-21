@@ -15,26 +15,55 @@
    "sections": [
     {
      "heading": "Bu nima?",
-     "text": "Bir elementga bir xossa uchun bir nechta qoida to'qnashsa, cascade (qoidalar sharsharasi) g'olibni tanlaydi: avval kelib chiqish va muhimlik, keyin specificity (aniqlik darajasi), oxirida yozilish tartibi. Middle dasturchi \"nega ishlamayapti\" savoliga !important bilan emas, hisob bilan javob beradi."
+     "text": "Bir elementga bir xossa uchun bir nechta qoida to'qnashsa, cascade (qoidalar sharsharasi) g'olibni tanlaydi: avval kelib chiqish va muhimlik, keyin specificity (aniqlik darajasi), oxirida yozilish tartibi. Middle dasturchi \"nega ishlamayapti\" savoliga !important bilan emas, hisob bilan javob beradi.",
+     "demos": [
+      {
+       "say": "Uch qoida bitta matnga da'vo qildi. (0,2,0) yutdi: matn yashil.",
+       "html": "<div class=\"karta\"><p class=\"matn\">Yashilman</p></div>",
+       "css": "p            { color: crimson; }    /* (0,0,1) */\n.matn        { color: royalblue; }  /* (0,1,0) */\n.karta .matn { color: green; }      /* (0,2,0) */"
+      }
+     ]
     },
     {
      "heading": "Asosiy ta'riflar",
      "defs": [
       {
        "term": "Specificity (aniqlik darajasi)",
-       "text": "Selektorning uch xonali og'irligi: (ID, class, type)."
+       "text": "Selektorning uch xonali og'irligi: (ID, class, type).",
+       "demo": {
+        "say": "Xonalar chapdan solishtiriladi: 1 ta ID, 3 ta class dan ustun.",
+        "html": "<p id=\"t\" class=\"a b c\">Yashilman</p>",
+        "css": "#t     { color: green; }    /* (1,0,0) */\n.a.b.c { color: crimson; }  /* (0,3,0) */"
+       }
       },
       {
        "term": "Pseudo-class (soxta sinf)",
-       "text": "Holat selektori: :hover. Class kabi hisoblanadi."
+       "text": "Holat selektori: :hover. Class kabi hisoblanadi.",
+       "demo": {
+        "say": "Boring: a:hover (0,1,1) oddiy a ni yengadi, lekin .btn (0,1,0) ni ham yengib yubordi.",
+        "html": "<a class=\"btn\" href=\"#\">Ustimga keling</a>",
+        "css": ".btn    { background: #0f5257; }  /* (0,1,0) */\na:hover { background: crimson; }  /* (0,1,1) */",
+        "base": ".btn{display:inline-block;padding:10px 18px;color:#fff;border-radius:8px}"
+       }
       },
       {
        "term": "Pseudo-element (soxta element)",
-       "text": "::before kabi qism. Type kabi hisoblanadi."
+       "text": "::before kabi qism. Type kabi hisoblanadi.",
+       "demo": {
+        "say": "p::before (0,0,2), ::before (0,0,1) ni yengdi: yulduzcha yashil.",
+        "html": "<p>Matn</p>",
+        "css": "p::before { content: \"★ \"; color: green; }  /* (0,0,2) */\n::before  { color: crimson; }              /* (0,0,1) */",
+        "base": "p{font-size:20px}"
+       }
       },
       {
        "term": "!important",
-       "text": "Qoidani alohida, yuqori cascade bosqichiga olib chiqadi."
+       "text": "Qoidani alohida, yuqori cascade bosqichiga olib chiqadi.",
+       "demo": {
+        "say": "Eng kuchsiz selektor !important bilan boshqa bosqichga chiqdi va ID ni ham yengdi.",
+        "html": "<p id=\"t\">Qizilman</p>",
+        "css": "#t { color: green; }\n*  { color: crimson !important; }"
+       }
       }
      ]
     },
@@ -43,15 +72,31 @@
      "defs": [
       {
        "term": "Uslub qo'llanmasa",
-       "text": "DevTools da chizib tashlangan qoida va g'olibni solishtirasiz."
+       "text": "DevTools da chizib tashlangan qoida va g'olibni solishtirasiz.",
+       "demo": {
+        "say": "DevTools dagi ko'rinish: g'olib tepada, yutqazgan ustidan chizilgan.",
+        "html": "<div class=\"dt\"><p><b>.menu a</b> <small>(0,1,1)</small><br>&nbsp; color: <i class=\"y\"></i> green;</p><p><b>a</b> <small>(0,0,1)</small><br>&nbsp; <s>color: <i class=\"q\"></i> crimson;</s></p></div>",
+        "base": ".dt{background:#fff;border:1px solid #c5d0d3;font:13px/1.6 Consolas,monospace}.dt p{padding:6px 10px;border-bottom:1px solid #dfe8e8}.dt b{color:#a03060}i{display:inline-block;width:10px;height:10px;border:1px solid #888}.y{background:green}.q{background:crimson}s{color:#999}"
+       }
       },
       {
        "term": "Kutubxona uslubini o'zgartirishda",
-       "text": "Kerakli kuchdagi eng sodda selektorni tanlaysiz."
+       "text": "Kerakli kuchdagi eng sodda selektorni tanlaysiz.",
+       "demo": {
+        "say": "Kutubxona .lib .btn (0,2,0) edi. Bitta class qo'shdik (0,3,0): !important siz yutdik.",
+        "html": "<div class=\"lib\"><button class=\"btn mening\">Yuborish</button></div>",
+        "css": ".lib .btn        { background: gray; }     /* kutubxona */\n.lib .btn.mening { background: #0f5257; }  /* bizniki */",
+        "base": ".btn{border:0;color:#fff;padding:10px 18px}"
+       }
       },
       {
        "term": "Reset yozishda",
-       "text": ":where bilan nol og'irlik berasiz."
+       "text": ":where bilan nol og'irlik berasiz.",
+       "demo": {
+        "say": "Reset (0,0,0) bo'lgani uchun oddiy ul qoidasi ham uni bosib o'tdi: nuqtalar qaytdi.",
+        "html": "<ul><li>Bir</li><li>Ikki</li></ul>",
+        "css": ":where(ul, ol) { list-style: none; }  /* (0,0,0) */\nul { list-style: disc; }              /* (0,0,1) */"
+       }
       }
      ]
     },
@@ -83,6 +128,33 @@
         "#main .card p",
         "(1,1,1)"
        ]
+      ],
+      "demos": [
+       {
+        "say": "Raqib bo'lmasa, * ham ishlaydi",
+        "html": "<p>Men binafshaman</p>",
+        "base": "*{color:purple}"
+       },
+       {
+        "say": "li::marker nuqtani yashil qildi, ::marker (0,0,1) yutqazdi",
+        "html": "<ul><li>band</li></ul>",
+        "base": "li::marker{color:green;font-size:26px}::marker{color:crimson}"
+       },
+       {
+        "say": "Boring: .nav .link (0,2,0) dan kuchli",
+        "html": "<nav class=\"nav\"><a class=\"link\" href=\"#\">Havola</a></nav>",
+        "base": ".nav a:hover{color:crimson}.nav .link{color:green}a{font-size:18px;font-weight:700}"
+       },
+       {
+        "say": "Ikkinchisi input (0,0,1), birinchisi [type=\"text\"]",
+        "html": "<input type=\"text\" value=\"text\" size=\"6\"> <input type=\"tel\" value=\"tel\" size=\"6\">",
+        "base": "[type=\"text\"]{border:3px solid green}input{border:3px solid crimson}"
+       },
+       {
+        "say": "Bitta ID (1,1,1), uch class ni yengdi",
+        "html": "<div id=\"main\"><div class=\"card\"><p class=\"a b c\">Yashilman</p></div></div>",
+        "base": "#main .card p{color:green}.card .a.b.c{color:crimson}"
+       }
       ]
      }
     },
@@ -92,6 +164,23 @@
       ":is(), :not(), :has() — ichidagi eng kuchli argument qiymatini oladi.",
       ":where() — har doim (0,0,0).",
       "Kombinatorlar (probel, >, +, ~) hisobga kirmaydi."
+     ],
+     "bulletDemos": [
+      {
+       "say": ":not(#yoq) ichidagi ID ni hisobga oldi: (1,0,1). Shuning uchun .matn yutqazdi.",
+       "html": "<p class=\"matn\">Yashilman</p>",
+       "css": "p:not(#yoq) { color: green; }    /* (1,0,1) */\n.matn       { color: crimson; }  /* (0,1,0) */"
+      },
+      {
+       "say": "Ichida ID bor, lekin kuchi nol: oddiy p yutdi.",
+       "html": "<p id=\"t\">Yashilman</p>",
+       "css": ":where(#t) { color: crimson; }  /* (0,0,0) */\np          { color: green; }    /* (0,0,1) */"
+      },
+      {
+       "say": "> qo'shgan bilan kuch oshmadi: ikkalasi (0,0,2), keyingisi yutdi.",
+       "html": "<div><p>Yashilman</p></div>",
+       "css": "div > p { color: crimson; }  /* (0,0,2) */\ndiv p   { color: green; }    /* (0,0,2), keyin */"
+      }
      ]
     },
     {
@@ -99,14 +188,29 @@
      "code": {
       "lang": "css",
       "text": ":is(#app, .x) p { color: red; }    /* (1,0,1) */\n:where(#app) p  { color: blue; }   /* (0,0,1) */\np               { color: green; }  /* (0,0,1) */"
-     }
+     },
+     "demos": [
+      {
+       "say": "#app ichidagi p qizil: :is ID kuchini berdi. Tashqaridagi p da :is yo'q, p yutdi: yashil.",
+       "html": "<div id=\"app\"><p>#app ichida</p></div>\n<p>tashqarida</p>",
+       "css": ":is(#app, .x) p { color: red; }    /* (1,0,1) */\n:where(#app) p  { color: blue; }   /* (0,0,1) */\np               { color: green; }  /* (0,0,1) */",
+       "src": true
+      }
+     ]
     },
     {
      "heading": "Yuqori bosqichlar",
      "callout": {
       "kind": "warn",
       "text": "style=\"\" hamma selektordan kuchli; uni faqat !important yengadi. !important qo'yish ziddiyatni yo'qotmaydi, keyingi bosqichga ko'chiradi."
-     }
+     },
+     "demos": [
+      {
+       "say": "1: style ID dan kuchli. 2: style ni faqat !important yengdi. 3: endi uni yana !important yengishi kerak.",
+       "html": "<p id=\"a\" style=\"color: crimson\">1. style yutdi</p><p class=\"b\" style=\"color: crimson\">2. !important yutdi</p><p id=\"c\" class=\"b\">3. kuchliroq !important yutdi</p>",
+       "css": "#a { color: green; }\n.b { color: green !important; }\n#c { color: royalblue !important; }"
+      }
+     ]
     },
     {
      "heading": "Hayotdan misollar",
@@ -128,7 +232,15 @@
      "callout": {
       "kind": "tip",
       "text": "Selektorlarni past va bir xil kuchda ushlang: asosan bitta class."
-     }
+     },
+     "demos": [
+      {
+       "say": "Hammasi (0,1,0): tartib o'zgarsa, natija ham o'zgaradi, kurash yo'q.",
+       "html": "<button class=\"btn\">oddiy</button> <button class=\"btn katta\">katta</button> <button class=\"btn xavf\">xavf</button>",
+       "css": ".btn   { background: #0f5257; }\n.katta { font-size: 20px; }\n.xavf  { background: crimson; }",
+       "base": ".btn{border:0;border-radius:8px;padding:10px 18px;background:#0f5257;color:#fff}"
+      }
+     ]
     },
     {
      "heading": "Ko'p uchraydigan xatolar",
@@ -147,6 +259,48 @@
        "Har muammoni !important bilan yopish.",
        "Sababni DevTools da topish.",
        "Kod boshqarib bo'lmas holga keladi."
+      ]
+     ],
+     "mistakeDemos": [
+      [
+       {
+        "say": "11 class, matn baribir qizil.",
+        "html": "<p id=\"t\" class=\"a\">Qizilman</p>",
+        "css": "#t { color: crimson; }\n.a.a.a.a.a.a.a.a.a.a.a { color: green; }"
+       },
+       {
+        "say": "ID o'rniga class: endi oddiy ikkinchi class yetdi.",
+        "html": "<p class=\"t a\">Yashilman</p>",
+        "css": ".t   { color: crimson; }\n.t.a { color: green; }"
+       }
+      ],
+      [
+       {
+        "say": "HTML da tartib har xil, natija bir xil: ikkalasi yashil.",
+        "html": "<p class=\"a b\">class=\"a b\"</p>\n<p class=\"b a\">class=\"b a\"</p>",
+        "css": ".a { color: crimson; }\n.b { color: green; }",
+        "src": true
+       },
+       {
+        "say": "CSS da tartib almashdi: ikkalasi qizil bo'ldi.",
+        "html": "<p class=\"a b\">class=\"a b\"</p>\n<p class=\"b a\">class=\"b a\"</p>",
+        "css": ".b { color: green; }\n.a { color: crimson; }",
+        "src": true
+       }
+      ],
+      [
+       {
+        "say": "Endi hover ham, .xavf ham ishlamaydi.",
+        "html": "<button class=\"btn xavf\">O'chirish</button>",
+        "css": ".btn  { background: #0f5257 !important; }\n.xavf { background: crimson; }\n.btn:hover { background: gold; }",
+        "base": ".btn{border:0;color:#fff;padding:10px 18px}"
+       },
+       {
+        "say": "Hammasi joyida: qizil, boring: sariq.",
+        "html": "<button class=\"btn xavf\">O'chirish</button>",
+        "css": ".btn  { background: #0f5257; }\n.xavf { background: crimson; }\n.btn:hover { background: gold; }",
+        "base": ".btn{border:0;color:#fff;padding:10px 18px}"
+       }
       ]
      ]
     }
@@ -649,30 +803,63 @@
    "sections": [
     {
      "heading": "Bu nima?",
-     "text": "Inheritance (meros) — ba'zi xossalarning qiymati ota elementdan bolaga o'tishi. Brauzer qiymatni bosqichma-bosqich hisoblaydi: yozilgan → computed (hisoblangan) → used (ishlatilgan). Bolaga aynan computed qiymat o'tadi, va ko'p kutilmagan natijalar shundan chiqadi."
+     "text": "Inheritance (meros) — ba'zi xossalarning qiymati ota elementdan bolaga o'tishi. Brauzer qiymatni bosqichma-bosqich hisoblaydi: yozilgan → computed (hisoblangan) → used (ishlatilgan). Bolaga aynan computed qiymat o'tadi, va ko'p kutilmagan natijalar shundan chiqadi.",
+     "demos": [
+      {
+       "say": "Otada 2em yozildi va 30px deb hisoblandi. Bolaga «2em» emas, 30px o'tdi. Border esa umuman o'tmadi.",
+       "html": "<div class=\"o\">Ota<p>Bola</p></div>",
+       "css": "body { font-size: 15px; }\n.o { font-size: 2em; border: 2px solid crimson; }"
+      }
+     ]
     },
     {
      "heading": "Asosiy ta'riflar",
      "defs": [
       {
        "term": "inherit",
-       "text": "Ota qiymatini ol."
+       "text": "Ota qiymatini ol.",
+       "demo": {
+        "say": "Border odatda o'tmaydi, inherit uni otadan majburan oldi.",
+        "html": "<div class=\"o\">ota<p>border: inherit</p></div>",
+        "css": ".o { border: 3px dashed crimson; padding: 8px; }\np  { border: inherit; }"
+       }
       },
       {
        "term": "initial",
-       "text": "Spetsifikatsiyadagi boshlang'ich qiymat."
+       "text": "Spetsifikatsiyadagi boshlang'ich qiymat.",
+       "demo": {
+        "say": "Ota rangiga qaramay, spetsifikatsiyadagi boshlang'ich qora rang.",
+        "html": "<div class=\"o\">ota<p>color: initial</p></div>",
+        "css": ".o { color: crimson; }\np  { color: initial; }"
+       }
       },
       {
        "term": "unset",
-       "text": "Meros xossada inherit, boshqasida initial."
+       "text": "Meros xossada inherit, boshqasida initial.",
+       "demo": {
+        "say": "color merosli: ota rangini oldi. border merossiz: yo'qoldi.",
+        "html": "<div class=\"o\"><p>color ham, border ham unset</p></div>",
+        "css": ".o { color: crimson; }\np  { color: blue; border: 3px solid blue; }\np  { color: unset; border: unset; }"
+       }
       },
       {
        "term": "revert",
-       "text": "Brauzer standart uslubiga qaytar."
+       "text": "Brauzer standart uslubiga qaytar.",
+       "demo": {
+        "say": "h3 uchun revert brauzerdagidek katta va qalin qildi, unset esa oddiy matnga aylantirdi.",
+        "html": "<h3 class=\"u\">unset</h3><h3 class=\"r\">revert</h3>",
+        "css": ".u { font-size: unset;  font-weight: unset; }\n.r { font-size: revert; font-weight: revert; }"
+       }
       },
       {
        "term": "Computed value (hisoblangan qiymat)",
-       "text": "Nisbiy birliklar imkon qadar aniqlangan qiymat."
+       "text": "Nisbiy birliklar imkon qadar aniqlangan qiymat.",
+       "demo": {
+        "say": "Uch xil yozuv, computed qiymat bitta: 32px.",
+        "html": "<p class=\"a\">2em</p><p class=\"c\">200%</p><p class=\"e\">32px</p>",
+        "css": "body { font-size: 16px; }\n.a { font-size: 2em; }\n.c { font-size: 200%; }\n.e { font-size: 32px; }",
+        "base": "p{line-height:1.3}"
+       }
       }
      ]
     },
@@ -681,15 +868,30 @@
      "defs": [
       {
        "term": "Butun sahifa shriftini berishda",
-       "text": "body ga bir marta, form elementlariga font: inherit."
+       "text": "body ga bir marta, form elementlariga font: inherit.",
+       "demo": {
+        "say": "body dagi shrift matnga o'tdi, tugma va input ga esa font: inherit bilan berildi.",
+        "html": "<p>Ism:</p><input value=\"Bekzod\" size=\"8\"> <button>Yuborish</button>",
+        "css": "body { font: 18px Georgia, serif; }\nbutton, input { font: inherit; }"
+       }
       },
       {
        "term": "Uchinchi tomon uslubini bekor qilishda",
-       "text": "revert yoki unset."
+       "text": "revert yoki unset.",
+       "demo": {
+        "say": "Kutubxona h3 ni mayda va kulrang qilgan. Pastda revert bilan bekor qilindi.",
+        "html": "<h3>Kutubxona uslubi</h3><h3 class=\"m\">Bekor qilindi</h3>",
+        "css": "h3 { font-size: 12px; color: gray; font-weight: 400; }\n.m { all: revert; }"
+       }
       },
       {
        "term": "Ichma-ich o'lcham buzilsa",
-       "text": "em merosini tekshirasiz."
+       "text": "em merosini tekshirasiz.",
+       "demo": {
+        "say": "Ichma-ich ro'yxatda harf kattalashib ketdi: 1.3, 1.69, 2.2 baravar.",
+        "html": "<ul><li>1-daraja<ul><li>2-daraja<ul><li>3-daraja</li></ul></li></ul></li></ul>",
+        "css": "li { font-size: 1.3em; }"
+       }
       }
      ]
     },
@@ -717,6 +919,28 @@
         "custom property (--x)",
         "position"
        ]
+      ],
+      "demos": [
+       {
+        "say": "Rang va shrift o'tdi; margin o'tmadi",
+        "html": "<div class=\"o\">ota<p>bola</p></div>",
+        "base": ".o{color:crimson;font-family:Georgia,serif;margin:14px;outline:1px dashed gray}p{outline:1px dashed gray}"
+       },
+       {
+        "say": "Markazga tekislash o'tdi; chegara o'tmadi",
+        "html": "<div class=\"o\">ota<p>bola</p></div>",
+        "base": ".o{text-align:center;border:3px solid crimson;background:#ffe9d0}"
+       },
+       {
+        "say": "cursor o'tdi (ustiga boring); kenglik o'tmadi",
+        "html": "<div class=\"o\">200px<p>auto</p></div>",
+        "base": ".o{cursor:help;width:170px;background:#ffe9d0;padding:6px}p{background:#ffd166;width:auto;display:inline-block}"
+       },
+       {
+        "say": "--rang o'tdi; position o'tmadi",
+        "html": "<div class=\"o\">ota<p>bola --rang ni o'qidi</p></div>",
+        "base": ".o{--rang:green;position:relative}p{color:var(--rang);font-weight:700}"
+       }
       ]
      }
     },
@@ -725,7 +949,14 @@
      "code": {
       "lang": "css",
       "text": "html { font-size: 16px; }\n.a { font-size: 1.5em; }   /* 24px */\n.a .a { }                  /* 36px: yana 1.5 marta */"
-     }
+     },
+     "demos": [
+      {
+       "say": "Bir xil class ichma-ich: 24px, keyin 36px.",
+       "html": "<div class=\"a\">24px<div class=\"a\">36px</div></div>",
+       "css": "html { font-size: 16px; }\n.a { font-size: 1.5em; }"
+      }
+     ]
     },
     {
      "heading": "line-height",
@@ -736,14 +967,29 @@
      "callout": {
       "kind": "tip",
       "text": "line-height ni birliksiz yozing."
-     }
+     },
+     "demos": [
+      {
+       "say": "Bola sarlavha 40px. Chapda koeffitsient o'tdi (40 × 1.5 = 60px), o'ngda tayyor 30px o'tdi: qatorlar ustma-ust.",
+       "html": "<div class=\"k\"><b>Katta matn</b></div><div class=\"e\"><b>Katta matn</b></div>",
+       "css": ".k { font-size: 20px; line-height: 1.5; }\n.e { font-size: 20px; line-height: 1.5em; }\nb  { font-size: 40px; }",
+       "base": "body{display:flex;gap:16px}body>div{flex:1}b{display:block;max-width:130px;background:#ffe9d0}"
+      }
+     ]
     },
     {
      "heading": "var() yaroqsiz bo'lsa",
      "callout": {
       "kind": "warn",
       "text": "var() natijasi xossaga mos kelmasa, brauzer oldingi qoidaga qaytmaydi: xossa unset kabi ishlaydi."
-     }
+     },
+     "demos": [
+      {
+       "say": "p { color: green } qoidasiga qaytmadi: xossa unset bo'lib, rangni otadan (qizil) oldi.",
+       "html": "<div class=\"o\"><p>Qizilman</p></div>",
+       "css": ".o { color: crimson; }\np  { color: green; }\np  { --x: 12px; color: var(--x); }"
+      }
+     ]
     },
     {
      "heading": "Hayotdan misollar",
@@ -765,7 +1011,14 @@
      "callout": {
       "kind": "tip",
       "text": "DevTools → Computed panelida yakuniy qiymat va u qayerdan kelganini ko'ring."
-     }
+     },
+     "demos": [
+      {
+       "say": "Computed panelidagi ko'rinish: yakuniy qiymat va u qaysi qoidadan kelgani.",
+       "html": "<div class=\"dt\"><p><b>font-size</b> <em>30px</em></p><p class=\"s\">2em &nbsp; .o &nbsp; style.css:4</p><p><b>color</b> <em><i></i> rgb(220, 20, 60)</em></p><p class=\"s\">crimson &nbsp; body &nbsp; style.css:1</p></div>",
+       "base": ".dt{background:#fff;border:1px solid #c5d0d3;font:13px/1.6 Consolas,monospace;padding:6px 10px}.dt b{color:#a03060}em{float:right;font-style:normal}.s{color:#77868d;padding-left:18px;border-bottom:1px solid #dfe8e8}i{display:inline-block;width:10px;height:10px;background:crimson}"
+      }
+     ]
     },
     {
      "heading": "Ko'p uchraydigan xatolar",
@@ -784,6 +1037,48 @@
        "margin bolaga o'tadi deb o'ylash.",
        "Kerak bo'lsa inherit yozish.",
        "Layout xossalari meros bo'lmaydi."
+      ]
+     ],
+     "mistakeDemos": [
+      [
+       {
+        "say": "div block edi, initial uni inline qilib qo'ydi.",
+        "html": "<div class=\"k\">div 1</div><div class=\"k\">div 2</div>",
+        "css": ".k { display: initial; background: #ffd166; }"
+       },
+       {
+        "say": "revert: brauzerdagidek yana block.",
+        "html": "<div class=\"k\">div 1</div><div class=\"k\">div 2</div>",
+        "css": ".k { display: revert; background: #ffd166; margin-bottom: 4px; }"
+       }
+      ],
+      [
+       {
+        "say": "24px katta sarlavhaga yetmadi.",
+        "html": "<b>Katta sarlavha ikki qatorda</b>",
+        "css": "body { line-height: 24px; }\nb    { font-size: 36px; }",
+        "base": "b{display:block;max-width:270px}"
+       },
+       {
+        "say": "Har shriftga mos.",
+        "html": "<b>Katta sarlavha ikki qatorda</b>",
+        "css": "body { line-height: 1.5; }\nb    { font-size: 36px; }",
+        "base": "b{display:block;max-width:270px}"
+       }
+      ],
+      [
+       {
+        "say": "Otadagi 30px bolaga o'tmadi: bola otaning chetiga yopishgan.",
+        "html": "<div class=\"t\"><div class=\"o\"><p>bola</p></div></div>",
+        "css": ".o { margin-left: 30px; }",
+        "base": ".t{background:#ffd16655;display:flow-root}.o{background:#0f5257;padding:6px 0}p{background:#ffe9d0}"
+       },
+       {
+        "say": "inherit bilan bola ham 30px oldi.",
+        "html": "<div class=\"t\"><div class=\"o\"><p>bola</p></div></div>",
+        "css": ".o { margin-left: 30px; }\np  { margin-left: inherit; }",
+        "base": ".t{background:#ffd16655;display:flow-root}.o{background:#0f5257;padding:6px 0}p{background:#ffe9d0}"
+       }
       ]
      ]
     }
@@ -1289,26 +1584,58 @@
    "sections": [
     {
      "heading": "Bu nima?",
-     "text": "Har element to'rt qatlamli quti: content, padding, border, margin. Muammolar odatda uch joyda: width nimani o'lchashi (box-sizing), vertikal margin larning birlashishi va foiz nimaga nisbatan hisoblanishi."
+     "text": "Har element to'rt qatlamli quti: content, padding, border, margin. Muammolar odatda uch joyda: width nimani o'lchashi (box-sizing), vertikal margin larning birlashishi va foiz nimaga nisbatan hisoblanishi.",
+     "demos": [
+      {
+       "say": "Och rang: content, yashil: padding, to'q chiziq: border, yo'l-yo'l: margin.",
+       "html": "<div class=\"t\"><div class=\"q\">content</div></div>",
+       "css": ".q { padding: 18px; border: 5px solid #0f5257; margin: 18px; }",
+       "base": ".t{display:flow-root;background:repeating-linear-gradient(45deg,#ffd16688 0 6px,#ffd16633 6px 12px)}.q{background:linear-gradient(#ffe9d0,#ffe9d0) content-box,#bfe3c8}"
+      }
+     ]
     },
     {
      "heading": "Asosiy ta'riflar",
      "defs": [
       {
        "term": "content-box",
-       "text": "width faqat kontent kengligi."
+       "text": "width faqat kontent kengligi.",
+       "demo": {
+        "say": "width: 160px yozildi, quti esa 210px: och qism aynan 160.",
+        "html": "<div class=\"q\">content 160px</div>",
+        "css": ".q { box-sizing: content-box; width: 160px;\n     padding: 20px; border: 5px solid; }",
+        "base": ".q{width:160px;padding:20px;border:5px solid #0f5257;background:linear-gradient(#ffe9d0,#ffe9d0) content-box,#bfe3c8}"
+       }
       },
       {
        "term": "border-box",
-       "text": "width padding va border bilan birga."
+       "text": "width padding va border bilan birga.",
+       "demo": {
+        "say": "Endi butun quti 160px, och qism 110 ga tushdi.",
+        "html": "<div class=\"q\">content 110px</div>",
+        "css": ".q { box-sizing: border-box; width: 160px;\n     padding: 20px; border: 5px solid; }",
+        "base": ".q{width:160px;padding:20px;border:5px solid #0f5257;background:linear-gradient(#ffe9d0,#ffe9d0) content-box,#bfe3c8}"
+       }
       },
       {
        "term": "Margin collapse (chetlar birlashishi)",
-       "text": "Vertikal margin lardan faqat kattasi qoladi."
+       "text": "Vertikal margin lardan faqat kattasi qoladi.",
+       "demo": {
+        "say": "40 va 25px: orada 40 qoldi (sariq ustun 40px).",
+        "html": "<div class=\"bola a\">pasti 40px</div><div class=\"bola c\">tepasi 25px</div><i></i>",
+        "css": ".a { margin-bottom: 40px; }\n.c { margin-top: 25px; }",
+        "base": "body{position:relative}i{position:absolute;right:30px;top:51px;width:8px;height:40px;background:#e0a100}"
+       }
       },
       {
        "term": "Logical properties (mantiqiy xossalar)",
-       "text": "Matn yo'nalishiga moslashadigan: margin-inline-start."
+       "text": "Matn yo'nalishiga moslashadigan: margin-inline-start.",
+       "demo": {
+        "say": "Bitta kod: chapdan o'ngga yozuvda bo'shliq chapda, arabcha (rtl) da o'ngda.",
+        "html": "<div class=\"k\">ltr matn</div><div class=\"k\" dir=\"rtl\">مرحبا</div>",
+        "css": ".k { margin-inline-start: 50px; }",
+        "base": "body{background:#ffd16655}.k{background:#ffe9d0;border:2px solid #0f5257;padding:6px 10px;margin-bottom:8px}"
+       }
       }
      ]
     },
@@ -1317,15 +1644,34 @@
      "defs": [
       {
        "term": "Gorizontal scroll chiqsa",
-       "text": "width + padding yig'indisini tekshirasiz."
+       "text": "width + padding yig'indisini tekshirasiz.",
+       "demo": {
+        "say": "100% + 2 × 24px: quti oynadan 48px chiqib ketdi, pastda aylantirgich paydo bo'ldi.",
+        "html": "<div class=\"k\">width: 100%; padding: 24px</div>",
+        "css": ".k { width: 100%; padding: 24px; }  /* content-box */",
+        "h": 110,
+        "base": "body{padding:0}.k{background:#ffd166;border-right:6px solid crimson;margin-top:10px}"
+       }
       },
       {
        "term": "Kutilmagan bo'shliq bo'lsa",
-       "text": "Margin collapse ni tekshirasiz."
+       "text": "Margin collapse ni tekshirasiz.",
+       "demo": {
+        "say": "Ota ustida kutilmagan sariq bo'shliq: aslida bu bolaning margin i.",
+        "html": "<div class=\"t\"><div class=\"o\"><div class=\"bola\">margin-top: 30px</div></div></div>",
+        "css": ".bola { margin-top: 30px; }",
+        "base": ".t{background:#ffd166;display:flow-root}.o{background:#0f5257}"
+       }
       },
       {
        "term": "RTL tillar uchun",
-       "text": "left/right o'rniga inline xossalari."
+       "text": "left/right o'rniga inline xossalari.",
+       "demo": {
+        "say": "Ikonka bilan matn orasi rtl da ham to'g'ri tomonda.",
+        "html": "<p><i></i>Kurslar</p><p dir=\"rtl\"><i></i>الدورات</p>",
+        "css": "i { margin-inline-end: 12px; }",
+        "base": "p{background:#ffe9d0;padding:8px 12px;margin-bottom:6px}i{display:inline-block;width:14px;height:14px;background:crimson;border-radius:3px}"
+       }
       }
      ]
     },
@@ -1345,6 +1691,18 @@
         "border-box",
         "200px (kontent 150px)"
        ]
+      ],
+      "demos": [
+       {
+        "say": "150px so'raldi → 200px chiqdi",
+        "html": "<div class=\"q\">150px</div><div class=\"r\"></div>",
+        "base": ".q{box-sizing:content-box;width:150px;padding:20px;border:5px solid #0f5257;background:#ffe9d0}.r{width:150px;height:8px;background:#ffd166;margin-top:4px}"
+       },
+       {
+        "say": "150px so'raldi → 150px",
+        "html": "<div class=\"q\">150px</div><div class=\"r\"></div>",
+        "base": ".q{box-sizing:border-box;width:150px;padding:20px;border:5px solid #0f5257;background:#ffe9d0}.r{width:150px;height:8px;background:#ffd166;margin-top:4px}"
+       }
       ]
      }
     },
@@ -1355,6 +1713,31 @@
       "Flex va grid bolalarida bo'lmaydi.",
       "Ota va birinchi bola margin-top i ham birlashadi.",
       "display: flow-root, padding yoki border buni to'xtatadi."
+     ],
+     "bulletDemos": [
+      {
+       "say": "Vertikal: 20 va 20 birlashib 20. Gorizontal: 20 va 20 qo'shilib 40.",
+       "html": "<div class=\"bola v\">1</div><div class=\"bola v\">2</div><span class=\"bola g\">3</span><span class=\"bola g\">4</span>",
+       "css": ".v { margin: 20px 0; }\n.g { margin: 0 20px; display: inline-block; }",
+       "base": "body{background:#ffd16655}.v{width:80px}"
+      },
+      {
+       "say": "Flex ustunida 20 + 20 = 40px.",
+       "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola\">2</div></div>",
+       "css": ".ota  { display: flex; flex-direction: column; }\n.bola { margin: 20px 0; }"
+      },
+      {
+       "say": "Ota (yashil) bola bilan birga 30px pastga tushdi, margin otadan tashqarida.",
+       "html": "<div class=\"t\"><div class=\"o\"><div class=\"bola\">margin-top: 30px</div></div></div>",
+       "css": ".bola { margin-top: 30px; }",
+       "base": ".t{background:#ffd166;display:flow-root}.o{background:#0f5257;padding-inline:8px}"
+      },
+      {
+       "say": "Uch usul ham margin ni ota ichida qoldirdi.",
+       "html": "<div class=\"o a\"><div class=\"bola\">flow-root</div></div><div class=\"o c\"><div class=\"bola\">padding</div></div><div class=\"o e\"><div class=\"bola\">border</div></div>",
+       "css": ".bola { margin-top: 16px; }\n.a { display: flow-root; }\n.c { padding-top: 1px; }\n.e { border-top: 1px solid; }",
+       "base": "body{display:flex;gap:10px;align-items:flex-start}.o{flex:1;background:#0f5257}.bola{padding:6px 2px;font-size:13px}"
+      }
      ]
     },
     {
@@ -1362,7 +1745,15 @@
      "code": {
       "lang": "css",
       "text": ".parent { width: 400px; }\n.child  { padding-top: 50%; }  /* 200px — ota KENGLIGIDAN */"
-     }
+     },
+     "demos": [
+      {
+       "say": "Ota 200px keng (balandligi berilmagan). 50% → 100px yashil joy.",
+       "html": "<div class=\"parent\"><div class=\"child\">matn</div></div>",
+       "css": ".parent { width: 200px; }\n.child  { padding-top: 50%; }",
+       "base": ".child{background:linear-gradient(#ffe9d0,#ffe9d0) content-box,#bfe3c8}"
+      }
+     ]
     },
     {
      "heading": "Overflow",
@@ -1388,6 +1779,25 @@
         "auto",
         "kerak bo'lsa scrollbar"
        ]
+      ],
+      "demos": [
+       {
+        "html": "<div class=\"k\">Bu matn qutiga sig'maydi, chunki quti juda past va tor.</div>",
+        "base": ".k{width:150px;height:46px;background:#ffe9d0;border:2px solid #0f5257;font-size:14px;overflow:visible}body{padding-bottom:44px}"
+       },
+       {
+        "html": "<div class=\"k\">Bu matn qutiga sig'maydi, chunki quti juda past va tor.</div>",
+        "base": ".k{width:150px;height:46px;background:#ffe9d0;border:2px solid #0f5257;font-size:14px;overflow:hidden}"
+       },
+       {
+        "html": "<div class=\"k\">Bu matn qutiga sig'maydi, chunki quti juda past va tor.</div>",
+        "base": ".k{width:150px;height:46px;background:#ffe9d0;border:2px solid #0f5257;font-size:14px;overflow:clip}"
+       },
+       {
+        "say": "Aylantiring",
+        "html": "<div class=\"k\">Bu matn qutiga sig'maydi, chunki quti juda past va tor.</div>",
+        "base": ".k{width:150px;height:46px;background:#ffe9d0;border:2px solid #0f5257;font-size:14px;overflow:auto}"
+       }
       ]
      }
     },
@@ -1411,7 +1821,15 @@
      "callout": {
       "kind": "tip",
       "text": "Elementlar orasidagi masofa uchun flex yoki grid dagi gap — collapse va ortiqcha chet bo'lmaydi."
-     }
+     },
+     "demos": [
+      {
+       "say": "Yuqorida margin: oxirida ortiqcha 20px bor. Pastda gap: faqat orada.",
+       "html": "<div class=\"ota m\"><div class=\"bola\">1</div><div class=\"bola\">2</div></div><br><div class=\"ota g\"><div class=\"bola\">1</div><div class=\"bola\">2</div></div>",
+       "css": ".m .bola { margin-bottom: 20px; }\n.g { display: grid; gap: 20px; }",
+       "base": ".m{display:flow-root}"
+      }
+     ]
     },
     {
      "heading": "Ko'p uchraydigan xatolar",
@@ -1430,6 +1848,48 @@
        "Inline span ga width berish.",
        "inline-block yoki block.",
        "Inline element o'lcham olmaydi."
+      ]
+     ],
+     "mistakeDemos": [
+      [
+       {
+        "say": "30 + 20 = 50 kutilgandi, chiziq 50px, qutilar orasi esa 30.",
+        "html": "<div class=\"bola a\">1</div><div class=\"bola c\">2</div><i></i>",
+        "css": ".a { margin-bottom: 30px; }\n.c { margin-top: 20px; }",
+        "base": "body{position:relative;padding-bottom:20px}i{position:absolute;right:20px;top:51px;width:6px;height:50px;background:crimson}"
+       },
+       {
+        "say": "max(30, 20) = 30: chiziq ham 30.",
+        "html": "<div class=\"bola a\">1</div><div class=\"bola c\">2</div><i></i>",
+        "css": ".a { margin-bottom: 30px; }\n.c { margin-top: 20px; }",
+        "base": "body{position:relative;padding-bottom:20px}i{position:absolute;right:20px;top:51px;width:6px;height:30px;background:green}"
+       }
+      ],
+      [
+       {
+        "say": "Ota balandligi 60px, «50% = 30px» deb o'ylangan. Aslida 100px: bola toshib ketdi.",
+        "html": "<div class=\"p\"><div class=\"c\">matn</div></div>",
+        "css": ".p { width: 200px; height: 60px; }\n.c { padding-top: 50%; }",
+        "base": "body{padding-bottom:80px}.p{background:#0f5257}.c{width:70%;background:#ffd166cc}"
+       },
+       {
+        "say": "Kerakli son to'g'ridan-to'g'ri yozildi.",
+        "html": "<div class=\"p\"><div class=\"c\">matn</div></div>",
+        "css": ".p { width: 200px; height: 60px; }\n.c { padding-top: 30px; }",
+        "base": ".p{background:#0f5257}.c{width:70%;background:#ffd166cc}"
+       }
+      ],
+      [
+       {
+        "say": "width eshitilmadi.",
+        "html": "<span>Tugma</span>",
+        "css": "span { width: 160px; background: #ffd166; }"
+       },
+       {
+        "say": "160px bo'ldi.",
+        "html": "<span>Tugma</span>",
+        "css": "span { display: inline-block; width: 160px; background: #ffd166; }"
+       }
       ]
      ]
     }
@@ -1897,26 +2357,58 @@
    "sections": [
     {
      "heading": "Bu nima?",
-     "text": "Flex o'lchami uch qadamda chiqadi: har element flex-basis (boshlang'ich o'lcham) oladi, keyin bo'sh joy grow ulushlariga qarab tarqatiladi yoki yetmayotgan joy shrink va basis ga qarab ayiriladi, oxirida min/max cheklovlari qo'llanadi."
+     "text": "Flex o'lchami uch qadamda chiqadi: har element flex-basis (boshlang'ich o'lcham) oladi, keyin bo'sh joy grow ulushlariga qarab tarqatiladi yoki yetmayotgan joy shrink va basis ga qarab ayiriladi, oxirida min/max cheklovlari qo'llanadi.",
+     "demos": [
+      {
+       "say": "Bosqichlar: avval har kim 80px oldi (basis), keyin qolgan joy 1:3 bo'lindi (grow).",
+       "html": "<p class=\"izoh\">1) basis: 80 + 80</p><div class=\"o n\"><i>80</i><i>80</i></div><p class=\"izoh\">2) bo'sh 160 bo'lindi: +40 va +120</p><div class=\"o\"><i>120</i><i>200</i></div>",
+       "css": "i { flex-basis: 80px; }\ni:nth-child(1) { flex-grow: 1; }\ni:nth-child(2) { flex-grow: 3; }",
+       "base": ".o{display:flex;background:#0f5257;padding:8px 0}.o>i{font-style:normal;font-weight:700;text-align:center;background:#ffe9d0;outline:1px solid #0f5257;padding:8px 0}.o{width:320px;margin-bottom:8px}body .n i{flex-grow:0}"
+      }
+     ]
     },
     {
      "heading": "Asosiy ta'riflar",
      "defs": [
       {
        "term": "flex-basis",
-       "text": "Taqsimlashdan oldingi asosiy o'q o'lchami."
+       "text": "Taqsimlashdan oldingi asosiy o'q o'lchami.",
+       "demo": {
+        "say": "grow yo'q, shrink yo'q: qutilar aynan basis o'lchamida.",
+        "html": "<div class=\"ota\"><div class=\"bola\">50px</div><div class=\"bola\">90px</div><div class=\"bola\">130px</div></div>",
+        "css": ".bola:nth-child(1) { flex: 0 0 50px; }\n.bola:nth-child(2) { flex: 0 0 90px; }\n.bola:nth-child(3) { flex: 0 0 130px; }",
+        "base": ".ota{display:flex;gap:8px}.bola{padding:8px 0}"
+       }
       },
       {
        "term": "flex-grow",
-       "text": "Ortiqcha bo'sh joydan olinadigan ulush."
+       "text": "Ortiqcha bo'sh joydan olinadigan ulush.",
+       "demo": {
+        "say": "Bo'sh joyning hammasi grow: 1 bo'lgan yagona qutiga ketdi.",
+        "html": "<div class=\"ota\"><div class=\"bola\">0</div><div class=\"bola\">grow: 1</div><div class=\"bola\">0</div></div>",
+        "css": ".bola:nth-child(2) { flex-grow: 1; }",
+        "base": ".ota{display:flex;gap:8px}"
+       }
       },
       {
        "term": "flex-shrink",
-       "text": "Joy yetmaganda kichrayish ulushi."
+       "text": "Joy yetmaganda kichrayish ulushi.",
+       "demo": {
+        "say": "Ikkalasi 200px so'radi, ota 300px. 100px yetmadi: shrink 1 va 3 bo'lgani uchun 25 va 75 ayirildi.",
+        "html": "<div class=\"o\"><i>175</i><i>125</i></div>",
+        "css": ".o { width: 300px; }\ni:nth-child(1) { flex: 0 1 200px; }\ni:nth-child(2) { flex: 0 3 200px; }",
+        "base": ".o{display:flex;background:#0f5257;padding:8px 0}.o>i{font-style:normal;font-weight:700;text-align:center;background:#ffe9d0;outline:1px solid #0f5257;padding:8px 0}"
+       }
       },
       {
        "term": "flex: 1",
-       "text": "1 1 0% — kontentga qaramay teng bo'lish."
+       "text": "1 1 0% — kontentga qaramay teng bo'lish.",
+       "demo": {
+        "say": "Matn uzunligi har xil, ustunlar teng.",
+        "html": "<div class=\"ota\"><div class=\"bola\">A</div><div class=\"bola\">Ancha uzunroq matn</div><div class=\"bola\">BB</div></div>",
+        "css": ".bola { flex: 1; }",
+        "base": ".ota{display:flex;gap:8px}"
+       }
       }
      ]
     },
@@ -1925,15 +2417,37 @@
      "defs": [
       {
        "term": "Teng ustunlarda",
-       "text": "flex: 1."
+       "text": "flex: 1.",
+       "demo": {
+        "say": "Uchta teng ustun.",
+        "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola\">2</div><div class=\"bola\">3</div></div>",
+        "css": ".bola { flex: 1; }",
+        "base": ".ota{display:flex;gap:8px}"
+       }
       },
       {
        "term": "Qat'iy yon panelda",
-       "text": "flex: 0 0 240px."
+       "text": "flex: 0 0 240px.",
+       "demo": {
+        "say": "Yon panel oynadan qat'i nazar 100px. (Misolda 240 o'rniga 100.)",
+        "html": "<div class=\"ota\"><div class=\"bola\">panel</div><div class=\"bola\">asosiy</div></div>",
+        "css": ".bola:nth-child(1) { flex: 0 0 100px; }\n.bola:nth-child(2) { flex: 1; }",
+        "w": [
+         220,
+         360
+        ],
+        "base": ".ota{display:flex;gap:8px}"
+       }
       },
       {
        "term": "Matn kesilmay, sahifani kengaytirsa",
-       "text": "min-width: 0."
+       "text": "min-width: 0.",
+       "demo": {
+        "say": "Yuqorida uzun havola otani yorib chiqdi, pastda min-width: 0 bilan kesildi.",
+        "html": "<div class=\"ota\"><div class=\"bola u\">https://qadam.test/juda/uzun/manzil</div><div class=\"bola\">OK</div></div><br><div class=\"ota\"><div class=\"bola u m\">https://qadam.test/juda/uzun/manzil</div><div class=\"bola\">OK</div></div>",
+        "css": ".u { flex: 1; overflow: visible; }\n.m { min-width: 0; overflow: hidden;\n     text-overflow: ellipsis; }",
+        "base": ".ota{display:flex;gap:8px}.ota{width:220px;box-sizing:border-box}"
+       }
       }
      ]
     },
@@ -1961,6 +2475,28 @@
         "standart",
         "0 1 auto"
        ]
+      ],
+      "demos": [
+       {
+        "say": "Teng",
+        "html": "<div class=\"ota\"><div class=\"bola\">A</div><div class=\"bola\">uzunroq</div></div>",
+        "base": ".ota{display:flex;gap:6px}.bola{flex:1;padding:6px}"
+       },
+       {
+        "say": "Matniga qarab o'sdi",
+        "html": "<div class=\"ota\"><div class=\"bola\">A</div><div class=\"bola\">uzunroq</div></div>",
+        "base": ".ota{display:flex;gap:6px}.bola{flex:auto;padding:6px}"
+       },
+       {
+        "say": "Qotgan, tor joyda ham kichraymaydi",
+        "html": "<div class=\"ota\"><div class=\"bola\">120px</div><div class=\"bola\">120px</div></div>",
+        "base": ".ota{display:flex;gap:6px;width:170px}.bola{flex:none;width:120px;box-sizing:border-box;padding:6px}"
+       },
+       {
+        "say": "O'smadi, lekin sig'ish uchun kichraydi",
+        "html": "<div class=\"ota\"><div class=\"bola\">120px</div><div class=\"bola\">120px</div></div>",
+        "base": ".ota{display:flex;gap:6px;width:170px}.bola{width:120px;padding:6px 0}"
+       }
       ]
      }
     },
@@ -1969,7 +2505,15 @@
      "code": {
       "lang": "text",
       "text": "Konteyner 600px, basis: 100 va 100, grow: 1 va 3\nbo'sh joy = 600 - 200 = 400\nA = 100 + 400 * 1/4 = 200\nB = 100 + 400 * 3/4 = 400"
-     }
+     },
+     "demos": [
+      {
+       "say": "Xuddi shu hisob yarim o'lchamda: konteyner 300, basis 50 va 50, bo'sh 200. A = 50 + 50 = 100, B = 50 + 150 = 200.",
+       "html": "<div class=\"o\"><i>A = 100</i><i>B = 200</i></div>",
+       "css": ".o { display: flex; width: 300px; }\ni:nth-child(1) { flex: 1 1 50px; }\ni:nth-child(2) { flex: 3 1 50px; }",
+       "base": ".o{display:flex;background:#0f5257;padding:8px 0}.o>i{font-style:normal;font-weight:700;text-align:center;background:#ffe9d0;outline:1px solid #0f5257;padding:8px 0}"
+      }
+     ]
     },
     {
      "heading": "min-width tuzog'i",
@@ -1980,11 +2524,27 @@
      "callout": {
       "kind": "warn",
       "text": "Flex elementning min-width standarti auto: u kontentdan kichraymaydi."
-     }
+     },
+     "demos": [
+      {
+       "say": "Matn endi quti ichida sinadi, menyu joyida qoladi.",
+       "html": "<div class=\"ota\"><div class=\"bola\">Menyu</div><div class=\"bola content\">juda_uzun_uzluksiz_yozuv_shu_yerda</div></div>",
+       "css": ".content { flex: 1; min-width: 0;\n           overflow-wrap: break-word; }",
+       "base": ".ota{display:flex;gap:8px}.ota{width:240px;box-sizing:border-box}"
+      }
+     ]
     },
     {
      "heading": "margin: auto",
-     "text": "Flex ichida auto margin bo'sh joyni o'ziga oladi: oxirgi tugmani o'ngga surish uchun margin-left: auto yetarli."
+     "text": "Flex ichida auto margin bo'sh joyni o'ziga oladi: oxirgi tugmani o'ngga surish uchun margin-left: auto yetarli.",
+     "demos": [
+      {
+       "say": "«Chiqish» tugmasi o'zidan oldingi hamma bo'sh joyni margin ga oldi.",
+       "html": "<div class=\"ota\"><div class=\"bola\">Logo</div><div class=\"bola\">Kurs</div><div class=\"bola ch\">Chiqish</div></div>",
+       "css": ".ch { margin-left: auto; }",
+       "base": ".ota{display:flex;gap:8px}"
+      }
+     ]
     },
     {
      "heading": "Hayotdan misollar",
@@ -2006,7 +2566,15 @@
      "callout": {
       "kind": "tip",
       "text": "justify-content — asosiy o'q, align-items — ko'ndalang o'q. flex-direction o'qlarni almashtiradi."
-     }
+     },
+     "demos": [
+      {
+       "say": "Bir xil ikki xossa. row da: gorizontal markaz va past. column da: vertikal markaz va o'ng.",
+       "html": "<div class=\"y\"><div class=\"ota r\"><div class=\"bola\">1</div><div class=\"bola\">2</div></div><div class=\"ota c\"><div class=\"bola\">1</div><div class=\"bola\">2</div></div></div>",
+       "css": ".r, .c { justify-content: center; align-items: flex-end; }\n.r { flex-direction: row; }\n.c { flex-direction: column; }",
+       "base": ".y{display:flex;gap:10px}.ota{display:flex;gap:6px;height:120px;flex:1;box-sizing:border-box}"
+      }
+     ]
     },
     {
      "heading": "Ko'p uchraydigan xatolar",
@@ -2025,6 +2593,50 @@
        "order bilan mantiqiy tartibni o'zgartirish.",
        "HTML tartibini o'zgartirish.",
        "Klaviatura DOM bo'yicha yuradi."
+      ]
+     ],
+     "mistakeDemos": [
+      [
+       {
+        "say": "flex-grow: 1: basis auto, uzun matnli quti kengroq chiqdi.",
+        "html": "<div class=\"ota\"><div class=\"bola\">A</div><div class=\"bola\">Uzunroq matnli</div></div>",
+        "css": ".bola { flex-grow: 1; }",
+        "base": ".ota{display:flex;gap:8px}"
+       },
+       {
+        "say": "flex: 1: basis 0, ikkalasi teng.",
+        "html": "<div class=\"ota\"><div class=\"bola\">A</div><div class=\"bola\">Uzunroq matnli</div></div>",
+        "css": ".bola { flex: 1; }",
+        "base": ".ota{display:flex;gap:8px}"
+       }
+      ],
+      [
+       {
+        "say": "Gorizontal markaz kutilgandi, vertikal markaz chiqdi.",
+        "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola\">2</div></div>",
+        "css": ".ota { flex-direction: column; justify-content: center; }",
+        "base": ".ota{display:flex;gap:8px}.ota{height:120px;align-items:flex-start}"
+       },
+       {
+        "say": "align-items: gorizontal markaz.",
+        "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola\">2</div></div>",
+        "css": ".ota { flex-direction: column; align-items: center; }",
+        "base": ".ota{display:flex;gap:8px}.ota{height:120px}"
+       }
+      ],
+      [
+       {
+        "say": "Tab bosib ko'ring: ko'zga 2, 1 tartibda, fokus esa 1 dan boshlaydi.",
+        "html": "<div class=\"ota\"><button style=\"order:2\">1</button><button style=\"order:1\">2</button></div>",
+        "css": "button:nth-child(1) { order: 2; }\nbutton:nth-child(2) { order: 1; }",
+        "base": ".ota{display:flex;gap:8px}button{flex:1;padding:8px}button:focus{outline:4px solid crimson}"
+       },
+       {
+        "say": "HTML ning o'zi to'g'ri tartibda: ko'z va fokus bir xil yuradi.",
+        "html": "<div class=\"ota\"><button>1</button><button>2</button></div>",
+        "css": "/* order kerak emas */",
+        "base": ".ota{display:flex;gap:8px}button{flex:1;padding:8px}button:focus{outline:4px solid crimson}"
+       }
       ]
      ]
     }
@@ -2463,26 +3075,57 @@
    "sections": [
     {
      "heading": "Bu nima?",
-     "text": "Grid ikki o'lchamli layout (joylashuv tizimi): avval ustun va qatorlar chiziladi, keyin elementlar ularga joylanadi. Chiziq raqamlari, nomlangan hududlar va repeat/minmax bilan ko'p hollarda media query siz ham moslashuvchan sahifa chiqadi."
+     "text": "Grid ikki o'lchamli layout (joylashuv tizimi): avval ustun va qatorlar chiziladi, keyin elementlar ularga joylanadi. Chiziq raqamlari, nomlangan hududlar va repeat/minmax bilan ko'p hollarda media query siz ham moslashuvchan sahifa chiqadi.",
+     "demos": [
+      {
+       "say": "Avval to'r chizildi (3 ustun), keyin har quti o'z chiziqlariga joylandi.",
+       "html": "<div class=\"ota\"><div class=\"bola a\">1 / -1</div><div class=\"bola c\">2 qator</div><div class=\"bola\">3</div><div class=\"bola\">4</div><div class=\"bola\">5</div><div class=\"bola\">6</div></div>",
+       "css": ".ota { display: grid; gap: 8px;\n       grid-template-columns: repeat(3, 1fr); }\n.a { grid-column: 1 / -1; }\n.c { grid-row: span 2; }"
+      }
+     ]
     },
     {
      "heading": "Asosiy ta'riflar",
      "defs": [
       {
        "term": "fr",
-       "text": "Qolgan bo'sh joyning ulushi."
+       "text": "Qolgan bo'sh joyning ulushi.",
+       "demo": {
+        "say": "60px ayirildi, qolgani 1:1:2.",
+        "html": "<div class=\"ota\"><div class=\"bola\">60px</div><div class=\"bola\">1fr</div><div class=\"bola\">1fr</div><div class=\"bola\">2fr</div></div>",
+        "css": ".ota { grid-template-columns: 60px 1fr 1fr 2fr; }",
+        "base": ".ota{display:grid;gap:4px}.bola{padding:8px 0}"
+       }
       },
       {
        "term": "Grid line (to'r chizig'i)",
-       "text": "Trek chegarasi; 1 dan, oxiridan -1 dan sanaladi."
+       "text": "Trek chegarasi; 1 dan, oxiridan -1 dan sanaladi.",
+       "demo": {
+        "say": "Tepada boshidan, pastda oxiridan sanash. -2 / -1 oxirgi ustun.",
+        "html": "<div class=\"r\"><b>1</b><b>2</b><b>3</b><b>4</b></div><div class=\"ota\"><div class=\"bola\">-2 / -1</div></div><div class=\"r\"><b>-4</b><b>-3</b><b>-2</b><b>-1</b></div>",
+        "css": ".bola { grid-column: -2 / -1; }",
+        "base": ".r{display:flex;justify-content:space-between;color:crimson}.ota{display:grid;grid-template-columns:repeat(3,1fr);border-radius:0;padding:8px 0;background:linear-gradient(crimson,crimson) 0/2px 100% no-repeat,linear-gradient(crimson,crimson) 33.33%/2px 100% no-repeat,linear-gradient(crimson,crimson) 66.67%/2px 100% no-repeat,linear-gradient(crimson,crimson) 100%/2px 100% no-repeat,#0f5257}"
+       }
       },
       {
        "term": "Implicit grid (yashirin to'r)",
-       "text": "Brauzer o'zi qo'shgan qator va ustunlar."
+       "text": "Brauzer o'zi qo'shgan qator va ustunlar.",
+       "demo": {
+        "say": "Faqat ustunlar yozilgan. Ikkala qatorni ham brauzer o'zi qo'shdi, balandligini grid-auto-rows berdi.",
+        "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola\">2</div><div class=\"bola\">3</div><div class=\"bola\">4</div></div>",
+        "css": ".ota { grid-template-columns: 1fr 1fr;\n       grid-auto-rows: 56px; }",
+        "base": ".ota{display:grid;gap:8px}"
+       }
       },
       {
        "term": "auto-fit / auto-fill",
-       "text": "Sig'adigancha trek; fit bo'shlarini yig'adi, fill saqlaydi."
+       "text": "Sig'adigancha trek; fit bo'shlarini yig'adi, fill saqlaydi.",
+       "demo": {
+        "say": "Bir xil 2 quti: fit cho'zdi, fill o'ngda bo'sh ustun qoldirdi.",
+        "html": "<p class=\"izoh\">auto-fit</p><div class=\"ota f\"><div class=\"bola\">1</div><div class=\"bola\">2</div></div><p class=\"izoh\">auto-fill</p><div class=\"ota l\"><div class=\"bola\">1</div><div class=\"bola\">2</div></div>",
+        "css": ".f { grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); }\n.l { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }",
+        "base": ".ota{display:grid;gap:8px}"
+       }
       }
      ]
     },
@@ -2491,15 +3134,38 @@
      "defs": [
       {
        "term": "Sahifa karkasida",
-       "text": "grid-template-areas."
+       "text": "grid-template-areas.",
+       "demo": {
+        "say": "To'rt hudud bilan butun sahifa.",
+        "html": "<div class=\"ota\"><div class=\"bola\" style=\"grid-area:h\">header</div><div class=\"bola\" style=\"grid-area:n\">nav</div><div class=\"bola\" style=\"grid-area:m\">main</div><div class=\"bola\" style=\"grid-area:f\">footer</div></div>",
+        "css": "grid-template-areas:\n  \"h h\"\n  \"n m\"\n  \"f f\";",
+        "base": ".ota{display:grid;gap:8px}.ota{grid-template:36px 70px 36px/90px 1fr;grid-template-areas:\"h h\" \"n m\" \"f f\"}"
+       }
       },
       {
        "term": "Kartochkalar to'plamida",
-       "text": "repeat(auto-fit, minmax())."
+       "text": "repeat(auto-fit, minmax()).",
+       "demo": {
+        "say": "Media query yozilmagan, ustunlar soni o'zi o'zgardi. (Misolda 90px.)",
+        "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola\">2</div><div class=\"bola\">3</div><div class=\"bola\">4</div><div class=\"bola\">5</div></div>",
+        "css": ".ota { grid-template-columns:\n  repeat(auto-fit, minmax(90px, 1fr)); }",
+        "w": [
+         150,
+         260,
+         370
+        ],
+        "base": ".ota{display:grid;gap:8px}"
+       }
       },
       {
        "term": "Qator va ustun bo'ylab bir tekislashda",
-       "text": "Grid, flex emas."
+       "text": "Grid, flex emas.",
+       "demo": {
+        "say": "Yuqorida flex: pastki qator ustunga tushmadi. Pastda grid: hammasi bir chiziqda.",
+        "html": "<div class=\"ota f\"><div class=\"bola\">1</div><div class=\"bola\">2</div><div class=\"bola\">3</div><div class=\"bola\">4</div><div class=\"bola\">5</div></div><br><div class=\"ota g\"><div class=\"bola\">1</div><div class=\"bola\">2</div><div class=\"bola\">3</div><div class=\"bola\">4</div><div class=\"bola\">5</div></div>",
+        "css": ".f { display: flex; flex-wrap: wrap; }\n.f .bola { flex: 1 1 30%; }\n.g { display: grid;\n     grid-template-columns: repeat(3, 1fr); }",
+        "base": ".ota{gap:8px}"
+       }
       }
      ]
     },
@@ -2508,21 +3174,45 @@
      "code": {
       "lang": "text",
       "text": "width 640px; columns: 100px 1fr 2fr; gap 20px\nbo'sh = 640 - 100 - 2*20 = 500\n1fr = 500/3 ≈ 166.7px, 2fr ≈ 333.3px"
-     }
+     },
+     "demos": [
+      {
+       "say": "Yarim o'lchamda: 320px, ustunlar 50px 1fr 2fr, gap 10. Bo'sh = 320 - 50 - 20 = 250: 1fr ≈ 83, 2fr ≈ 167.",
+       "html": "<div class=\"o\"><i>50</i><i>≈ 83</i><i>≈ 167</i></div>",
+       "css": ".o {\n  display: grid; width: 320px; gap: 10px;\n  grid-template-columns: 50px 1fr 2fr;\n}",
+       "base": ".o{background:#0f5257;padding:8px 0}i{font-style:normal;font-weight:700;text-align:center;background:#ffe9d0;padding:8px 0}"
+      }
+     ]
     },
     {
      "heading": "Joylash",
      "code": {
       "lang": "css",
       "text": ".hero { grid-column: 1 / -1; }      /* butun kenglik */\n.side { grid-row: 2 / span 2; }    /* 2-chiziqdan 2 qator */"
-     }
+     },
+     "demos": [
+      {
+       "say": "hero butun kenglikda, side 2-chiziqdan boshlab ikki qatorni oldi.",
+       "html": "<div class=\"ota\"><div class=\"bola hero\">hero</div><div class=\"bola side\">side</div><div class=\"bola\">1</div><div class=\"bola\">2</div><div class=\"bola\">3</div><div class=\"bola\">4</div></div>",
+       "css": ".hero { grid-column: 1 / -1; }\n.side { grid-row: 2 / span 2; }",
+       "base": ".ota{display:grid;gap:8px}.ota{grid-template-columns:repeat(3,1fr)}"
+      }
+     ]
     },
     {
      "heading": "Areas",
      "code": {
       "lang": "css",
       "text": ".page {\n  display: grid;\n  grid-template-columns: 240px 1fr;\n  grid-template-areas: \"head head\" \"nav main\";\n}\nheader { grid-area: head; }"
-     }
+     },
+     "demos": [
+      {
+       "say": "Yozuvdagi rasm va ekran bir xil. (Misolda 240 o'rniga 100px.)",
+       "html": "<div class=\"ota page\"><div class=\"bola\" style=\"grid-area:head\">head</div><div class=\"bola\" style=\"grid-area:nav\">nav</div><div class=\"bola\" style=\"grid-area:main\">main</div></div>",
+       "css": ".page {\n  display: grid;\n  grid-template-columns: 100px 1fr;\n  grid-template-areas: \"head head\" \"nav main\";\n}",
+       "base": ".ota{gap:8px}"
+      }
+     ]
     },
     {
      "heading": "Moslashuvchan kartochkalar",
@@ -2533,7 +3223,18 @@
      "callout": {
       "kind": "warn",
       "text": "1fr aslida minmax(auto, 1fr): uzun kontent ustunni kengaytiradi. Teng ustun uchun minmax(0, 1fr)."
-     }
+     },
+     "demos": [
+      {
+       "say": "130px dan tor oynada ham toshmadi: min(…, 100%) saqlab qoldi. (Misolda 250 o'rniga 130px.)",
+       "html": "<div class=\"ota cards\"><div class=\"bola\">1</div><div class=\"bola\">2</div><div class=\"bola\">3</div></div>",
+       "css": ".cards {\n  display: grid;\n  grid-template-columns:\n    repeat(auto-fit, minmax(min(130px, 100%), 1fr));\n  gap: 16px;\n}",
+       "w": [
+        120,
+        350
+       ]
+      }
+     ]
     },
     {
      "heading": "Hayotdan misollar",
@@ -2555,7 +3256,14 @@
      "callout": {
       "kind": "tip",
       "text": "DevTools da grid belgisini yoqing: chiziq raqamlari va areas ko'rinadi."
-     }
+     },
+     "demos": [
+      {
+       "say": "DevTools shunga o'xshash chizadi: chiziq raqamlari va hudud nomlari.",
+       "html": "<div class=\"ota\"><div class=\"bola\">head</div><div class=\"bola\">nav</div><div class=\"bola\">main</div><i style=\"left:0\">1</i><i style=\"left:33%\">2</i><i style=\"right:0\">3</i></div>",
+       "base": ".ota{display:grid;grid-template-columns:1fr 2fr;gap:0;position:relative;padding:22px 0 0;border-radius:0;background:#fff}.bola{border-radius:0;outline:2px dashed #8a2be2;outline-offset:-1px;background:#8a2be218;color:#5b1a99;padding:14px 0}.bola:first-child{grid-column:1/-1}i{position:absolute;top:0;background:#8a2be2;color:#fff;font:700 12px/18px system-ui;padding:0 6px;font-style:normal}"
+      }
+     ]
     },
     {
      "heading": "Ko'p uchraydigan xatolar",
@@ -2574,6 +3282,50 @@
        "Uzun kod bilan 1fr 1fr teng bo'ladi deb kutish.",
        "minmax(0, 1fr).",
        "auto minimum kontentdan kichraymaydi."
+      ]
+     ],
+     "mistakeDemos": [
+      [
+       {
+        "say": "«3 ustunni oladi» deb 1 / 3 yozilgan: 2 ta oldi.",
+        "html": "<div class=\"ota\"><div class=\"bola\">1 / 3</div></div>",
+        "css": ".bola { grid-column: 1 / 3; }",
+        "base": ".ota{display:grid;gap:8px}.ota{grid-template-columns:repeat(3,1fr)}"
+       },
+       {
+        "say": "3 ustun uchun 4-chiziqqacha.",
+        "html": "<div class=\"ota\"><div class=\"bola\">1 / 4</div></div>",
+        "css": ".bola { grid-column: 1 / 4; }",
+        "base": ".ota{display:grid;gap:8px}.ota{grid-template-columns:repeat(3,1fr)}"
+       }
+      ],
+      [
+       {
+        "say": "2 va 3 ta nom: qoida yaroqsiz, qutilar ustma-ust.",
+        "html": "<div class=\"ota\"><div class=\"bola\" style=\"grid-area:h\">head</div><div class=\"bola\" style=\"grid-area:n\">nav</div><div class=\"bola\" style=\"grid-area:m\">main</div></div>",
+        "css": "grid-template-areas:\n  \"h h\"\n  \"n m m\";",
+        "base": ".ota{display:grid;gap:8px}"
+       },
+       {
+        "say": "Ikkala qatorda 3 tadan.",
+        "html": "<div class=\"ota\"><div class=\"bola\" style=\"grid-area:h\">head</div><div class=\"bola\" style=\"grid-area:n\">nav</div><div class=\"bola\" style=\"grid-area:m\">main</div></div>",
+        "css": "grid-template-areas:\n  \"h h h\"\n  \"n m m\";",
+        "base": ".ota{display:grid;gap:8px}.ota{grid-template-areas:\"h h h\" \"n m m\"}"
+       }
+      ],
+      [
+       {
+        "say": "Uzun kod chap ustunni kengaytirib, o'ngdagisini ezdi.",
+        "html": "<div class=\"ota\"><pre class=\"bola\">const natija = hisobla()</pre><div class=\"bola\">matn</div></div>",
+        "css": ".ota { grid-template-columns: 1fr 1fr; }",
+        "base": ".ota{display:grid;gap:8px}.ota{width:270px;box-sizing:border-box}pre{margin:0;overflow:visible;text-align:left}"
+       },
+       {
+        "say": "Ustunlar teng, kod o'z ichida aylanadi.",
+        "html": "<div class=\"ota\"><pre class=\"bola\">const natija = hisobla()</pre><div class=\"bola\">matn</div></div>",
+        "css": ".ota { grid-template-columns:\n         repeat(2, minmax(0, 1fr)); }\npre  { overflow-x: auto; }",
+        "base": ".ota{display:grid;gap:8px}.ota{width:270px;box-sizing:border-box}pre{margin:0;text-align:left}"
+       }
       ]
      ]
     }
@@ -3025,30 +3777,69 @@
    "sections": [
     {
      "heading": "Bu nima?",
-     "text": "position elementning oqimdagi joyi va koordinatalar nimaga nisbatan olinishini belgilaydi. Containing block (tayanch quti) — top, left va foizlar hisoblanadigan quti. z-index esa faqat bitta stacking context (ustma-ustlik konteksti) ichida solishtiriladi."
+     "text": "position elementning oqimdagi joyi va koordinatalar nimaga nisbatan olinishini belgilaydi. Containing block (tayanch quti) — top, left va foizlar hisoblanadigan quti. z-index esa faqat bitta stacking context (ustma-ustlik konteksti) ichida solishtiriladi.",
+     "demos": [
+      {
+       "say": "Uch quti ham top: 10px; left: 10px oldi, lekin har biri boshqa nuqtadan: static e'tibor bermadi, relative o'z joyidan, absolute otadan.",
+       "html": "<div class=\"ota\"><div class=\"bola s\">static</div><div class=\"bola r\">relative</div><div class=\"bola a\">absolute</div></div>",
+       "css": ".bola { top: 10px; left: 10px; }\n.s { position: static; }\n.r { position: relative; }\n.a { position: absolute; background: #ffd166; opacity: .85; }",
+       "base": ".ota{position:relative;height:110px;display:flex;gap:8px;align-items:flex-end}.a{align-self:flex-start}"
+      }
+     ]
     },
     {
      "heading": "Asosiy ta'riflar",
      "defs": [
       {
        "term": "static",
-       "text": "Standart: top/left va z-index ta'sir qilmaydi."
+       "text": "Standart: top/left va z-index ta'sir qilmaydi.",
+       "demo": {
+        "say": "top: 20px va z-index: 9 yozildi, hech narsa o'zgarmadi.",
+        "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola x\">2</div><div class=\"bola\">3</div></div>",
+        "css": ".x { position: static; top: 20px; z-index: 9; }",
+        "base": ".ota{display:flex;gap:8px;height:70px;align-items:flex-start;position:relative}.x{background:#ffd166}"
+       }
       },
       {
        "term": "relative",
-       "text": "Joyi saqlanadi, o'ziga nisbatan siljiydi."
+       "text": "Joyi saqlanadi, o'ziga nisbatan siljiydi.",
+       "demo": {
+        "say": "20px pastga surildi, joyi bo'sh turibdi.",
+        "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola x\">2</div><div class=\"bola\">3</div></div>",
+        "css": ".x { position: relative; top: 20px; }",
+        "base": ".ota{display:flex;gap:8px;height:70px;align-items:flex-start;position:relative}.x{background:#ffd166}"
+       }
       },
       {
        "term": "absolute",
-       "text": "Oqimdan chiqadi, eng yaqin positioned ajdodga nisbatan."
+       "text": "Oqimdan chiqadi, eng yaqin positioned ajdodga nisbatan.",
+       "demo": {
+        "say": "Oqimdan chiqdi (3 uning o'rnini egalladi), otaning o'ng past burchagiga ketdi.",
+        "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola x\">2</div><div class=\"bola\">3</div></div>",
+        "css": ".x { position: absolute; right: 0; bottom: 0; }",
+        "base": ".ota{display:flex;gap:8px;height:70px;align-items:flex-start;position:relative}.x{background:#ffd166}"
+       }
       },
       {
        "term": "sticky",
-       "text": "Chegaraga yetguncha oqimda, keyin yopishadi."
+       "text": "Chegaraga yetguncha oqimda, keyin yopishadi.",
+       "demo": {
+        "say": "Aylantiring: sariq avval matn bilan yuradi, tepaga yetgach yopishadi.",
+        "html": "<p>kirish</p><p>kirish</p><div class=\"bola x\">sticky</div><p>1-qator</p><p>2-qator</p><p>3-qator</p><p>4-qator</p><p>5-qator</p><p>6-qator</p><p>7-qator</p><p>8-qator</p><p>9-qator</p>",
+        "css": ".x { position: sticky; top: 0; }",
+        "h": 130,
+        "base": "body{padding:0 12px}.x{background:#ffd166;padding:4px}"
+       }
       },
       {
        "term": "Stacking context (ustma-ustlik konteksti)",
-       "text": "Ichidagi z-index lar o'zaro solishtiriladigan qatlam."
+       "text": "Ichidagi z-index lar o'zaro solishtiriladigan qatlam.",
+       "demo": {
+        "say": "Qizil o'z ichida 99 ga ega, lekin tashqariga faqat qizilning o'zi (1) ko'rinadi. Yashil 2.",
+        "html": "<div class=\"q a\">1<div class=\"bol\">99</div></div><div class=\"q c\">2</div>",
+        "css": ".a   { z-index: 1; }\n.bol { z-index: 99; }\n.c   { z-index: 2; }",
+        "base": "body{height:120px;position:relative;padding:0;margin:12px}.q{position:absolute;box-sizing:border-box;width:150px;height:70px;padding:6px 10px;font-weight:700;font-size:13px;color:#fff}.a{left:0;top:0;background:#c0392b}.c{left:60px;top:25px;background:#0f5257}.bol{position:absolute;left:30px;top:34px;background:#ffd166;color:#000;padding:2px 60px 2px 8px}"
+       }
       }
      ]
     },
@@ -3057,15 +3848,34 @@
      "defs": [
       {
        "term": "Kartochka burchagidagi belgi",
-       "text": "Otaga relative, belgiga absolute."
+       "text": "Otaga relative, belgiga absolute.",
+       "demo": {
+        "say": "Belgi karta burchagida.",
+        "html": "<div class=\"karta rasm\"><span class=\"belgi\">yangi</span></div>",
+        "css": ".karta { position: relative; }\n.belgi { position: absolute; top: 8px; right: 8px; }",
+        "base": ".karta{height:90px;border-radius:8px}.belgi{background:crimson;color:#fff;padding:2px 10px;border-radius:6px}"
+       }
       },
       {
        "term": "Yopishqoq sarlavha",
-       "text": "position: sticky; top: 0."
+       "text": "position: sticky; top: 0.",
+       "demo": {
+        "say": "Aylantiring.",
+        "html": "<header>Qadam</header><p>1-qator</p><p>2-qator</p><p>3-qator</p><p>4-qator</p><p>5-qator</p><p>6-qator</p><p>7-qator</p><p>8-qator</p><p>9-qator</p><p>10-qator</p>",
+        "css": "header { position: sticky; top: 0; }",
+        "h": 120,
+        "base": "body{padding:0}header{background:#0f5257;color:#fff;padding:8px 12px}p{padding:2px 12px}"
+       }
       },
       {
        "term": "Modal pastda qolib ketsa",
-       "text": "Ajdodlardagi kontekstni topasiz."
+       "text": "Ajdodlardagi kontekstni topasiz.",
+       "demo": {
+        "say": "Modal 100, lekin u transform li kartaning ichida: karta konteksti menyudan (1) past.",
+        "html": "<div class=\"karta\">karta<div class=\"modal\">modal: 100</div></div><div class=\"menyu\">menyu: 1</div>",
+        "css": ".karta { transform: translate(0); }\n.modal { position: absolute; z-index: 100; }\n.menyu { position: relative; z-index: 1; }",
+        "base": ".karta{background:#ffe9d0;height:60px;padding:8px}.modal{background:#ffd166;left:60px;top:26px;padding:12px 40px;font-weight:700}.menyu{background:#0f5257;color:#fff;margin-top:-22px;padding:10px}"
+       }
       }
      ]
     },
@@ -3074,7 +3884,15 @@
      "code": {
       "lang": "css",
       "text": ".card  { position: relative; }\n.badge { position: absolute; top: 8px; right: 8px; }\n.overlay { position: absolute; inset: 0; }"
-     }
+     },
+     "demos": [
+      {
+       "say": "Belgi burchakda, parda butun kartada.",
+       "html": "<div class=\"card rasm\"><div class=\"overlay\"></div><span class=\"badge\">3</span></div>",
+       "css": ".card    { position: relative; }\n.badge   { position: absolute; top: 8px; right: 8px; }\n.overlay { position: absolute; inset: 0; }",
+       "base": ".card{height:100px}.overlay{background:rgb(0 0 0/.45)}.badge{background:crimson;color:#fff;padding:1px 9px;border-radius:99px}"
+      }
+     ]
     },
     {
      "heading": "sticky ishlamasa",
@@ -3082,6 +3900,29 @@
       "top (yoki boshqa chegara) yozilmagan.",
       "Ajdodda overflow: hidden, auto yoki scroll bor.",
       "Ota element bola bilan bir xil balandlikda."
+     ],
+     "bulletDemos": [
+      {
+       "say": "Aylantiring: chapda top yo'q (ketadi), o'ngda bor (qoladi).",
+       "html": "<div class=\"yon\"><div><b class=\"a\">top yo'q</b><p>1-qator</p><p>2-qator</p><p>3-qator</p><p>4-qator</p><p>5-qator</p><p>6-qator</p><p>7-qator</p><p>8-qator</p></div><div><b class=\"c\">top: 0</b><p>1-qator</p><p>2-qator</p><p>3-qator</p><p>4-qator</p><p>5-qator</p><p>6-qator</p><p>7-qator</p><p>8-qator</p></div></div>",
+       "css": ".a { position: sticky; }\n.c { position: sticky; top: 0; }",
+       "h": 110,
+       "base": "body{padding:0}.yon{display:flex;gap:8px}.yon>div{flex:1;background:#ffe9d0}b{display:block;background:#ffd166;padding:4px}p{padding:1px 6px}"
+      },
+      {
+       "say": "Aylantiring: ota overflow: hidden, sticky o'sha otaga bog'lanib qoldi va ketdi.",
+       "html": "<div class=\"o\"><b>sticky; top: 0</b><p>1-qator</p><p>2-qator</p><p>3-qator</p><p>4-qator</p><p>5-qator</p><p>6-qator</p><p>7-qator</p><p>8-qator</p></div>",
+       "css": ".o { overflow: hidden; }\nb  { position: sticky; top: 0; }",
+       "h": 110,
+       "base": "body{padding:0}b{display:block;background:#ffd166;padding:4px}p{padding:1px 6px}"
+      },
+      {
+       "say": "Aylantiring: sariqning otasi o'zi bilan teng balandlikda, yopishib yuradigan joyi yo'q.",
+       "html": "<div class=\"o\"><b>sticky; top: 0</b></div><p>1-qator</p><p>2-qator</p><p>3-qator</p><p>4-qator</p><p>5-qator</p><p>6-qator</p><p>7-qator</p><p>8-qator</p>",
+       "css": "b { position: sticky; top: 0; }\n/* .o balandligi = b balandligi */",
+       "h": 110,
+       "base": "body{padding:0}.o{outline:2px dashed crimson;outline-offset:-2px}b{display:block;background:#ffd166;padding:4px}p{padding:1px 6px}"
+      }
      ]
     },
     {
@@ -3092,6 +3933,38 @@
       "transform, filter.",
       "position: fixed va sticky.",
       "isolation: isolate."
+     ],
+     "bulletDemos": [
+      {
+       "say": "position + z otani yopiq guruh qildi: ichidagi 99, yashil (2) ustiga chiqa olmadi.",
+       "html": "<div class=\"o\"><i>99</i>position + z</div><div class=\"p\">2</div>",
+       "css": ".o { position: relative;\n     z-index: 1; }\ni  { position: relative; z-index: 99; }\n.p { position: relative; z-index: 2; }",
+       "base": ".o{background:#ffe9d0;height:40px;padding:6px;width:220px}i{display:inline-block;font-style:normal;background:#ffd166;padding:8px 50px;margin-right:8px}.p{background:#0f5257;color:#fff;margin:-22px 0 0 50px;padding:8px;width:220px}"
+      },
+      {
+       "say": "opacity otani yopiq guruh qildi: ichidagi 99, yashil (2) ustiga chiqa olmadi.",
+       "html": "<div class=\"o\"><i>99</i>opacity</div><div class=\"p\">2</div>",
+       "css": ".o { opacity: .99; }\ni  { position: relative; z-index: 99; }\n.p { position: relative; z-index: 2; }",
+       "base": ".o{background:#ffe9d0;height:40px;padding:6px;width:220px}i{display:inline-block;font-style:normal;background:#ffd166;padding:8px 50px;margin-right:8px}.p{background:#0f5257;color:#fff;margin:-22px 0 0 50px;padding:8px;width:220px}"
+      },
+      {
+       "say": "transform otani yopiq guruh qildi: ichidagi 99, yashil (2) ustiga chiqa olmadi.",
+       "html": "<div class=\"o\"><i>99</i>transform</div><div class=\"p\">2</div>",
+       "css": ".o { transform: scale(1); }\ni  { position: relative; z-index: 99; }\n.p { position: relative; z-index: 2; }",
+       "base": ".o{background:#ffe9d0;height:40px;padding:6px;width:220px}i{display:inline-block;font-style:normal;background:#ffd166;padding:8px 50px;margin-right:8px}.p{background:#0f5257;color:#fff;margin:-22px 0 0 50px;padding:8px;width:220px}"
+      },
+      {
+       "say": "sticky otani yopiq guruh qildi: ichidagi 99, yashil (2) ustiga chiqa olmadi.",
+       "html": "<div class=\"o\"><i>99</i>sticky</div><div class=\"p\">2</div>",
+       "css": ".o { position: sticky; }\ni  { position: relative; z-index: 99; }\n.p { position: relative; z-index: 2; }",
+       "base": ".o{background:#ffe9d0;height:40px;padding:6px;width:220px}i{display:inline-block;font-style:normal;background:#ffd166;padding:8px 50px;margin-right:8px}.p{background:#0f5257;color:#fff;margin:-22px 0 0 50px;padding:8px;width:220px}"
+      },
+      {
+       "say": "isolate otani yopiq guruh qildi: ichidagi 99, yashil (2) ustiga chiqa olmadi.",
+       "html": "<div class=\"o\"><i>99</i>isolate</div><div class=\"p\">2</div>",
+       "css": ".o { isolation: isolate; }\ni  { position: relative; z-index: 99; }\n.p { position: relative; z-index: 2; }",
+       "base": ".o{background:#ffe9d0;height:40px;padding:6px;width:220px}i{display:inline-block;font-style:normal;background:#ffd166;padding:8px 50px;margin-right:8px}.p{background:#0f5257;color:#fff;margin:-22px 0 0 50px;padding:8px;width:220px}"
+      }
      ]
     },
     {
@@ -3099,7 +3972,16 @@
      "callout": {
       "kind": "warn",
       "text": "Ajdodda transform yoki filter bo'lsa, fixed bola viewport ga emas, o'sha ajdodga nisbatan joylashadi."
-     }
+     },
+     "demos": [
+      {
+       "say": "Aylantiring: tugma «fixed», lekin filter li otasidan chiqa olmadi va u bilan birga ketdi.",
+       "html": "<div class=\"o\"><button>fixed</button></div><p>1-qator</p><p>2-qator</p><p>3-qator</p><p>4-qator</p><p>5-qator</p><p>6-qator</p><p>7-qator</p><p>8-qator</p><p>9-qator</p>",
+       "css": ".o     { filter: brightness(1); }\nbutton { position: fixed; right: 6px; bottom: 6px; }",
+       "h": 120,
+       "base": ".o{height:56px;background:#ffe9d0;border:2px dashed crimson}"
+      }
+     ]
     },
     {
      "heading": "Hayotdan misollar",
@@ -3121,7 +4003,15 @@
      "callout": {
       "kind": "tip",
       "text": "z-index uchun kichik shkala tuting (--z-dropdown: 10, --z-modal: 100), tasodifiy 9999 emas."
-     }
+     },
+     "demos": [
+      {
+       "say": "Ikki nomli qavat: menyu va modal. Raqamni eslash shart emas.",
+       "html": "<div class=\"q a menyu\">dropdown</div><div class=\"q c modal\">modal</div>",
+       "css": ":root  { --z-dropdown: 10; --z-modal: 100; }\n.menyu { z-index: var(--z-dropdown); }\n.modal { z-index: var(--z-modal); }",
+       "base": "body{height:120px;position:relative;padding:0;margin:12px}.q{position:absolute;box-sizing:border-box;width:150px;height:70px;padding:6px 10px;font-weight:700;font-size:13px;color:#fff}.a{left:0;top:0;background:#c0392b}.c{left:60px;top:25px;background:#0f5257}.bol{position:absolute;left:30px;top:34px;background:#ffd166;color:#000;padding:2px 60px 2px 8px}"
+      }
+     ]
     },
     {
      "heading": "Ko'p uchraydigan xatolar",
@@ -3140,6 +4030,52 @@
        "Muammoni kattaroq son bilan yechish.",
        "Kontekstni topish.",
        "Son kontekstdan chiqmaydi."
+      ]
+     ],
+     "mistakeDemos": [
+      [
+       {
+        "say": "static: sariq pastda qoldi.",
+        "html": "<div class=\"s x\">z-index: 5</div><div class=\"s y\">keyingi</div>",
+        "css": ".x { z-index: 5; }",
+        "base": ".s{width:150px;padding:12px;font-weight:700}.x{background:#ffd166}.y{background:#0f5257;color:#fff;margin:-18px 0 0 60px}"
+       },
+       {
+        "say": "Endi ustda.",
+        "html": "<div class=\"s x\">z-index: 5</div><div class=\"s y\">keyingi</div>",
+        "css": ".x { position: relative; z-index: 5; }",
+        "base": ".s{width:150px;padding:12px;font-weight:700}.x{background:#ffd166}.y{background:#0f5257;color:#fff;margin:-18px 0 0 60px}"
+       }
+      ],
+      [
+       {
+        "say": "Aylantiring: ketib qoldi.",
+        "html": "<b>Sarlavha</b><p>1-qator</p><p>2-qator</p><p>3-qator</p><p>4-qator</p><p>5-qator</p><p>6-qator</p><p>7-qator</p><p>8-qator</p>",
+        "css": "b { position: sticky; }",
+        "h": 100,
+        "base": "body{padding:0 12px}b{display:block;background:#ffd166;padding:4px}"
+       },
+       {
+        "say": "Aylantiring: qoldi.",
+        "html": "<b>Sarlavha</b><p>1-qator</p><p>2-qator</p><p>3-qator</p><p>4-qator</p><p>5-qator</p><p>6-qator</p><p>7-qator</p><p>8-qator</p>",
+        "css": "b { position: sticky; top: 0; }",
+        "h": 100,
+        "base": "body{padding:0 12px}b{display:block;background:#ffd166;padding:4px}"
+       }
+      ],
+      [
+       {
+        "say": "99999 ham yashil ostida.",
+        "html": "<div class=\"q a\">ota: 1<div class=\"bol\">99999</div></div><div class=\"q c\">2</div>",
+        "css": ".a   { z-index: 1; }\n.bol { z-index: 99999; }\n.c   { z-index: 2; }",
+        "base": "body{height:120px;position:relative;padding:0;margin:12px}.q{position:absolute;box-sizing:border-box;width:150px;height:70px;padding:6px 10px;font-weight:700;font-size:13px;color:#fff}.a{left:0;top:0;background:#c0392b}.c{left:60px;top:25px;background:#0f5257}.bol{position:absolute;left:30px;top:34px;background:#ffd166;color:#000;padding:2px 60px 2px 8px}"
+       },
+       {
+        "say": "Otaning konteksti ko'tarildi.",
+        "html": "<div class=\"q a\">ota: 3<div class=\"bol\">1</div></div><div class=\"q c\">2</div>",
+        "css": ".a   { z-index: 3; }\n.bol { z-index: 1; }\n.c   { z-index: 2; }",
+        "base": "body{height:120px;position:relative;padding:0;margin:12px}.q{position:absolute;box-sizing:border-box;width:150px;height:70px;padding:6px 10px;font-weight:700;font-size:13px;color:#fff}.a{left:0;top:0;background:#c0392b}.c{left:60px;top:25px;background:#0f5257}.bol{position:absolute;left:30px;top:34px;background:#ffd166;color:#000;padding:2px 60px 2px 8px}"
+       }
       ]
      ]
     }
@@ -3566,26 +4502,69 @@
    "sections": [
     {
      "heading": "Bu nima?",
-     "text": "Mobile-first (avval mobil) usulida asosiy uslub kichik ekran uchun yoziladi, kattaroq ekranlar uchun min-width so'rovlari bilan qo'shiladi. Responsive faqat ekran eni emas: foydalanuvchi sozlamalari va kirish usuli (barmoq yoki sichqoncha) ham hisobga olinadi."
+     "text": "Mobile-first (avval mobil) usulida asosiy uslub kichik ekran uchun yoziladi, kattaroq ekranlar uchun min-width so'rovlari bilan qo'shiladi. Responsive faqat ekran eni emas: foydalanuvchi sozlamalari va kirish usuli (barmoq yoki sichqoncha) ham hisobga olinadi.",
+     "demos": [
+      {
+       "say": "Asosiy kod tor oyna uchun: bitta ustun. Kenglik qo'shilgani sari ustun ham qo'shildi. (Chegaralar misol uchun kichik.)",
+       "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola\">2</div><div class=\"bola\">3</div><div class=\"bola\">4</div></div>",
+       "css": ".ota { display: grid; gap: 6px; }\n@media (width >= 220px) { .ota { grid-template-columns: 1fr 1fr; } }\n@media (width >= 340px) { .ota { grid-template-columns: repeat(4, 1fr); } }",
+       "w": [
+        130,
+        240,
+        360
+       ]
+      }
+     ]
     },
     {
      "heading": "Asosiy ta'riflar",
      "defs": [
       {
        "term": "Breakpoint (o'zgarish nuqtasi)",
-       "text": "Layout o'zgaradigan kenglik."
+       "text": "Layout o'zgaradigan kenglik.",
+       "demo": {
+        "say": "279px va 281px: orada 280 li chegara bor.",
+        "html": "<div class=\"ota\"><div class=\"bola\">menyu</div><div class=\"bola\">matn</div></div>",
+        "css": ".ota { display: grid; gap: 6px; }\n@media (width >= 280px) {\n  .ota { grid-template-columns: 90px 1fr; }\n}",
+        "w": [
+         279,
+         281
+        ]
+       }
       },
       {
        "term": "Media query (muhit so'rovi)",
-       "text": "Shart bajarilsa ishlaydigan CSS bloki."
+       "text": "Shart bajarilsa ishlaydigan CSS bloki.",
+       "demo": {
+        "say": "Shart bajarilgan oynada blok ishladi: fon sariq.",
+        "html": "<p>Salom</p>",
+        "css": "@media (width >= 250px) {\n  p { background: #ffd166; }\n}",
+        "w": [
+         170,
+         320
+        ],
+        "base": "p{background:#e3e8ea;padding:10px}"
+       }
       },
       {
        "term": "pointer: coarse",
-       "text": "Aniqligi past ko'rsatkich: barmoq."
+       "text": "Aniqligi past ko'rsatkich: barmoq.",
+       "demo": {
+        "say": "Barmoqli qurilmada tugma kattalashadi. O'ngdagi: telefonda shunday ko'rinadi.",
+        "html": "<button>Sizning qurilmangiz</button> <button class=\"tel\">Telefonda</button>",
+        "css": "button { padding: 6px 12px; }\n@media (pointer: coarse) {\n  button { padding: 14px 22px; }\n}",
+        "base": "body{display:flex;gap:12px;align-items:center}body .tel{padding:14px 22px}"
+       }
       },
       {
        "term": "prefers-reduced-motion",
-       "text": "Foydalanuvchi harakatni kamaytirishni so'ragan."
+       "text": "Foydalanuvchi harakatni kamaytirishni so'ragan.",
+       "demo": {
+        "say": "Sozlama yoqilgan bo'lsa, doira to'xtaydi va yozuv almashadi.",
+        "html": "<i></i><p class=\"n\"></p>",
+        "css": "@media (prefers-reduced-motion: reduce) {\n  i { animation: none; }\n}",
+        "base": "i{display:block;width:26px;height:26px;border-radius:50%;background:crimson;animation:a 1s ease-in-out infinite alternate}@keyframes a{to{transform:translateX(120px)}}.n{margin-top:8px}.n::after{content:\"Sizda: harakat yoqilgan\"}@media(prefers-reduced-motion:reduce){.n::after{content:\"Sizda: harakat kamaytirilgan\"}}"
+       }
       }
      ]
     },
@@ -3594,15 +4573,35 @@
      "defs": [
       {
        "term": "Yangi sahifa verstkasida",
-       "text": "Bitta ustundan boshlaysiz."
+       "text": "Bitta ustundan boshlaysiz.",
+       "demo": {
+        "say": "Boshlanish nuqtasi: bitta ustun, ortiqcha qoida yo'q.",
+        "html": "<div class=\"ota\"><div class=\"bola\">sarlavha</div><div class=\"bola\">rasm</div><div class=\"bola\">matn</div></div>",
+        "css": ".ota { display: grid; gap: 8px; }",
+        "w": [
+         190
+        ]
+       }
       },
       {
        "term": "Hover telefonda yopishsa",
-       "text": "@media (hover: hover)."
+       "text": "@media (hover: hover).",
+       "demo": {
+        "say": "Hover faqat sichqoncha bor qurilmada ishlaydi: telefonda «yopishib» qolmaydi. Boring.",
+        "html": "<button>Ustimga keling</button>",
+        "css": "@media (hover: hover) {\n  button:hover { background: gold; }\n}",
+        "base": "button{border:0;padding:12px 18px;background:#dfe8e8}"
+       }
       },
       {
        "term": "Chop etishda",
-       "text": "@media print."
+       "text": "@media print.",
+       "demo": {
+        "say": "Chapda ekran, o'ngda qog'oz: menyu va tugma yo'qoldi, ranglar oq-qora. (Qog'oz ko'rinishi chizib ko'rsatilgan.)",
+        "html": "<div class=\"e\"><nav>menyu</nav><p>Maqola matni</p><button>Ulashish</button></div><div class=\"e q\"><p>Maqola matni</p></div>",
+        "css": "@media print {\n  nav, button { display: none; }\n  body { color: black; background: white; }\n}",
+        "base": "body{display:flex;gap:14px}.e{flex:1;background:#0f5257;color:#fff;padding:8px;min-height:110px}nav{background:#ffd166;color:#000;padding:2px 6px;margin-bottom:6px}.q{background:#fff;color:#000;border:1px solid #999}"
+       }
       }
      ]
     },
@@ -3611,14 +4610,33 @@
      "code": {
       "lang": "html",
       "text": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-     }
+     },
+     "demos": [
+      {
+       "say": "Chapda meta yo'q, o'ngda bor. (Kichraytirish chizib ko'rsatilgan.)",
+       "html": "<div class=\"t\"><div class=\"s kichik\"><h4>Sarlavha</h4><p>Bu matnni o'qish uchun ekranni kattalashtirish kerak.</p></div></div><div class=\"t\"><div class=\"s\"><h4>Sarlavha</h4><p>Bemalol o'qiladi.</p></div></div>",
+       "base": "body{display:flex;gap:18px}.t{width:130px;height:140px;border:4px solid #1d2b33;border-radius:14px;overflow:hidden;background:#fff;box-sizing:border-box}.s{padding:8px;box-sizing:border-box}.kichik{width:320px;transform:scale(.38);transform-origin:0 0}"
+      }
+     ]
     },
     {
      "heading": "Mobile-first",
      "code": {
       "lang": "css",
       "text": ".grid { display: grid; gap: 16px; }\n\n@media (width >= 700px) { .grid { grid-template-columns: 1fr 1fr; } }\n@media (width >= 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }"
-     }
+     },
+     "demos": [
+      {
+       "say": "1, 2 va 3 ustun. (Misolda 700 va 1100 o'rniga 200 va 330px.)",
+       "html": "<div class=\"ota grid\"><div class=\"bola\">1</div><div class=\"bola\">2</div><div class=\"bola\">3</div></div>",
+       "css": ".grid { display: grid; gap: 16px; }\n@media (width >= 200px) { .grid { grid-template-columns: 1fr 1fr; } }\n@media (width >= 330px) { .grid { grid-template-columns: repeat(3, 1fr); } }",
+       "w": [
+        140,
+        240,
+        360
+       ]
+      }
+     ]
     },
     {
      "heading": "Foydalanuvchi sozlamalari",
@@ -3644,6 +4662,28 @@
         "pointer: coarse",
         "barmoq bilan bosiladi"
        ]
+      ],
+      "demos": [
+       {
+        "say": "Sizdagi mavzu",
+        "html": "<p></p>",
+        "base": "p{padding:8px 12px;background:#fff;border:1px solid #9fb0b5}p::after{content:\"yorug'\"}@media(prefers-color-scheme:dark){p{background:#16202a;color:#fff}p::after{content:\"qorong'i\"}}"
+       },
+       {
+        "say": "Sizdagi sozlama",
+        "html": "<p></p>",
+        "base": "p{padding:8px 12px;background:#dfe8e8}p::after{content:\"harakat mumkin\"}@media(prefers-reduced-motion:reduce){p::after{content:\"harakat kamaytirilsin\"}}"
+       },
+       {
+        "say": "Sizda bormi",
+        "html": "<p></p>",
+        "base": "p{padding:8px 12px;background:#dfe8e8}p::after{content:\"hover yo'q\"}@media(hover:hover){p{background:#bfe3c8}p::after{content:\"hover bor ✓\"}}"
+       },
+       {
+        "say": "Sizning ko'rsatkichingiz",
+        "html": "<p></p>",
+        "base": "p{padding:8px 12px;background:#dfe8e8}p::after{content:\"sichqoncha: fine\"}@media(pointer:coarse){p{background:#bfe3c8}p::after{content:\"barmoq: coarse\"}}"
+       }
       ]
      }
     },
@@ -3652,7 +4692,19 @@
      "callout": {
       "kind": "tip",
       "text": "Qurilma ro'yxatiga emas, kontent qayerda buzila boshlashiga qarang."
-     }
+     },
+     "demos": [
+      {
+       "say": "Tor (200px) oynada tugmalar siqilib, yozuvlari sindi: chegara aynan mazmun buzilgan joyga qo'yiladi.",
+       "html": "<div class=\"ota\"><button>Savatga qo'shish</button><button>Hozir sotib olish</button></div>",
+       "css": ".ota    { display: flex; gap: 8px; }\nbutton { flex: 1; }",
+       "w": [
+        200,
+        370
+       ],
+       "base": "button{padding:8px 4px}"
+      }
+     ]
     },
     {
      "heading": "Hayotdan misollar",
@@ -3674,7 +4726,21 @@
      "callout": {
       "kind": "tip",
       "text": "Oynani sekin toraytirib-kengaytiring: breakpoint o'zi ko'rinadi."
-     }
+     },
+     "demos": [
+      {
+       "say": "Bitta maket to'rt xil enda: tor oynalarda menyu ikki qatorga tushdi, kenglarida bir qatorda.",
+       "html": "<nav><b>Qadam</b><a>Kurs</a><a>Narx</a></nav>",
+       "css": "nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }",
+       "w": [
+        140,
+        180,
+        220,
+        260
+       ],
+       "base": "nav{background:#0f5257;color:#ffe9d0;padding:10px}"
+      }
+     ]
     },
     {
      "heading": "Ko'p uchraydigan xatolar",
@@ -3693,6 +4759,54 @@
        "Muhim amalni faqat hover ga bog'lash.",
        "Bosish va fokus bilan ham ochish.",
        "Sensorli ekranda hover yo'q."
+      ]
+     ],
+     "mistakeDemos": [
+      [
+       {
+        "say": "Matn mayda, kattalashtirish taqiqlangan.",
+        "html": "<div class=\"t\"><div class=\"s\"><p style=\"font-size:8px\">Shartlar: buyurtma 3 kun ichida yetkaziladi, qaytarish 14 kun.</p></div></div>",
+        "base": "body{display:flex;gap:18px}.t{width:130px;height:140px;border:4px solid #1d2b33;border-radius:14px;overflow:hidden;background:#fff;box-sizing:border-box}.s{padding:8px;box-sizing:border-box}.kichik{width:320px;transform:scale(.38);transform-origin:0 0}"
+       },
+       {
+        "say": "Barmoq bilan kattalashtirildi: o'qildi.",
+        "html": "<div class=\"t\"><div class=\"s\"><p style=\"font-size:19px;white-space:nowrap\">Buyurtma<br>3 kunda<br>yetadi</p></div></div>",
+        "base": "body{display:flex;gap:18px}.t{width:130px;height:140px;border:4px solid #1d2b33;border-radius:14px;overflow:hidden;background:#fff;box-sizing:border-box}.s{padding:8px;box-sizing:border-box}.kichik{width:320px;transform:scale(.38);transform-origin:0 0}"
+       }
+      ],
+      [
+       {
+        "say": "Oyna 360px: 3 ustun kutilgandi, 2 ta chiqdi. Keyingi yozilgan (200) oldingisini bosdi.",
+        "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola\">2</div><div class=\"bola\">3</div></div>",
+        "css": "@media (min-width: 330px) { .ota { grid-template-columns: repeat(3, 1fr); } }\n@media (min-width: 200px) { .ota { grid-template-columns: repeat(2, 1fr); } }",
+        "w": [
+         360
+        ],
+        "base": ".ota{display:grid;gap:6px}"
+       },
+       {
+        "say": "Kichikdan kattaga: 3 ustun.",
+        "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola\">2</div><div class=\"bola\">3</div></div>",
+        "css": "@media (min-width: 200px) { .ota { grid-template-columns: repeat(2, 1fr); } }\n@media (min-width: 330px) { .ota { grid-template-columns: repeat(3, 1fr); } }",
+        "w": [
+         360
+        ],
+        "base": ".ota{display:grid;gap:6px}"
+       }
+      ],
+      [
+       {
+        "say": "O'chirish tugmasi faqat sichqoncha borsa chiqadi: telefonda uni topib bo'lmaydi.",
+        "html": "<div class=\"k\">Xabar <button>O'chirish</button></div>",
+        "css": "button { opacity: 0; }\n.k:hover button { opacity: 1; }",
+        "base": ".k{background:#ffe9d0;padding:12px;display:flex;justify-content:space-between}"
+       },
+       {
+        "say": "Fokus va barmoqli qurilmada ham ko'rinadi. Tab bosib ko'ring.",
+        "html": "<div class=\"k\">Xabar <button>O'chirish</button></div>",
+        "css": "button { opacity: 0; }\n.k:hover button, button:focus { opacity: 1; }\n@media (hover: none) { button { opacity: 1; } }",
+        "base": ".k{background:#ffe9d0;padding:12px;display:flex;justify-content:space-between}"
+       }
       ]
      ]
     }
@@ -4165,26 +5279,66 @@
    "sections": [
     {
      "heading": "Bu nima?",
-     "text": "Har ekran uchun alohida qiymat yozish o'rniga o'lchamni oraliq bilan berish mumkin. min(), max() va clamp() qiymatni sharoitga qarab tanlaydi. Intrinsic layout (ichki o'lchamga tayangan joylashuv) esa kontent va bo'sh joyga o'zi moslashadi."
+     "text": "Har ekran uchun alohida qiymat yozish o'rniga o'lchamni oraliq bilan berish mumkin. min(), max() va clamp() qiymatni sharoitga qarab tanlaydi. Intrinsic layout (ichki o'lchamga tayangan joylashuv) esa kontent va bo'sh joyga o'zi moslashadi.",
+     "demos": [
+      {
+       "say": "Bitta qoida, uch oyna: 16px dan kichraymadi, 30px dan oshmadi, orada silliq o'sdi.",
+       "html": "<b>Sarlavha</b>",
+       "css": "b { font-size: clamp(16px, 8vw, 30px); }",
+       "w": [
+        130,
+        280,
+        420
+       ],
+       "h": 62
+      }
+     ]
     },
     {
      "heading": "Asosiy ta'riflar",
      "defs": [
       {
        "term": "rem",
-       "text": "html shrift o'lchamiga nisbatan."
+       "text": "html shrift o'lchamiga nisbatan.",
+       "demo": {
+        "say": "html 22px qilindi: rem li matn kattalashdi, px li qoldi.",
+        "html": "<p class=\"r\">1rem</p><p class=\"p\">16px</p>",
+        "css": "html { font-size: 22px; }\n.r   { font-size: 1rem; }\n.p   { font-size: 16px; }"
+       }
       },
       {
        "term": "ch",
-       "text": "\"0\" belgisi kengligi; qator uzunligi uchun qulay."
+       "text": "\"0\" belgisi kengligi; qator uzunligi uchun qulay.",
+       "demo": {
+        "say": "30ch dan keyin matn keyingi qatorga o'tdi.",
+        "html": "<p>Qator uzunligi belgilar soni bilan o'lchandi, shuning uchun o'qish qulay.</p>",
+        "css": "p { max-width: 30ch; }",
+        "base": "p{background:#ffe9d0}"
+       }
       },
       {
        "term": "dvh",
-       "text": "Mobil panel o'zgarishiga moslashadigan viewport balandligi."
+       "text": "Mobil panel o'zgarishiga moslashadigan viewport balandligi.",
+       "demo": {
+        "say": "Mobil brauzer: chapda manzil paneli bor va 100vh pastga chiqib ketdi, o'ngda 100dvh aynan sig'di. (Telefon chizib ko'rsatilgan.)",
+        "html": "<div class=\"t\"><small>manzil paneli</small><div class=\"e vh\">100vh<b>Tugma</b></div></div><div class=\"t\"><small>manzil paneli</small><div class=\"e\">100dvh<b>Tugma</b></div></div>",
+        "base": "body{display:flex;gap:24px}.t{width:120px;height:170px;border:4px solid #1d2b33;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box}small{background:#c5d0d3;font-size:10px;text-align:center;padding:5px;flex:none}.e{flex:1;background:#0f5257;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:8px;font-size:13px}.vh{flex:none;height:150px}.e b{background:#ffd166;color:#000;text-align:center;padding:4px;border-radius:4px}"
+       }
       },
       {
        "term": "clamp(min, ideal, max)",
-       "text": "Ideal qiymatni oraliqda ushlaydi."
+       "text": "Ideal qiymatni oraliqda ushlaydi.",
+       "demo": {
+        "say": "120px dan kam emas, 260px dan ko'p emas, orada 60%.",
+        "html": "<div class=\"bola\">clamp</div>",
+        "css": ".bola { width: clamp(120px, 60%, 260px); }",
+        "w": [
+         160,
+         300,
+         420
+        ],
+        "base": ".bola{margin-bottom:6px;font-size:13px;padding:8px 2px}"
+       }
       }
      ]
     },
@@ -4193,15 +5347,42 @@
      "defs": [
       {
        "term": "Sarlavha o'lchamida",
-       "text": "clamp bilan ravon o'sish."
+       "text": "clamp bilan ravon o'sish.",
+       "demo": {
+        "say": "Sarlavha oynaga ergashdi.",
+        "html": "<b>Yangi kurs</b>",
+        "css": "b { font-size: clamp(1rem, .5rem + 5vw, 2rem); }",
+        "w": [
+         140,
+         300,
+         400
+        ],
+        "h": 66
+       }
       },
       {
        "term": "Maqola kengligida",
-       "text": "min(100% - 32px, 70ch)."
+       "text": "min(100% - 32px, 70ch).",
+       "demo": {
+        "say": "Tor oynada chetdan 16px qoldi, keng oynada 30ch da to'xtadi. (Misolda 70 o'rniga 30ch.)",
+        "html": "<p>Maqola matni o'qish uchun qulay kenglikda turadi va markazga tushadi.</p>",
+        "css": "p { width: min(100% - 32px, 30ch);\n    margin-inline: auto; }",
+        "w": [
+         180,
+         400
+        ],
+        "base": "body{padding:12px 0}p{background:#ffe9d0}"
+       }
       },
       {
        "term": "Rasm joyini oldindan ajratishda",
-       "text": "aspect-ratio."
+       "text": "aspect-ratio.",
+       "demo": {
+        "say": "Rasm hali kelmagan, lekin 16:9 joyi tayyor: matn keyin sakramaydi.",
+        "html": "<div class=\"r\">rasm joyi</div><p>Matn joyida turibdi</p>",
+        "css": ".r { aspect-ratio: 16 / 9; }",
+        "base": ".r{background:#dfe8e8;max-width:240px;display:grid;place-items:center}"
+       }
       }
      ]
     },
@@ -4225,6 +5406,23 @@
         "clamp(200px, 50%, 400px) — ota 1000px",
         "400px"
        ]
+      ],
+      "demos": [
+       {
+        "say": "Ota 200px: 100% (200) kichikroq",
+        "html": "<div class=\"o\"><div class=\"k\">200px</div></div>",
+        "base": ".o{width:200px;background:#0f5257;padding:6px 0}.k{width:min(500px,100%);background:#ffd166;font-weight:700}"
+       },
+       {
+        "say": "2vw juda kichik, 16px yutdi",
+        "html": "<p>16px</p>",
+        "base": "p{font-size:max(16px,2vw)}"
+       },
+       {
+        "say": "Yarmi 50% emas: 90px da to'xtadi (yarim o'lchamli misol)",
+        "html": "<div class=\"o\"><div class=\"k\">max</div></div>",
+        "base": ".o{width:220px;background:#0f5257;padding:6px 0}.k{width:clamp(50px,50%,90px);background:#ffd166;font-weight:700}"
+       }
       ]
      }
     },
@@ -4233,18 +5431,58 @@
      "code": {
       "lang": "css",
       "text": ".article { width: min(100% - 32px, 70ch); margin-inline: auto; }\nh1 { font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem); }\n.screen { min-height: 100dvh; }\nimg { max-width: 100%; height: auto; }"
-     }
+     },
+     "demos": [
+      {
+       "say": "Maqola markazda, chetlari saqlangan; sarlavha oynaga ergashadi.",
+       "html": "<div class=\"article\"><h1>Sarlavha</h1><p>Maqola matni qulay kenglikda.</p></div>",
+       "css": ".article { width: min(100% - 32px, 34ch);\n           margin-inline: auto; }\nh1 { font-size: clamp(1.1rem, .6rem + 5vw, 2rem); }",
+       "w": [
+        170,
+        400
+       ],
+       "base": "body{padding:12px 0}.article{background:#ffe9d0}"
+      },
+      {
+       "say": "Rasm tor joyda kichraydi, nisbati saqlandi.",
+       "html": "<img alt=\"\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='150'%3E%3Crect width='300' height='150' fill='%238fd3f4'/%3E%3Ccircle cx='150' cy='70' r='48' fill='%23ffd166'/%3E%3Cpath d='M0 150v-30h300v30z' fill='%232f7d57'/%3E%3C/svg%3E\">",
+       "css": "img { max-width: 100%; height: auto; }",
+       "w": [
+        150,
+        340
+       ],
+       "base": "img{display:block}"
+      }
+     ]
     },
     {
      "heading": "calc yozilishi",
      "callout": {
       "kind": "warn",
       "text": "+ va - atrofida probel shart: calc(100% - 20px)."
-     }
+     },
+     "demos": [
+      {
+       "say": "Birinchisi yaroqsiz: qoida tashlandi, to'liq kenglik. Ikkinchisi o'ngda 60px qoldirdi.",
+       "html": "<div class=\"bola a\">calc(100%-60px)</div><div class=\"bola c\">calc(100% - 60px)</div>",
+       "css": ".a { width: calc(100%-60px); }\n.c { width: calc(100% - 60px); }",
+       "base": ".bola{margin-bottom:6px;font-size:13px;padding:8px 2px}"
+      }
+     ]
     },
     {
      "heading": "Nega rem",
-     "text": "Foydalanuvchi brauzer shriftini kattalashtirsa, rem bilan yozilgan matn ham kattalashadi, px — yo'q. Shrift formulasida faqat vw qoldirmang."
+     "text": "Foydalanuvchi brauzer shriftini kattalashtirsa, rem bilan yozilgan matn ham kattalashadi, px — yo'q. Shrift formulasida faqat vw qoldirmang.",
+     "demos": [
+      {
+       "say": "Foydalanuvchi shriftni 150% qildi: rem kattalashdi, px va faqat vw li matn qotib qoldi.",
+       "html": "<p class=\"a\">rem</p><p class=\"c\">px</p><p class=\"e\">vw</p>",
+       "css": "html { font-size: 150%; }  /* sozlama */\n.a { font-size: 1rem; }\n.c { font-size: 16px; }\n.e { font-size: 4vw; }",
+       "w": [
+        380
+       ]
+      }
+     ]
     },
     {
      "heading": "Hayotdan misollar",
@@ -4266,7 +5504,15 @@
      "callout": {
       "kind": "tip",
       "text": "min() — yuqori chegara kabi, max() — pastki chegara kabi ishlaydi."
-     }
+     },
+     "demos": [
+      {
+       "say": "min 200px dan oshirmadi (yuqori chegara), max 200px dan tushirmadi (pastki chegara).",
+       "html": "<div class=\"bola a\">min(200px, 90%)</div><div class=\"bola c\">max(200px, 20%)</div>",
+       "css": ".a { width: min(200px, 90%); }\n.c { width: max(200px, 20%); }",
+       "base": ".bola{margin-bottom:6px;font-size:13px;padding:8px 2px}"
+      }
+     ]
     },
     {
      "heading": "Ko'p uchraydigan xatolar",
@@ -4285,6 +5531,56 @@
        "Rasmga qat'iy width va height berib cho'zish.",
        "aspect-ratio yoki object-fit.",
        "Proporsiya buziladi."
+      ]
+     ],
+     "mistakeDemos": [
+      [
+       {
+        "say": "Qoida ishlamadi.",
+        "html": "<div class=\"bola\">calc(100%-90px)</div>",
+        "css": ".bola { width: calc(100%-90px); }",
+        "base": ".bola{margin-bottom:6px;font-size:13px;padding:8px 2px}"
+       },
+       {
+        "say": "O'ngda 90px qoldi.",
+        "html": "<div class=\"bola\">calc(100% - 90px)</div>",
+        "css": ".bola { width: calc(100% - 90px); }",
+        "base": ".bola{margin-bottom:6px;font-size:13px;padding:8px 2px}"
+       }
+      ],
+      [
+       {
+        "say": "Tor oynada o'qib bo'lmaydi.",
+        "html": "<b>Sarlavha</b>",
+        "css": "b { font-size: 5vw; }",
+        "w": [
+         130,
+         400
+        ],
+        "h": 58
+       },
+       {
+        "say": "Pastki chegara bor.",
+        "html": "<b>Sarlavha</b>",
+        "css": "b { font-size: clamp(1rem, .7rem + 3vw, 1.8rem); }",
+        "w": [
+         130,
+         400
+        ],
+        "h": 58
+       }
+      ],
+      [
+       {
+        "say": "Doira tuxumga aylandi.",
+        "html": "<img alt=\"\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='150'%3E%3Crect width='300' height='150' fill='%238fd3f4'/%3E%3Ccircle cx='150' cy='70' r='48' fill='%23ffd166'/%3E%3Cpath d='M0 150v-30h300v30z' fill='%232f7d57'/%3E%3C/svg%3E\">",
+        "css": "img { width: 120px; height: 150px; }"
+       },
+       {
+        "say": "Nisbat saqlandi, chetlari kesildi.",
+        "html": "<img alt=\"\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='150'%3E%3Crect width='300' height='150' fill='%238fd3f4'/%3E%3Ccircle cx='150' cy='70' r='48' fill='%23ffd166'/%3E%3Cpath d='M0 150v-30h300v30z' fill='%232f7d57'/%3E%3C/svg%3E\">",
+        "css": "img { width: 120px; height: 150px;\n      object-fit: cover; }"
+       }
       ]
      ]
     }
@@ -4732,26 +6028,58 @@
    "sections": [
     {
      "heading": "Bu nima?",
-     "text": "transform elementni layout ga tegmasdan vizual o'zgartiradi: qo'shnilar joyidan qimirlamaydi. transition (o'tish) esa ikki holat orasini vaqt davomida silliq bog'laydi. Ikkalasi birga arzon va sezgir interfeys beradi."
+     "text": "transform elementni layout ga tegmasdan vizual o'zgartiradi: qo'shnilar joyidan qimirlamaydi. transition (o'tish) esa ikki holat orasini vaqt davomida silliq bog'laydi. Ikkalasi birga arzon va sezgir interfeys beradi.",
+     "demos": [
+      {
+       "say": "Boring: 2-quti silliq kattalashadi, 1 va 3 joyidan qimirlamaydi.",
+       "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola x\">2</div><div class=\"bola\">3</div></div>",
+       "css": ".x { transition: transform .3s; }\n.x:hover { transform: scale(1.6) rotate(8deg); }",
+       "base": ".ota{display:flex;gap:14px;padding:24px;justify-content:center}.x{background:#ffd166}"
+      }
+     ]
     },
     {
      "heading": "Asosiy ta'riflar",
      "defs": [
       {
        "term": "translate",
-       "text": "Siljitish; foiz elementning o'z o'lchamidan."
+       "text": "Siljitish; foiz elementning o'z o'lchamidan.",
+       "demo": {
+        "say": "translateX(100%): har quti o'z eniga teng masofaga surildi, shuning uchun masofalar har xil.",
+        "html": "<div class=\"y\"><i style=\"width:50px\">50</i></div><div class=\"y\"><i style=\"width:110px\">110</i></div>",
+        "css": "i { transform: translateX(100%); }",
+        "base": ".y{background:#dfe8e8;margin-bottom:6px}i{display:block;font-style:normal;font-weight:700;background:#ffd166;text-align:center;padding:4px 0}"
+       }
       },
       {
        "term": "transform-origin",
-       "text": "O'zgarish markazi."
+       "text": "O'zgarish markazi.",
+       "demo": {
+        "say": "Chapda markaz atrofida, o'ngda chap chet atrofida aylanyapti.",
+        "html": "<div class=\"k\"></div><div class=\"k o\"></div>",
+        "css": ".o { transform-origin: left center; }\n@keyframes ayl { to { transform: rotate(360deg); } }",
+        "base": "body{display:flex;gap:110px;padding:50px 60px;overflow:hidden}.k{width:60px;height:14px;background:crimson;animation:ayl 4s linear infinite}.o{background:#0f5257}"
+       }
       },
       {
        "term": "transition-duration",
-       "text": "O'tish davomiyligi."
+       "text": "O'tish davomiyligi.",
+       "demo": {
+        "say": "Boring: 150ms, 600ms va 1500ms.",
+        "html": "<div class=\"g\"><i class=\"i1\"></i><i class=\"i2\"></i><i class=\"i3\"></i></div>",
+        "css": ".i1 { transition-duration: 150ms; }\n.i2 { transition-duration: 600ms; }\n.i3 { transition-duration: 1500ms; }",
+        "base": ".g{background:#dfe8e8;padding:10px}i{display:block;width:22px;height:22px;background:crimson;margin-bottom:5px;transition-property:transform}.g:hover i{transform:translateX(200px)}"
+       }
       },
       {
        "term": "Timing function (tezlik egri chizig'i)",
-       "text": "ease-out, ease-in, linear."
+       "text": "ease-out, ease-in, linear.",
+       "demo": {
+        "say": "Boshlanish va tugash vaqti bir xil, tezlik egri chizig'i har xil.",
+        "html": "<i class=\"a\"></i><i class=\"c\"></i><i class=\"e\"></i>",
+        "css": ".a { animation-timing-function: linear; }\n.c { animation-timing-function: ease-in; }\n.e { animation-timing-function: ease-out; }",
+        "base": "i{display:block;width:22px;height:22px;border-radius:50%;background:crimson;margin-bottom:6px;animation:m 2.2s infinite}@keyframes m{80%,100%{transform:translateX(220px)}}"
+       }
       }
      ]
     },
@@ -4760,15 +6088,33 @@
      "defs": [
       {
        "term": "Hover va bosish javobida",
-       "text": "100–200 ms li o'tish."
+       "text": "100–200 ms li o'tish.",
+       "demo": {
+        "say": "Boring va bosing: javob darrov seziladi.",
+        "html": "<button>Yuborish</button>",
+        "css": "button { transition: transform .15s, background .15s; }\nbutton:hover  { background: #17757c; }\nbutton:active { transform: scale(.94); }",
+        "base": "button{border:0;border-radius:8px;background:#0f5257;color:#fff;padding:12px 24px}"
+       }
       },
       {
        "term": "Panel ochilishida",
-       "text": "left o'rniga translateX."
+       "text": "left o'rniga translateX.",
+       "demo": {
+        "say": "Kulrang maydonga boring: panel chapdan suzib chiqadi.",
+        "html": "<div class=\"s\">sahifa<div class=\"panel\">Menyu</div></div>",
+        "css": ".panel { transform: translateX(-100%);\n         transition: transform .3s ease-out; }\n.s:hover .panel { transform: none; }",
+        "base": ".s{position:relative;height:110px;background:#dfe8e8;overflow:hidden;text-align:right;padding:8px}.panel{position:absolute;inset:0 auto 0 0;width:120px;background:#0f5257;color:#fff;text-align:left;padding:10px;box-sizing:border-box}"
+       }
       },
       {
        "term": "Markazlashda",
-       "text": "translate(-50%, -50%)."
+       "text": "translate(-50%, -50%).",
+       "demo": {
+        "say": "Eni noma'lum quti ham aynan markazda.",
+        "html": "<div class=\"o\"><div class=\"k\">istalgan matn</div></div>",
+        "css": ".k { position: absolute; top: 50%; left: 50%;\n     transform: translate(-50%, -50%); }",
+        "base": ".o{position:relative;height:110px;background:#0f5257}.k{background:#ffd166;padding:10px 16px;font-weight:700}"
+       }
       }
      ]
     },
@@ -4777,11 +6123,27 @@
      "code": {
       "lang": "css",
       "text": ".button {\n  transition: background-color 150ms ease, transform 150ms ease-out 50ms;\n  /*          xossa             davomiylik  egri chiziq  kechikish */\n}\n.button:hover { transform: translateY(-2px) scale(1.02); }"
-     }
+     },
+     "demos": [
+      {
+       "say": "Boring: rang darrov, siljish 50ms kechikib boshlanadi.",
+       "html": "<button class=\"button\">Tugma</button>",
+       "css": ".button {\n  background: #0f5257;\n  transition: background-color 150ms ease,\n              transform 150ms ease-out 50ms;\n}\n.button:hover {\n  background: #17757c;\n  transform: translateY(-2px) scale(1.02);\n}",
+       "base": "body{padding:18px}.button{border:0;border-radius:8px;color:#fff;padding:12px 24px}"
+      }
+     ]
     },
     {
      "heading": "Tartib muhim",
-     "text": "transform funksiyalari koordinata tizimini ketma-ket o'zgartiradi: rotate keyin translate va translate keyin rotate turli natija beradi."
+     "text": "transform funksiyalari koordinata tizimini ketma-ket o'zgartiradi: rotate keyin translate va translate keyin rotate turli natija beradi.",
+     "demos": [
+      {
+       "say": "Kulrang: boshlanish. Sariq: avval surildi, keyin burildi. Qizil: avval burildi, «o'ng» yo'nalishi pastga qarab qoldi.",
+       "html": "<div class=\"w\"><i></i><i class=\"a\"></i><i class=\"c\"></i></div>",
+       "css": ".a { transform: translate(110px) rotate(90deg); }\n.c { transform: rotate(90deg) translate(90px); }",
+       "base": ".w{position:relative;height:140px}i{position:absolute;left:10px;top:4px;width:54px;height:26px;background:#c3ced1;clip-path:polygon(0 0,75% 0,100% 50%,75% 100%,0 100%)}.a{background:#e0a100}.c{background:crimson}"
+      }
+     ]
     },
     {
      "heading": "Transition ishlamaydigan holatlar",
@@ -4789,6 +6151,26 @@
       "display: none dan chiqqan element (boshlang'ich holat yo'q).",
       "height: auto ga o'tish.",
       "transition faqat :hover ichida yozilsa, qaytishda silliq bo'lmaydi."
+     ],
+     "bulletDemos": [
+      {
+       "say": "Boring: yozuv birdan paydo bo'ladi, .6s ishlamadi.",
+       "html": "<div class=\"k\">Boring <span>men sakradim</span></div>",
+       "css": "span { display: none; opacity: 0; transition: opacity .6s; }\n.k:hover span { display: inline; opacity: 1; }",
+       "base": ".k{background:#ffe9d0;padding:12px}span{color:crimson;font-weight:700}"
+      },
+      {
+       "say": "Ikkalasiga boring. Chapda height: auto sakraydi, o'ngda grid qatori 0fr → 1fr silliq ochiladi.",
+       "html": "<div class=\"k a\">auto<p>Yashirin matn<br>ikki qator</p></div><div class=\"k g\">grid<div class=\"d\"><p>Yashirin matn<br>ikki qator</p></div></div>",
+       "css": ".a p { height: 0; transition: height .5s; }\n.a:hover p { height: auto; }\n.d { display: grid; grid-template-rows: 0fr;\n     transition: grid-template-rows .5s; }\n.g:hover .d { grid-template-rows: 1fr; }",
+       "base": "body{display:flex;gap:10px;height:90px;align-items:flex-start}.k{flex:1;background:#ffe9d0;padding:8px}p{overflow:hidden;min-height:0}"
+      },
+      {
+       "say": "Boring va keting: borishda silliq, qaytishda sakraydi.",
+       "html": "<div class=\"k\">Boring</div>",
+       "css": ".k:hover {\n  transform: translateX(120px);\n  transition: transform .5s;\n}",
+       "base": ".k{width:90px;background:#ffd166;padding:10px}"
+      }
      ]
     },
     {
@@ -4796,7 +6178,15 @@
      "callout": {
       "kind": "warn",
       "text": "transition: all rejada bo'lmagan xossalarni ham animatsiya qiladi."
-     }
+     },
+     "demos": [
+      {
+       "say": "Boring: chapda matn o'lchami ham sekin «suzadi», o'ngda faqat rang.",
+       "html": "<button class=\"a\">all</button> <button class=\"c\">faqat rang</button>",
+       "css": ".a { transition: all .7s; }\n.c { transition: background-color .7s; }\nbutton:hover { background: crimson; letter-spacing: 4px; }",
+       "base": "button{border:0;background:#ffd166;padding:10px 14px}"
+      }
+     ]
     },
     {
      "heading": "Hayotdan misollar",
@@ -4818,7 +6208,15 @@
      "callout": {
       "kind": "tip",
       "text": "Kiruvchi element uchun ease-out, chiquvchi uchun ease-in tabiiy ko'rinadi."
-     }
+     },
+     "demos": [
+      {
+       "say": "Yuqoridagi kirdi: tez boshlab sekin to'xtadi (ease-out). Pastdagi chiqdi: sekin boshlab tezlashdi (ease-in).",
+       "html": "<div class=\"y\"><i class=\"a\">kirdi</i></div><div class=\"y\"><i class=\"c\">chiqdi</i></div>",
+       "css": ".kir  { transition-timing-function: ease-out; }\n.chiq { transition-timing-function: ease-in; }",
+       "base": ".y{background:#dfe8e8;overflow:hidden;margin-bottom:6px}i{display:inline-block;font-style:normal;background:#ffd166;padding:6px 14px}.a{animation:k 2.4s ease-out infinite}.c{animation:c 2.4s ease-in infinite}@keyframes k{from{transform:translateX(-110%)}45%,100%{transform:translateX(120px)}}@keyframes c{0%,20%{transform:translateX(120px)}70%,100%{transform:translateX(420px)}}"
+      }
+     ]
     },
     {
      "heading": "Ko'p uchraydigan xatolar",
@@ -4837,6 +6235,50 @@
        "Ikkinchi transform birinchisiga qo'shiladi deb o'ylash.",
        "Bitta qatorda yozish.",
        "Keyingi qiymat butunlay almashtiradi."
+      ]
+     ],
+     "mistakeDemos": [
+      [
+       {
+        "say": "Boring va keting: qaytish keskin.",
+        "html": "<div class=\"k\">Karta</div>",
+        "css": ".k:hover { background: crimson; transition: background .6s; }",
+        "base": ".k{background:#ffd166;padding:16px}"
+       },
+       {
+        "say": "Ikki tomon ham silliq.",
+        "html": "<div class=\"k\">Karta</div>",
+        "css": ".k       { transition: background .6s; }\n.k:hover { background: crimson; }",
+        "base": ".k{background:#ffd166;padding:16px}"
+       }
+      ],
+      [
+       {
+        "say": "Boring: birdan paydo bo'ldi.",
+        "html": "<div class=\"k\">Menyu <span>ochildi</span></div>",
+        "css": "span { display: none; transition: display .5s; }\n.k:hover span { display: inline; }",
+        "base": ".k{background:#ffe9d0;padding:14px}span{color:crimson;font-weight:700}"
+       },
+       {
+        "say": "Boring: silliq.",
+        "html": "<div class=\"k\">Menyu <span>ochildi</span></div>",
+        "css": "span { opacity: 0; visibility: hidden;\n       transition: opacity .5s, visibility .5s; }\n.k:hover span { opacity: 1; visibility: visible; }",
+        "base": ".k{background:#ffe9d0;padding:14px}span{color:crimson;font-weight:700}"
+       }
+      ],
+      [
+       {
+        "say": "Burildi, lekin kattalashmadi: ikkinchi qiymat birinchisini almashtirdi.",
+        "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola x\">2</div><div class=\"bola\">3</div></div>",
+        "css": ".x { transform: scale(1.5); }\n.x { transform: rotate(20deg); }",
+        "base": ".ota{display:flex;gap:14px;padding:24px;justify-content:center}.x{background:#ffd166}"
+       },
+       {
+        "say": "Bitta qatorda: ikkalasi ham ishladi.",
+        "html": "<div class=\"ota\"><div class=\"bola\">1</div><div class=\"bola x\">2</div><div class=\"bola\">3</div></div>",
+        "css": ".x { transform: scale(1.5) rotate(20deg); }",
+        "base": ".ota{display:flex;gap:14px;padding:24px;justify-content:center}.x{background:#ffd166}"
+       }
       ]
      ]
     }
@@ -5296,26 +6738,58 @@
    "sections": [
     {
      "heading": "Bu nima?",
-     "text": "@keyframes bir nechta bosqichli, o'zi boshlanadigan va takrorlana oladigan animatsiya beradi. Silliqlik uchun asosan transform va opacity o'zgartiriladi: ular layout va paint ni qayta ishga tushirmasdan bajarilishi mumkin."
+     "text": "@keyframes bir nechta bosqichli, o'zi boshlanadigan va takrorlana oladigan animatsiya beradi. Silliqlik uchun asosan transform va opacity o'zgartiriladi: ular layout va paint ni qayta ishga tushirmasdan bajarilishi mumkin.",
+     "demos": [
+      {
+       "say": "O'zi boshlandi, takrorlanyapti, uch bosqichli: suriladi, buriladi, so'nadi.",
+       "html": "<div class=\"d\"></div>",
+       "css": "@keyframes yol {\n  0%   { transform: none; opacity: 1; }\n  60%  { transform: translateX(160px) rotate(180deg); }\n  100% { transform: translateX(220px); opacity: 0; }\n}\n.d { animation: yol 3s ease-in-out infinite; }",
+       "base": ".d{width:32px;height:32px;border-radius:8px;background:crimson}body{padding:18px}"
+      }
+     ]
     },
     {
      "heading": "Asosiy ta'riflar",
      "defs": [
       {
        "term": "@keyframes",
-       "text": "Animatsiya bosqichlari."
+       "text": "Animatsiya bosqichlari.",
+       "demo": {
+        "say": "Uch bosqich: past, o'rta, to'la.",
+        "html": "<div class=\"p\"><i></i></div>",
+        "css": "@keyframes tol {\n  0%   { transform: scaleX(.1); }\n  50%  { transform: scaleX(.4); }\n  100% { transform: scaleX(1); }\n}\ni { animation: tol 3s infinite; }",
+        "base": ".p{background:#dfe8e8;height:22px}i{display:block;height:100%;background:#0f5257;transform-origin:left}"
+       }
       },
       {
        "term": "animation-fill-mode",
-       "text": "Boshlanishdan oldin va tugagandan keyin qaysi holat saqlanishi."
+       "text": "Boshlanishdan oldin va tugagandan keyin qaysi holat saqlanishi.",
+       "demo": {
+        "say": "Maydonga boring. Yuqorida none: qaytadi. Pastda forwards: oxirida qoladi.",
+        "html": "<div class=\"w\"><div class=\"d\"></div><div class=\"d f\"></div></div>",
+        "css": ".w:hover .d { animation: yur 1s; }\n.w:hover .f { animation-fill-mode: forwards; }",
+        "base": ".d{width:32px;height:32px;border-radius:8px;background:crimson}.w{background:#dfe8e8;padding:8px}.d{margin-bottom:6px}@keyframes yur{to{transform:translateX(150px)}}"
+       }
       },
       {
        "term": "animation-direction",
-       "text": "normal, reverse, alternate."
+       "text": "normal, reverse, alternate.",
+       "demo": {
+        "say": "Uchala yo'nalish bir vaqtda.",
+        "html": "<div class=\"d\"></div><div class=\"d r\"></div><div class=\"d a\"></div>",
+        "css": ".d { animation: yur 1.8s infinite; }      /* normal */\n.r { animation-direction: reverse; }\n.a { animation-direction: alternate; }",
+        "base": ".d{width:22px;height:22px;background:crimson;margin-bottom:5px}@keyframes yur{to{transform:translateX(150px)}}"
+       }
       },
       {
        "term": "60 FPS",
-       "text": "Sekundiga 60 kadr: bir kadrga ~16 ms."
+       "text": "Sekundiga 60 kadr: bir kadrga ~16 ms.",
+       "demo": {
+        "say": "Yuqorida silliq (60 kadr), pastda soniyasiga 8 kadr: qotib-qotib yuradi.",
+        "html": "<div class=\"d\"></div><div class=\"d s\"></div>",
+        "css": "/* pastdagi: 2 soniyada 16 kadr */\n.s { animation-timing-function: steps(16); }",
+        "base": ".d{width:32px;height:32px;border-radius:8px;background:crimson}.d{margin-bottom:6px;animation:yur2 2s linear infinite}@keyframes yur2{to{transform:translateX(230px)}}"
+       }
       }
      ]
     },
@@ -5324,15 +6798,33 @@
      "defs": [
       {
        "term": "Yuklanish ko'rsatkichida",
-       "text": "Cheksiz aylanish yoki pulse."
+       "text": "Cheksiz aylanish yoki pulse.",
+       "demo": {
+        "say": "Aylanish va pulse: ikki mashhur kutish belgisi.",
+        "html": "<div class=\"y\"></div><div class=\"s\"></div>",
+        "css": ".y { animation: ayl 1s linear infinite; }\n.s { animation: pulse 1.5s ease-in-out infinite; }\n@keyframes ayl   { to { rotate: 360deg; } }\n@keyframes pulse { 50% { opacity: .4; } }",
+        "base": "body{display:flex;gap:24px;align-items:center}.y{width:34px;height:34px;border:5px solid #cfdada;border-top-color:crimson;border-radius:50%}.s{flex:1;height:34px;background:#c5d0d3;border-radius:8px}"
+       }
       },
       {
        "term": "Xabar paydo bo'lishida",
-       "text": "forwards bilan bir martalik animatsiya."
+       "text": "forwards bilan bir martalik animatsiya.",
+       "demo": {
+        "say": "Maydonga boring: xabar kiradi va joyida qoladi.",
+        "html": "<div class=\"w\">Boring<div class=\"x\">Saqlandi ✓</div></div>",
+        "css": ".w:hover .x { animation: kir .4s ease-out forwards; }\n@keyframes kir { to { opacity: 1; translate: 0 0; } }",
+        "base": ".w{background:#dfe8e8;padding:10px;height:70px}.x{display:inline-block;opacity:0;translate:0 16px;background:#0f5257;color:#fff;padding:8px 16px;border-radius:8px;margin-left:14px}"
+       }
       },
       {
        "term": "Foydalanuvchi harakatni xohlamasa",
-       "text": "reduced-motion da o'chirasiz."
+       "text": "reduced-motion da o'chirasiz.",
+       "demo": {
+        "say": "Chapda oddiy, o'ngda harakat kamaytirilganda ko'rinadigan holat.",
+        "html": "<div><small class=\"izoh\">oddiy</small><div class=\"d a\"></div></div><div><small class=\"izoh\">reduce</small><div class=\"d\"></div></div>",
+        "css": "@media (prefers-reduced-motion: reduce) {\n  .d { animation: none; }\n}",
+        "base": ".d{width:32px;height:32px;border-radius:8px;background:crimson}body{display:flex;gap:120px}.a{animation:q .8s infinite alternate}@keyframes q{to{transform:translateX(80px) rotate(90deg)}}"
+       }
       }
      ]
     },
@@ -5341,7 +6833,15 @@
      "code": {
       "lang": "css",
       "text": "@keyframes pulse {\n  0%, 100% { opacity: 1; }\n  50%      { opacity: 0.4; }\n}\n.skeleton { animation: pulse 1.5s ease-in-out infinite; }"
-     }
+     },
+     "demos": [
+      {
+       "say": "Kontent yuklanguncha ko'rinadigan «skelet».",
+       "html": "<div class=\"skeleton r\"></div><div class=\"skeleton\"></div><div class=\"skeleton k\"></div>",
+       "css": "@keyframes pulse {\n  0%, 100% { opacity: 1; }\n  50%      { opacity: 0.4; }\n}\n.skeleton { animation: pulse 1.5s ease-in-out infinite; }",
+       "base": ".skeleton{height:14px;border-radius:6px;background:#b9c6c9;margin-bottom:8px}.r{height:60px}.k{width:55%}"
+      }
+     ]
     },
     {
      "heading": "Xossalar",
@@ -5371,6 +6871,33 @@
         "play-state",
         "running yoki paused"
        ]
+      ],
+      "demos": [
+       {
+        "say": "Boring: 2 marta, keyin to'xtaydi",
+        "html": "<div class=\"w\"><div class=\"d\"></div></div>",
+        "base": ".w{background:#dfe8e8;padding:6px}.d{width:22px;height:22px;background:crimson}.w:hover .d{animation:y .8s 2}@keyframes y{to{transform:translateX(110px)}}"
+       },
+       {
+        "say": "Boring: oxirida qoladi",
+        "html": "<div class=\"w\"><div class=\"d\"></div></div>",
+        "base": ".w{background:#dfe8e8;padding:6px}.d{width:22px;height:22px;background:crimson}.w:hover .d{animation:y .8s forwards}@keyframes y{to{transform:translateX(110px)}}"
+       },
+       {
+        "say": "Boring: 1s kutadi, lekin darrov yashil",
+        "html": "<div class=\"w\"><div class=\"d\"></div></div>",
+        "base": ".w{background:#dfe8e8;padding:6px}.d{width:22px;height:22px;background:crimson}.w:hover .d{animation:y .8s 1s backwards}@keyframes y{from{background:green}to{transform:translateX(110px);background:green}}"
+       },
+       {
+        "say": "Borib keladi",
+        "html": "<div class=\"d\"></div>",
+        "base": ".d{width:22px;height:22px;background:crimson;animation:y 1s ease-in-out infinite alternate}@keyframes y{to{transform:translateX(110px)}}"
+       },
+       {
+        "say": "Boring: muzlaydi",
+        "html": "<div class=\"d\"></div>",
+        "base": "body{background:#dfe8e8}.d{width:22px;height:22px;background:crimson;animation:y 1s ease-in-out infinite alternate}body:hover .d{animation-play-state:paused}@keyframes y{to{transform:translateX(110px)}}"
+       }
       ]
      }
     },
@@ -5394,6 +6921,23 @@
         "transform, opacity",
         "composite"
        ]
+      ],
+      "demos": [
+       {
+        "say": "Yonidagi matn ham suriladi",
+        "html": "<div class=\"k\"><i></i>matn</div>",
+        "base": ".k{display:flex;gap:6px}i{width:30px;height:22px;background:crimson;animation:y 1s infinite alternate}@keyframes y{to{width:100px}}"
+       },
+       {
+        "say": "Joy o'zgarmadi, faqat bo'yaldi",
+        "html": "<div class=\"k\"><i></i>matn</div>",
+        "base": "body{padding:18px}.k{display:flex;gap:14px}i{width:30px;height:22px;background:#ffd166;animation:y 1s infinite alternate}@keyframes y{to{box-shadow:0 0 14px crimson}}"
+       },
+       {
+        "say": "Matnga ham, bo'yoqqa ham tegmadi",
+        "html": "<div class=\"k\"><i></i>matn</div>",
+        "base": ".k{display:flex;gap:6px}i{width:30px;height:22px;background:#0f5257;animation:y 1s infinite alternate}@keyframes y{to{transform:translateX(70px);opacity:.4}}"
+       }
       ]
      }
     },
@@ -5402,7 +6946,15 @@
      "code": {
       "lang": "css",
       "text": "@media (prefers-reduced-motion: reduce) {\n  .hero { animation: none; }\n}"
-     }
+     },
+     "demos": [
+      {
+       "say": "Sizda harakat kamaytirilgan bo'lsa, bu blok qimirlamaydi.",
+       "html": "<div class=\"hero\">Qadam</div>",
+       "css": ".hero { animation: suz 1.6s ease-in-out infinite alternate; }\n@media (prefers-reduced-motion: reduce) {\n  .hero { animation: none; }\n}",
+       "base": ".hero{display:inline-block;background:#0f5257;color:#fff;padding:14px 26px;border-radius:8px}@keyframes suz{to{transform:translateX(90px)}}"
+      }
+     ]
     },
     {
      "heading": "Hayotdan misollar",
@@ -5424,7 +6976,14 @@
      "callout": {
       "kind": "tip",
       "text": "Avval Performance panelida o'lchang; will-change ni hamma narsaga yozmang."
-     }
+     },
+     "demos": [
+      {
+       "say": "Performance panelidagi ko'rinish: chapda kadrlar bir tekis, o'ngda qizil baland ustunlar 16 ms dan oshgan kadrlar.",
+       "html": "<div class=\"g\"><i style=\"height:30px\"></i><i style=\"height:36px\"></i><i style=\"height:27px\"></i><i style=\"height:33px\"></i><i style=\"height:30px\"></i><i style=\"height:36px\"></i><i style=\"height:30px\"></i></div><div class=\"g\"><i class=\"\" style=\"height:33px\"></i><i class=\"q\" style=\"height:84px\"></i><i class=\"\" style=\"height:36px\"></i><i class=\"q\" style=\"height:75px\"></i><i class=\"q\" style=\"height:90px\"></i><i class=\"\" style=\"height:33px\"></i><i class=\"q\" style=\"height:81px\"></i></div>",
+       "base": "body{display:flex;gap:20px}.g{flex:1;height:96px;display:flex;align-items:flex-end;gap:4px;background:linear-gradient(crimson,crimson) 0 48px/100% 1px no-repeat,#fff;border-bottom:2px solid #1d2b33}i{flex:1;background:#4caf7a}.q{background:crimson}"
+      }
+     ]
     },
     {
      "heading": "Ko'p uchraydigan xatolar",
@@ -5443,6 +7002,50 @@
        "Muhim ma'lumotni faqat animatsiya bilan berish.",
        "Matn yoki belgi ham qo'shish.",
        "Animatsiya o'chirilgan bo'lishi mumkin."
+      ]
+     ],
+     "mistakeDemos": [
+      [
+       {
+        "say": "width: matn har kadrda surilyapti.",
+        "html": "<div class=\"k\"><i></i>matn</div>",
+        "css": "@keyframes a { to { width: 160px; } }",
+        "base": ".k{display:flex;gap:6px}i{width:40px;height:24px;background:crimson;animation:a 1s infinite alternate}"
+       },
+       {
+        "say": "scaleX: matn joyida.",
+        "html": "<div class=\"k\"><i></i>matn</div>",
+        "css": "@keyframes a { to { transform: scaleX(4); } }",
+        "base": ".k{display:flex;gap:6px}i{width:40px;height:24px;background:#0f5257;opacity:.7;transform-origin:left;animation:a 1s infinite alternate}"
+       }
+      ],
+      [
+       {
+        "say": "Har quti alohida qatlam (qizil chegara): 12 ta qatlam xotira oldi.",
+        "html": "<div class=\"g\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>",
+        "css": "* { will-change: transform; }",
+        "base": ".g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}i{height:26px;background:#ffe9d0;outline:2px solid crimson}"
+       },
+       {
+        "say": "Faqat harakatlanadigan bittasi.",
+        "html": "<div class=\"g\"><i></i><i></i><i></i><i></i><i class=\"h\"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>",
+        "css": ".harakat { will-change: transform; }",
+        "base": ".g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}i{height:26px;background:#ffe9d0}.h{outline:2px solid crimson;animation:t .8s infinite alternate}@keyframes t{to{transform:translateY(-5px)}}"
+       }
+      ],
+      [
+       {
+        "say": "Animatsiya o'chirilgan: foydalanuvchi oddiy maydonni ko'radi, xatoni bilmaydi.",
+        "html": "<input value=\"ali@pochta\">",
+        "css": "/* faqat silkinish bor edi */",
+        "base": "input{font:inherit;padding:8px}"
+       },
+       {
+        "say": "Belgi va matn har doim ko'rinadi.",
+        "html": "<input value=\"ali@pochta\"><p>✗ Email to'liq emas</p>",
+        "css": "input { border: 2px solid crimson; }\np     { color: crimson; }",
+        "base": "input{font:inherit;padding:8px}"
+       }
       ]
      ]
     }
@@ -5923,26 +7526,60 @@
    "sections": [
     {
      "heading": "Bu nima?",
-     "text": "CSS global: bitta .title butun loyihaga ta'sir qiladi. Arxitektura uch muammoni yechadi: nomlar to'qnashmasin, specificity o'sib ketmasin va uslubni qo'rqmasdan o'chirib bo'lsin. Turli yondashuvlar buni turlicha beradi."
+     "text": "CSS global: bitta .title butun loyihaga ta'sir qiladi. Arxitektura uch muammoni yechadi: nomlar to'qnashmasin, specificity o'sib ketmasin va uslubni qo'rqmasdan o'chirib bo'lsin. Turli yondashuvlar buni turlicha beradi.",
+     "demos": [
+      {
+       "say": "Menyu uchun yozilgan .title kartadagi sarlavhani ham o'zgartirib yubordi.",
+       "html": "<div class=\"menu\"><p class=\"title\">Menyu</p></div><div class=\"card\"><p class=\"title\">Karta: men nega qizilman?</p></div>",
+       "css": "/* menu.css */\n.title { color: crimson; font-size: 22px; }",
+       "base": ".card{background:#ffe9d0;padding:12px;border-radius:8px}.menu{padding:8px 12px;background:#dfe8e8;margin-bottom:6px}"
+      }
+     ]
     },
     {
      "heading": "Asosiy ta'riflar",
      "defs": [
       {
        "term": "BEM (Block, Element, Modifier)",
-       "text": "card, card__title, card--featured."
+       "text": "card, card__title, card--featured.",
+       "demo": {
+        "say": "Blok, uning qismi va varianti.",
+        "html": "<div class=\"card\">\n  <p class=\"card__title\">Oddiy</p>\n</div>\n<div class=\"card card--featured\">\n  <p class=\"card__title\">Tavsiya</p>\n</div>",
+        "css": ".card__title    { font-weight: 700; }\n.card--featured { background: #ffd166; }",
+        "src": true,
+        "base": ".card{background:#ffe9d0;padding:10px;border-radius:8px;margin-bottom:6px}"
+       }
       },
       {
        "term": "CSS Modules",
-       "text": "Build paytida class nomlarini noyob qiladi."
+       "text": "Build paytida class nomlarini noyob qiladi.",
+       "demo": {
+        "say": "Ikki faylda bir xil .title, build har xil nom berdi.",
+        "html": "<p class=\"Card_title__a1b2\">Card</p>\n<p class=\"Menu_title__c3d4\">Menu</p>",
+        "css": ".Card_title__a1b2 { color: #0f5257; }\n.Menu_title__c3d4 { color: crimson; }",
+        "src": true,
+        "base": "p{font-weight:700}"
+       }
       },
       {
        "term": "Utility-first",
-       "text": "Kichik tayyor klasslarni birlashtirish (Tailwind)."
+       "text": "Kichik tayyor klasslarni birlashtirish (Tailwind).",
+       "demo": {
+        "say": "Yangi CSS yozilmadi, class larning o'zi yetdi.",
+        "html": "<div class=\"flex gap-3 p-4 rounded-xl bg-teal\">\n  <span class=\"px-3 bg-amber\">1</span>\n  <span class=\"px-3 bg-amber\">2</span>\n</div>",
+        "css": ".flex { display: flex; }   .gap-3 { gap: 12px; }\n.p-4  { padding: 16px; }   .px-3  { padding: 0 12px; }\n.rounded-xl { border-radius: 12px; }\n.bg-teal { background: #0f5257; }  .bg-amber { background: #ffd166; }",
+        "src": true
+       }
       },
       {
        "term": "CSS-in-JS",
-       "text": "Uslubni JavaScript ichida yozish."
+       "text": "Uslubni JavaScript ichida yozish.",
+       "demo": {
+        "say": "Komponent primary qiymatiga qarab har xil uslub oldi: natijada shu ikki tugma chiqadi.",
+        "html": "<button class=\"a\">primary: true</button> <button class=\"c\">primary: false</button>",
+        "css": "const Btn = styled.button`\n  background: ${p => p.primary ? '#0f5257' : '#dfe8e8'};\n`;",
+        "base": "button{border:0;border-radius:8px;padding:10px 16px}.a{background:#0f5257;color:#fff}.c{background:#dfe8e8}"
+       }
       }
      ]
     },
@@ -5951,15 +7588,32 @@
      "defs": [
       {
        "term": "Oddiy ko'p sahifali saytda",
-       "text": "BEM — vosita shart emas."
+       "text": "BEM — vosita shart emas.",
+       "demo": {
+        "say": "Oddiy HTML va CSS, build yo'q.",
+        "html": "<nav class=\"menu\"><a class=\"menu__link menu__link--active\">Bosh</a><a class=\"menu__link\">Kurs</a></nav>",
+        "css": ".menu               { display: flex; gap: 14px; }\n.menu__link         { color: #0f5257; }\n.menu__link--active { border-bottom: 3px solid crimson; }"
+       }
       },
       {
        "term": "React komponentlarida",
-       "text": "CSS Modules yoki Tailwind."
+       "text": "CSS Modules yoki Tailwind.",
+       "demo": {
+        "say": "Har komponent o'z fayli bilan: ikkalasida ham .root bor, aralashmaydi.",
+        "html": "<div class=\"Card_root__k1\">Card .root</div><div class=\"Alert_root__z9\">Alert .root</div>",
+        "css": ".Card_root__k1  { background: #ffe9d0; }\n.Alert_root__z9 { background: #ffd6d6; }",
+        "base": "div{padding:10px;margin-bottom:6px;border-radius:8px}"
+       }
       },
       {
        "term": "Dinamik qiymatda",
-       "text": "Custom property orqali uzatish."
+       "text": "Custom property orqali uzatish.",
+       "demo": {
+        "say": "Bitta class, uch xil qiymat: 25, 60 va 90%.",
+        "html": "<div class=\"p\" style=\"--foiz:25%\"></div><div class=\"p\" style=\"--foiz:60%\"></div><div class=\"p\" style=\"--foiz:90%\"></div>",
+        "css": "<div class=\"p\" style=\"--foiz: 60%\">\n\n.p::before { width: var(--foiz); }",
+        "base": ".p{background:#dfe8e8;height:16px;border-radius:8px;overflow:hidden;margin-bottom:6px}.p::before{content:\"\";display:block;height:100%;width:var(--foiz);background:#0f5257}"
+       }
       }
      ]
     },
@@ -5968,14 +7622,30 @@
      "code": {
       "lang": "css",
       "text": ".card { }\n.card__title { }\n.card--featured { }"
-     }
+     },
+     "demos": [
+      {
+       "say": "Uch class, uchalasi ham bir xil kuchda (0,1,0).",
+       "html": "<div class=\"card\"><p class=\"card__title\">Oddiy karta</p></div><div class=\"card card--featured\"><p class=\"card__title\">Ajratilgan karta</p></div>",
+       "css": ".card           { background: #ffe9d0; }\n.card__title    { font-weight: 700; }\n.card--featured { outline: 3px solid gold; }",
+       "base": ".card{padding:12px;border-radius:8px;margin-bottom:8px}"
+      }
+     ]
     },
     {
      "heading": "CSS Modules",
      "code": {
       "lang": "jsx",
       "text": "import styles from './Button.module.css';\n\n<button className={`${styles.button} ${primary ? styles.primary : ''}`}>OK</button>"
-     }
+     },
+     "demos": [
+      {
+       "say": "primary berilmagan va berilgan holat. Pastda brauzerdagi haqiqiy class nomlari.",
+       "html": "<button class=\"Button_button__x1\">OK</button> <button class=\"Button_button__x1 Button_primary__y2\">OK</button><p class=\"izoh\">Button_button__x1 &nbsp;|&nbsp; Button_button__x1 Button_primary__y2</p>",
+       "css": ".button  { padding: 10px 20px; border-radius: 8px; }\n.primary { background: #0f5257; color: white; }",
+       "base": "button{border:0}.Button_button__x1{padding:10px 20px;border-radius:8px;background:#dfe8e8}.Button_primary__y2{background:#0f5257;color:#fff}p{padding-top:6px}"
+      }
+     ]
     },
     {
      "heading": "Taqqoslash",
@@ -6006,6 +7676,28 @@
         "dinamik uslub",
         "ishlash vaqtidagi narx"
        ]
+      ],
+      "demos": [
+       {
+        "say": "class=\"btn btn--main\"",
+        "html": "<button>Saqlash</button>",
+        "base": "button{border:0;border-radius:8px;padding:8px 16px;background:#0f5257;color:#fff}"
+       },
+       {
+        "say": "class=\"Btn_main__q7\"",
+        "html": "<button>Saqlash</button>",
+        "base": "button{border:0;border-radius:8px;padding:8px 16px;background:#0f5257;color:#fff}"
+       },
+       {
+        "say": "class=\"px-4 py-2 rounded-lg bg-teal-900 text-white\"",
+        "html": "<button>Saqlash</button>",
+        "base": "button{border:0;border-radius:8px;padding:8px 16px;background:#0f5257;color:#fff}"
+       },
+       {
+        "say": "<Btn primary>",
+        "html": "<button>Saqlash</button>",
+        "base": "button{border:0;border-radius:8px;padding:8px 16px;background:#0f5257;color:#fff}"
+       }
       ]
      }
     },
@@ -6014,7 +7706,15 @@
      "callout": {
       "kind": "warn",
       "text": "Class nomi kodda to'liq yozilgan bo'lishi kerak: `bg-${color}-500` ko'rinishida yig'ilgan nom build ga kirmaydi."
-     }
+     },
+     "demos": [
+      {
+       "say": "Yig'ilgan nom CSS ga kirmadi: tugma rangsiz. To'liq yozilgani ishladi.",
+       "html": "<button class=\"bg-red-500x\">`bg-${rang}-500`</button> <button class=\"bg-red-500\">bg-red-500</button>",
+       "css": "/* build faqat to'liq topilgan nomni qo'shdi */\n.bg-red-500 { background: #ef4444; color: white; }",
+       "base": "button{border:0;padding:10px 14px;border-radius:8px;background:transparent;outline:1px dashed #9fb0b5}"
+      }
+     ]
     },
     {
      "heading": "Hayotdan misollar",
@@ -6036,7 +7736,15 @@
      "callout": {
       "kind": "tip",
       "text": "\"Eng yaxshisi\" yo'q: jamoa, loyiha va mavjud kodga qarab tanlang va bittasiga izchil rioya qiling."
-     }
+     },
+     "demos": [
+      {
+       "say": "Uch xil yondashuv, bir xil natija. Muhimi: bitta loyihada bittasi.",
+       "html": "<button>BEM</button> <button>Modules</button> <button>Tailwind</button>",
+       "css": ".btn {}                      /* BEM */\nstyles.btn                   /* CSS Modules */\nclass=\"px-4 py-2 rounded-lg\" /* Tailwind */",
+       "base": "button{border:0;border-radius:8px;padding:8px 16px;background:#0f5257;color:#fff}"
+      }
+     ]
     },
     {
      "heading": "Ko'p uchraydigan xatolar",
@@ -6055,6 +7763,50 @@
        "Har dinamik qiymatga yangi class.",
        "style orqali custom property.",
        "Cheksiz variantlar kerak bo'lib qoladi."
+      ]
+     ],
+     "mistakeDemos": [
+      [
+       {
+        "say": "HTML da .header olib tashlandi: sarlavha bezaksiz qoldi.",
+        "html": "<div class=\"card\"><p class=\"title\">Sarlavha</p></div>",
+        "css": ".card .header .title { color: crimson; font-size: 22px; }",
+        "base": ".card{background:#ffe9d0;padding:12px;border-radius:8px}"
+       },
+       {
+        "say": "Tuzilish o'zgarsa ham ishlaydi.",
+        "html": "<div class=\"card\"><p class=\"card__title\">Sarlavha</p></div>",
+        "css": ".card__title { color: crimson; font-size: 22px; }",
+        "base": ".card{background:#ffe9d0;padding:12px;border-radius:8px}"
+       }
+      ],
+      [
+       {
+        "say": "Rang chiqmadi.",
+        "html": "<span class=\"t\">text-${c}-600</span>",
+        "css": "className={`text-${c}-600`}",
+        "base": ".t{font-weight:700;color:#77868d}"
+       },
+       {
+        "say": "To'liq nomlar xaritasi: ikkalasi ham topildi.",
+        "html": "<span class=\"q\">Xato</span> &nbsp; <span class=\"y\">Tayyor</span>",
+        "css": "const rang = {\n  xato:   'text-red-600',\n  tayyor: 'text-green-600',\n};",
+        "base": "span{font-weight:700}.q{color:#dc2626}.y{color:#16a34a}"
+       }
+      ],
+      [
+       {
+        "say": "33% uchun class yo'q ekan: chiziq bo'sh qoldi.",
+        "html": "<div class=\"p w-33\"></div>",
+        "css": ".w-25 { width: 25%; }\n.w-50 { width: 50%; }\n/* 33? 34? 35? ... */",
+        "base": "body{padding:18px 12px}.p{height:16px;border-radius:8px;background:#dfe8e8}"
+       },
+       {
+        "say": "Istalgan son bitta qoida bilan.",
+        "html": "<div class=\"p\" style=\"--w:33%\"></div>",
+        "css": "<div class=\"p\" style=\"--w: 33%\">\n\n.p::before { width: var(--w); }",
+        "base": "body{padding:18px 12px}.p{height:16px;border-radius:8px;background:#dfe8e8;overflow:hidden}.p::before{content:\"\";display:block;height:100%;width:var(--w);background:#0f5257}"
+       }
       ]
      ]
     }
@@ -6542,26 +8294,54 @@
    "sections": [
     {
      "heading": "Bu nima?",
-     "text": "Brauzer CSS ni olmaguncha sahifani chizmaydi, shuning uchun uning hajmi va so'rovlar zanjiri birinchi ko'rinishga to'g'ridan-to'g'ri ta'sir qiladi. Critical CSS — birinchi ekran uchun kerakli kichik uslubni oldin yetkazish."
+     "text": "Brauzer CSS ni olmaguncha sahifani chizmaydi, shuning uchun uning hajmi va so'rovlar zanjiri birinchi ko'rinishga to'g'ridan-to'g'ri ta'sir qiladi. Critical CSS — birinchi ekran uchun kerakli kichik uslubni oldin yetkazish.",
+     "demos": [
+      {
+       "say": "Yuqorida katta CSS: sahifa kech chizildi. Pastda kerakli qismi oldin keldi: yashil chiziq ancha chapda.",
+       "html": "<div class=\"wf\"><p><span>HTML</span><b><i class=\"\" style=\"margin-left:0%;width:15%\"></i></b></p><p><span>style.css</span><b><i class=\"q\" style=\"margin-left:15%;width:65%\"></i></b></p><u style=\"left:calc(74px + (100% - 74px) * 0.8)\"><em>chizildi</em></u></div><br><div class=\"wf\"><p><span>critical</span><b><i class=\"\" style=\"margin-left:0%;width:20%\"></i></b></p><p><span>qolgani</span><b><i class=\"k\" style=\"margin-left:20%;width:60%\"></i></b></p><u style=\"left:calc(74px + (100% - 74px) * 0.22)\"><em>chizildi</em></u></div>",
+       "base": ".wf{position:relative;padding-bottom:20px;font-size:12px}.wf p{display:flex;align-items:center;margin-bottom:4px}.wf span{width:74px;flex:none;white-space:nowrap;overflow:hidden}.wf b{flex:1;background:#e3ebec;height:16px}.wf i{display:block;height:100%;background:#0f5257}.wf .q{background:crimson}.wf .s{background:#e0a100}.wf .k{background:#a9b8bc}.wf u{position:absolute;top:0;bottom:0;border-left:2px dashed green;text-decoration:none}.wf em{position:absolute;bottom:0;right:4px;color:green;font-style:normal;font-weight:700}"
+      }
+     ]
     },
     {
      "heading": "Asosiy ta'riflar",
      "defs": [
       {
        "term": "Render-blocking (chizishni to'suvchi)",
-       "text": "Yuklanmaguncha sahifa chizilmaydigan resurs."
+       "text": "Yuklanmaguncha sahifa chizilmaydigan resurs.",
+       "demo": {
+        "say": "CSS yuklanguncha (qizil) ekran oq turadi, rasm esa chizishni to'smaydi.",
+        "html": "<div class=\"wf\"><p><span>HTML</span><b><i class=\"\" style=\"margin-left:0%;width:15%\"></i></b></p><p><span>style.css</span><b><i class=\"q\" style=\"margin-left:15%;width:40%\"></i></b></p><p><span>rasm.jpg</span><b><i class=\"k\" style=\"margin-left:18%;width:78%\"></i></b></p><u style=\"left:calc(74px + (100% - 74px) * 0.55)\"><em>chizildi</em></u></div>",
+        "base": ".wf{position:relative;padding-bottom:20px;font-size:12px}.wf p{display:flex;align-items:center;margin-bottom:4px}.wf span{width:74px;flex:none;white-space:nowrap;overflow:hidden}.wf b{flex:1;background:#e3ebec;height:16px}.wf i{display:block;height:100%;background:#0f5257}.wf .q{background:crimson}.wf .s{background:#e0a100}.wf .k{background:#a9b8bc}.wf u{position:absolute;top:0;bottom:0;border-left:2px dashed green;text-decoration:none}.wf em{position:absolute;bottom:0;right:4px;color:green;font-style:normal;font-weight:700}"
+       }
       },
       {
        "term": "Critical CSS",
-       "text": "Birinchi ekran uchun kerakli, <head> ga inline qilingan uslub."
+       "text": "Birinchi ekran uchun kerakli, <head> ga inline qilingan uslub.",
+       "demo": {
+        "say": "<head> ichidagi kichik uslub bilan yuqori qism darrov chizildi; pastki qism uslubi keyin keladi.",
+        "html": "<div class=\"kol\"><small class=\"izoh\">1-lahza</small><div class=\"pg\"><b>Sarlavha</b><small>uslubsiz matn</small></div></div><div class=\"kol\"><small class=\"izoh\">keyin</small><div class=\"pg\"><b>Sarlavha</b><div></div><div></div><div style=\"width:60%\"></div></div></div>",
+        "css": "<head>\n  <style>/* critical */\n    header { background: #0f5257; color: white; }\n  </style>\n</head>",
+        "base": ".pg{flex:1;height:120px;border:2px solid #1d2b33;border-radius:8px;overflow:hidden;background:#fff;padding:8px;box-sizing:border-box;font-size:12px}.pg b{display:block;background:#0f5257;color:#fff;padding:5px;margin-bottom:6px}.pg div{height:9px;background:#c5d0d3;margin-bottom:5px}body{display:flex;gap:14px}small{display:block}.kol{flex:1}"
+       }
       },
       {
        "term": "FCP / LCP",
-       "text": "Birinchi va eng katta kontent chizilgan vaqt."
+       "text": "Birinchi va eng katta kontent chizilgan vaqt.",
+       "demo": {
+        "say": "Uch lahza: oq ekran, birinchi kontent (FCP), eng katta kontent (LCP).",
+        "html": "<div class=\"kol\"><small class=\"izoh\">0.2 s</small><div class=\"pg\"></div></div><div class=\"kol\"><small class=\"izoh\">FCP 0.9 s</small><div class=\"pg\"><b>Sarlavha</b></div></div><div class=\"kol\"><small class=\"izoh\">LCP 1.8 s</small><div class=\"pg\"><b>Sarlavha</b><span class=\"rasm\" style=\"height:56px\"></span></div></div>",
+        "base": ".pg{flex:1;height:120px;border:2px solid #1d2b33;border-radius:8px;overflow:hidden;background:#fff;padding:8px;box-sizing:border-box;font-size:12px}.pg b{display:block;background:#0f5257;color:#fff;padding:5px;margin-bottom:6px}.pg div{height:9px;background:#c5d0d3;margin-bottom:5px}body{display:flex;gap:14px}small{display:block}.kol{flex:1}"
+       }
       },
       {
        "term": "font-display",
-       "text": "Shrift yuklanayotganda matn qanday ko'rinishi."
+       "text": "Shrift yuklanayotganda matn qanday ko'rinishi.",
+       "demo": {
+        "say": "Takrorlanadi: chapda (block) avval bo'sh, o'ngda (swap) avval zaxira shrift.",
+        "html": "<div class=\"kol\"><small class=\"izoh\">block</small><p class=\"fb\">Qadam</p></div><div class=\"kol\"><small class=\"izoh\">swap</small><p class=\"fs\">Qadam</p></div>",
+        "base": "body{display:flex;gap:16px}.kol{flex:1}p{font-size:24px}@keyframes fb{0%,49%{color:transparent}50%,100%{color:inherit}}@keyframes fs{0%,49%{font-family:\"Times New Roman\",serif}50%,100%{font-family:Verdana,sans-serif}}.fb{font-family:Verdana,sans-serif;animation:fb 4s step-end infinite}.fs{animation:fs 4s step-end infinite}"
+       }
       }
      ]
     },
@@ -6570,15 +8350,31 @@
      "defs": [
       {
        "term": "Sahifa uzoq oq tursa",
-       "text": "CSS hajmi va zanjirini tekshirasiz."
+       "text": "CSS hajmi va zanjirini tekshirasiz.",
+       "demo": {
+        "say": "Takrorlanadi: chapda sahifa uzoq oq turdi, o'ngda darrov chiqdi.",
+        "html": "<div class=\"kol\"><small class=\"izoh\">400 KB CSS</small><div class=\"sek\"><div class=\"pg\"><b>Sarlavha</b><div></div><div></div><div style=\"width:60%\"></div></div></div></div><div class=\"kol\"><small class=\"izoh\">15 KB CSS</small><div class=\"tez\"><div class=\"pg\"><b>Sarlavha</b><div></div><div></div><div style=\"width:60%\"></div></div></div></div>",
+        "base": ".pg{flex:1;height:120px;border:2px solid #1d2b33;border-radius:8px;overflow:hidden;background:#fff;padding:8px;box-sizing:border-box;font-size:12px}.pg b{display:block;background:#0f5257;color:#fff;padding:5px;margin-bottom:6px}.pg div{height:9px;background:#c5d0d3;margin-bottom:5px}body{display:flex;gap:14px}small{display:block}.kol{flex:1}@keyframes sek{0%,70%{opacity:0}72%,100%{opacity:1}}.sek>*{animation:sek 5s linear infinite}@keyframes tez{0%,15%{opacity:0}17%,100%{opacity:1}}.tez>*{animation:tez 5s linear infinite}.sek .pg,.tez .pg{animation:none}.sek .pg>*{animation:sek 5s linear infinite}.tez .pg>*{animation:tez 5s linear infinite}"
+       }
       },
       {
        "term": "Katta framework ulanganda",
-       "text": "Coverage bilan ishlatilmaganini topasiz."
+       "text": "Coverage bilan ishlatilmaganini topasiz.",
+       "demo": {
+        "say": "Coverage paneli: qizil qism hech ishlatilmagan.",
+        "html": "<div class=\"c\"><p>framework.css <b>92% ortiqcha</b></p><div><i style=\"width:8%\"></i></div><p>app.css <b>20% ortiqcha</b></p><div><i style=\"width:80%\"></i></div></div>",
+        "base": ".c{font-size:13px}.c b{float:right}.c div{height:16px;background:crimson;margin-bottom:8px}.c i{display:block;height:100%;background:#4caf7a}"
+       }
       },
       {
        "term": "Matn ko'rinmay tursa",
-       "text": "font-display: swap."
+       "text": "font-display: swap.",
+       "demo": {
+        "say": "Matn boshidanoq o'qiladi, shrift keyin almashadi (takrorlanadi).",
+        "html": "<p>Matn darrov ko'rinadi</p>",
+        "css": "@font-face {\n  font-family: \"Brend\";\n  src: url(brend.woff2);\n  font-display: swap;\n}",
+        "base": "p{font-size:20px;animation:fs 4s step-end infinite}@keyframes fs{0%,49%{font-family:\"Times New Roman\",serif}50%,100%{font-family:Verdana,sans-serif}}"
+       }
       }
      ]
     },
@@ -6587,7 +8383,14 @@
      "code": {
       "lang": "html",
       "text": "<!-- ❌ a.css ichida @import \"b.css\"; — ketma-ket yuklanadi -->\n<!-- ✅ parallel -->\n<link rel=\"stylesheet\" href=\"a.css\">\n<link rel=\"stylesheet\" href=\"b.css\">"
-     }
+     },
+     "demos": [
+      {
+       "say": "Yuqorida @import: b.css faqat a.css kelgach so'raldi. Pastda ikki link: birga yuklandi, sahifa ertaroq chizildi.",
+       "html": "<p class=\"izoh\">@import</p><div class=\"wf\"><p><span>a.css</span><b><i class=\"q\" style=\"margin-left:0%;width:35%\"></i></b></p><p><span>b.css</span><b><i class=\"q\" style=\"margin-left:35%;width:35%\"></i></b></p><u style=\"left:calc(74px + (100% - 74px) * 0.7)\"><em>chizildi</em></u></div><p class=\"izoh\">link + link</p><div class=\"wf\"><p><span>a.css</span><b><i class=\"\" style=\"margin-left:0%;width:35%\"></i></b></p><p><span>b.css</span><b><i class=\"\" style=\"margin-left:0%;width:35%\"></i></b></p><u style=\"left:calc(74px + (100% - 74px) * 0.35)\"><em>chizildi</em></u></div>",
+       "base": ".wf{position:relative;padding-bottom:20px;font-size:12px}.wf p{display:flex;align-items:center;margin-bottom:4px}.wf span{width:74px;flex:none;white-space:nowrap;overflow:hidden}.wf b{flex:1;background:#e3ebec;height:16px}.wf i{display:block;height:100%;background:#0f5257}.wf .q{background:crimson}.wf .s{background:#e0a100}.wf .k{background:#a9b8bc}.wf u{position:absolute;top:0;bottom:0;border-left:2px dashed green;text-decoration:none}.wf em{position:absolute;bottom:0;right:4px;color:green;font-style:normal;font-weight:700}"
+      }
+     ]
     },
     {
      "heading": "Media bo'yicha ajratish",
@@ -6595,7 +8398,14 @@
       "lang": "html",
       "text": "<link rel=\"stylesheet\" href=\"print.css\" media=\"print\">\n<link rel=\"stylesheet\" href=\"wide.css\" media=\"(min-width: 1000px)\">"
      },
-     "text": "Mos kelmaydigan media li fayl chizishni to'smaydi (baribir yuklanadi)."
+     "text": "Mos kelmaydigan media li fayl chizishni to'smaydi (baribir yuklanadi).",
+     "demos": [
+      {
+       "say": "print.css ham yuklandi, lekin chizishni kutdirmadi (kulrang).",
+       "html": "<div class=\"wf\"><p><span>style.css</span><b><i class=\"q\" style=\"margin-left:0%;width:30%\"></i></b></p><p><span>print.css</span><b><i class=\"k\" style=\"margin-left:0%;width:75%\"></i></b></p><p><span>wide.css</span><b><i class=\"k\" style=\"margin-left:0%;width:60%\"></i></b></p><u style=\"left:calc(74px + (100% - 74px) * 0.3)\"><em>chizildi</em></u></div>",
+       "base": ".wf{position:relative;padding-bottom:20px;font-size:12px}.wf p{display:flex;align-items:center;margin-bottom:4px}.wf span{width:74px;flex:none;white-space:nowrap;overflow:hidden}.wf b{flex:1;background:#e3ebec;height:16px}.wf i{display:block;height:100%;background:#0f5257}.wf .q{background:crimson}.wf .s{background:#e0a100}.wf .k{background:#a9b8bc}.wf u{position:absolute;top:0;bottom:0;border-left:2px dashed green;text-decoration:none}.wf em{position:absolute;bottom:0;right:4px;color:green;font-style:normal;font-weight:700}"
+      }
+     ]
     },
     {
      "heading": "Shrift",
@@ -6617,6 +8427,23 @@
         "block",
         "matn biroz ko'rinmaydi"
        ]
+      ],
+      "demos": [
+       {
+        "say": "Zaxira, keyin almashadi",
+        "html": "<p>Qadam</p>",
+        "base": "p{font-size:20px;animation:fs 4s step-end infinite}@keyframes fs{0%,49%{font-family:\"Times New Roman\",serif}50%,100%{font-family:Verdana,sans-serif}}"
+       },
+       {
+        "say": "Zaxirada qoldi",
+        "html": "<p>Qadam</p>",
+        "base": "p{font:20px \"Times New Roman\",serif}"
+       },
+       {
+        "say": "Bo'sh, keyin chiqadi",
+        "html": "<p>Qadam</p>",
+        "base": "p{font:20px Verdana,sans-serif;animation:fb 4s step-end infinite}@keyframes fb{0%,49%{color:transparent}50%,100%{color:inherit}}"
+       }
       ]
      }
     },
@@ -6630,7 +8457,24 @@
      "callout": {
       "kind": "tip",
       "text": "Avval o'lchang. Selektor tezligi kamdan-kam asosiy muammo."
-     }
+     },
+     "bulletDemos": [
+      {
+       "say": "Yashil: ishlatilgan, qizil: ishlatilmagan qoidalar.",
+       "html": "<div class=\"c\"><p class=\"y\">.btn { padding: 8px }</p><p class=\"q\">.carousel { … }</p><p class=\"q\">.tooltip { … }</p><p class=\"y\">.card { gap: 12px }</p></div>",
+       "base": ".c{font:13px/1.7 Consolas,monospace;background:#fff}p{padding-left:10px;border-left:6px solid #4caf7a}.q{border-color:crimson;background:#ffe3e3}"
+      },
+      {
+       "say": "Qizil qatorlar chizishni to'sadi: avval shularni qisqartiring.",
+       "html": "<div class=\"wf\"><p><span>app.css</span><b><i class=\"q\" style=\"margin-left:0%;width:45%\"></i></b></p><p><span>font.css</span><b><i class=\"q\" style=\"margin-left:0%;width:30%\"></i></b></p><p><span>rasm.jpg</span><b><i class=\"k\" style=\"margin-left:10%;width:80%\"></i></b></p><u style=\"left:calc(74px + (100% - 74px) * 0.45)\"><em>chizildi</em></u></div>",
+       "base": ".wf{position:relative;padding-bottom:20px;font-size:12px}.wf p{display:flex;align-items:center;margin-bottom:4px}.wf span{width:74px;flex:none;white-space:nowrap;overflow:hidden}.wf b{flex:1;background:#e3ebec;height:16px}.wf i{display:block;height:100%;background:#0f5257}.wf .q{background:crimson}.wf .s{background:#e0a100}.wf .k{background:#a9b8bc}.wf u{position:absolute;top:0;bottom:0;border-left:2px dashed green;text-decoration:none}.wf em{position:absolute;bottom:0;right:4px;color:green;font-style:normal;font-weight:700}"
+      },
+      {
+       "say": "Lighthouse: ball va aniq taklif.",
+       "html": "<div class=\"l\"><b>92</b><div><p>FCP <em>0.9 s</em></p><p>LCP <em>1.8 s</em></p><p>Ishlatilmagan CSS: <em class=\"s\">38 KB</em></p></div></div>",
+       "base": ".l{display:flex;gap:16px;align-items:center;font-size:14px}.l b{width:56px;height:56px;border-radius:50%;border:5px solid #16a34a;color:#16a34a;display:grid;place-items:center;font-size:20px;flex:none}em{font-style:normal;font-weight:700;color:#16a34a}.s{color:#c27803}"
+      }
+     ]
     },
     {
      "heading": "Hayotdan misollar",
@@ -6652,7 +8496,14 @@
      "callout": {
       "kind": "tip",
       "text": "Birinchi ekranga kerak bo'lmagan uslubni kechiktiring, kerakligini kichraytiring."
-     }
+     },
+     "demos": [
+      {
+       "say": "Birinchi ekran uslubi oldin (yashil chiziqqacha), qolganlari keyin.",
+       "html": "<div class=\"wf\"><p><span>critical</span><b><i class=\"\" style=\"margin-left:0%;width:12%\"></i></b></p><p><span>qolgan.css</span><b><i class=\"k\" style=\"margin-left:14%;width:40%\"></i></b></p><p><span>print.css</span><b><i class=\"k\" style=\"margin-left:14%;width:25%\"></i></b></p><u style=\"left:calc(74px + (100% - 74px) * 0.13)\"><em>chizildi</em></u></div>",
+       "base": ".wf{position:relative;padding-bottom:20px;font-size:12px}.wf p{display:flex;align-items:center;margin-bottom:4px}.wf span{width:74px;flex:none;white-space:nowrap;overflow:hidden}.wf b{flex:1;background:#e3ebec;height:16px}.wf i{display:block;height:100%;background:#0f5257}.wf .q{background:crimson}.wf .s{background:#e0a100}.wf .k{background:#a9b8bc}.wf u{position:absolute;top:0;bottom:0;border-left:2px dashed green;text-decoration:none}.wf em{position:absolute;bottom:0;right:4px;color:green;font-style:normal;font-weight:700}"
+      }
+     ]
     },
     {
      "heading": "Ko'p uchraydigan xatolar",
@@ -6671,6 +8522,44 @@
        "Ishlatilmagan kutubxonani to'liq ulash.",
        "Kerakli qismini olish.",
        "Ortiqcha bayt chizishni kechiktiradi."
+      ]
+     ],
+     "mistakeDemos": [
+      [
+       {
+        "say": "2-sahifada ham 300 KB qayta keldi: kesh yo'q.",
+        "html": "<div class=\"wf\"><p><span>1-sahifa</span><b><i class=\"q\" style=\"margin-left:0%;width:80%\"></i></b></p><p><span>2-sahifa</span><b><i class=\"q\" style=\"margin-left:0%;width:80%\"></i></b></p></div>",
+        "base": ".wf{position:relative;padding-bottom:20px;font-size:12px}.wf p{display:flex;align-items:center;margin-bottom:4px}.wf span{width:74px;flex:none;white-space:nowrap;overflow:hidden}.wf b{flex:1;background:#e3ebec;height:16px}.wf i{display:block;height:100%;background:#0f5257}.wf .q{background:crimson}.wf .s{background:#e0a100}.wf .k{background:#a9b8bc}.wf u{position:absolute;top:0;bottom:0;border-left:2px dashed green;text-decoration:none}.wf em{position:absolute;bottom:0;right:4px;color:green;font-style:normal;font-weight:700}"
+       },
+       {
+        "say": "Critical ichkarida, qolgani faylda: 2-sahifada keshdan olindi.",
+        "html": "<div class=\"wf\"><p><span>1-sahifa</span><b><i class=\"\" style=\"margin-left:0%;width:45%\"></i></b></p><p><span>2-sahifa</span><b><i class=\"\" style=\"margin-left:0%;width:12%\"></i></b></p></div>",
+        "base": ".wf{position:relative;padding-bottom:20px;font-size:12px}.wf p{display:flex;align-items:center;margin-bottom:4px}.wf span{width:74px;flex:none;white-space:nowrap;overflow:hidden}.wf b{flex:1;background:#e3ebec;height:16px}.wf i{display:block;height:100%;background:#0f5257}.wf .q{background:crimson}.wf .s{background:#e0a100}.wf .k{background:#a9b8bc}.wf u{position:absolute;top:0;bottom:0;border-left:2px dashed green;text-decoration:none}.wf em{position:absolute;bottom:0;right:4px;color:green;font-style:normal;font-weight:700}"
+       }
+      ],
+      [
+       {
+        "say": "Uch bosqichli zanjir.",
+        "html": "<div class=\"wf\"><p><span>a.css</span><b><i class=\"q\" style=\"margin-left:0%;width:25%\"></i></b></p><p><span>b.css</span><b><i class=\"q\" style=\"margin-left:25%;width:25%\"></i></b></p><p><span>c.css</span><b><i class=\"q\" style=\"margin-left:50%;width:25%\"></i></b></p><u style=\"left:calc(74px + (100% - 74px) * 0.75)\"><em>chizildi</em></u></div>",
+        "base": ".wf{position:relative;padding-bottom:20px;font-size:12px}.wf p{display:flex;align-items:center;margin-bottom:4px}.wf span{width:74px;flex:none;white-space:nowrap;overflow:hidden}.wf b{flex:1;background:#e3ebec;height:16px}.wf i{display:block;height:100%;background:#0f5257}.wf .q{background:crimson}.wf .s{background:#e0a100}.wf .k{background:#a9b8bc}.wf u{position:absolute;top:0;bottom:0;border-left:2px dashed green;text-decoration:none}.wf em{position:absolute;bottom:0;right:4px;color:green;font-style:normal;font-weight:700}"
+       },
+       {
+        "say": "Bitta birlashtirilgan fayl.",
+        "html": "<div class=\"wf\"><p><span>app.css</span><b><i class=\"\" style=\"margin-left:0%;width:32%\"></i></b></p><u style=\"left:calc(74px + (100% - 74px) * 0.32)\"><em>chizildi</em></u></div>",
+        "base": ".wf{position:relative;padding-bottom:20px;font-size:12px}.wf p{display:flex;align-items:center;margin-bottom:4px}.wf span{width:74px;flex:none;white-space:nowrap;overflow:hidden}.wf b{flex:1;background:#e3ebec;height:16px}.wf i{display:block;height:100%;background:#0f5257}.wf .q{background:crimson}.wf .s{background:#e0a100}.wf .k{background:#a9b8bc}.wf u{position:absolute;top:0;bottom:0;border-left:2px dashed green;text-decoration:none}.wf em{position:absolute;bottom:0;right:4px;color:green;font-style:normal;font-weight:700}"
+       }
+      ],
+      [
+       {
+        "say": "Bitta tugma uchun butun kutubxona.",
+        "html": "<div class=\"wf\"><p><span>lib.css</span><b><i class=\"q\" style=\"margin-left:0%;width:85%\"></i></b></p><u style=\"left:calc(74px + (100% - 74px) * 0.85)\"><em>chizildi</em></u></div>",
+        "base": ".wf{position:relative;padding-bottom:20px;font-size:12px}.wf p{display:flex;align-items:center;margin-bottom:4px}.wf span{width:74px;flex:none;white-space:nowrap;overflow:hidden}.wf b{flex:1;background:#e3ebec;height:16px}.wf i{display:block;height:100%;background:#0f5257}.wf .q{background:crimson}.wf .s{background:#e0a100}.wf .k{background:#a9b8bc}.wf u{position:absolute;top:0;bottom:0;border-left:2px dashed green;text-decoration:none}.wf em{position:absolute;bottom:0;right:4px;color:green;font-style:normal;font-weight:700}"
+       },
+       {
+        "say": "Faqat kerakli qismi.",
+        "html": "<div class=\"wf\"><p><span>btn.css</span><b><i class=\"\" style=\"margin-left:0%;width:12%\"></i></b></p><u style=\"left:calc(74px + (100% - 74px) * 0.12)\"><em>chizildi</em></u></div>",
+        "base": ".wf{position:relative;padding-bottom:20px;font-size:12px}.wf p{display:flex;align-items:center;margin-bottom:4px}.wf span{width:74px;flex:none;white-space:nowrap;overflow:hidden}.wf b{flex:1;background:#e3ebec;height:16px}.wf i{display:block;height:100%;background:#0f5257}.wf .q{background:crimson}.wf .s{background:#e0a100}.wf .k{background:#a9b8bc}.wf u{position:absolute;top:0;bottom:0;border-left:2px dashed green;text-decoration:none}.wf em{position:absolute;bottom:0;right:4px;color:green;font-style:normal;font-weight:700}"
+       }
       ]
      ]
     }

@@ -21,6 +21,7 @@ import { GameResult } from './StudyGames';
 import { ExerciseCard, Gauge, PracticeTests, Steps } from './Learn';
 import { PLAN, PLAN_GROUPS } from './devPlan';
 import { DevLabs } from './DevLabs';
+import { Demo, DemoResult, DemoView } from './CssDemo';
 
 /* ------------------------------------------------------------------ content shapes */
 
@@ -28,11 +29,15 @@ interface Section {
   heading?: string;
   text?: string;
   bullets?: string[];
-  table?: { head: string[]; rows: string[][] };
+  /** Live CSS results: one per bullet, table row or mistake (null: nothing to show); `demos` belong to the section itself. */
+  bulletDemos?: (Demo | null)[];
+  demos?: Demo[];
+  mistakeDemos?: [wrong: Demo | null, right: Demo | null][];
+  table?: { head: string[]; rows: string[][]; demos?: (Demo | null)[] };
   code?: { lang: string; text: string };
   flow?: string[];
   callout?: { kind: 'tip' | 'warn' | 'info'; text: string };
-  defs?: { term: string; text: string }[];
+  defs?: { term: string; text: string; demo?: Demo }[];
   life?: { icon: string; title: string; text: string }[];
   mistakes?: [wrong: string, right: string, note: string][];
 }
@@ -120,9 +125,15 @@ function SectionView({ s }: { s: Section }) {
       {s.text && <p className="dv-p">{s.text}</p>}
       {s.bullets && (
         <ul className="dv-list">
-          {s.bullets.map((b) => (
-            <li key={b}>{b}</li>
-          ))}
+          {s.bullets.map((b, i) => {
+            const demo = s.bulletDemos?.[i];
+            return (
+              <li key={b}>
+                {b}
+                {demo && <DemoView d={demo} />}
+              </li>
+            );
+          })}
         </ul>
       )}
       {s.flow && (
@@ -137,12 +148,13 @@ function SectionView({ s }: { s: Section }) {
       )}
       {s.table && (
         <div className="dv-table-wrap">
-          <table className="dv-table">
+          <table className={s.table.demos ? 'dv-table has-demo' : 'dv-table'}>
             <thead>
               <tr>
                 {s.table.head.map((h, i) => (
                   <th key={i}>{h}</th>
                 ))}
+                {s.table.demos && <th className="dv-td-demo">Natija</th>}
               </tr>
             </thead>
             <tbody>
@@ -153,6 +165,7 @@ function SectionView({ s }: { s: Section }) {
                       <Cell text={c} />
                     </td>
                   ))}
+                  {s.table!.demos && <td className="dv-td-demo">{s.table!.demos[i] && <DemoResult d={s.table!.demos[i]!} />}</td>}
                 </tr>
               ))}
             </tbody>
@@ -160,11 +173,12 @@ function SectionView({ s }: { s: Section }) {
         </div>
       )}
       {s.defs && (
-        <div className="dv-defs">
+        <div className={s.defs.some((d) => d.demo) ? 'dv-defs wide' : 'dv-defs'}>
           {s.defs.map((d) => (
             <div className="dv-def" key={d.term}>
               <b>{d.term}</b>
               <p>{d.text}</p>
+              {d.demo && <DemoView d={d.demo} />}
             </div>
           ))}
         </div>
@@ -183,15 +197,21 @@ function SectionView({ s }: { s: Section }) {
         </div>
       )}
       {s.code && <CodeBlock lang={s.code.lang} text={s.code.text} />}
+      {s.demos?.map((d, i) => <DemoView key={i} d={d} />)}
       {s.mistakes && (
         <div className="th-errs">
-          {s.mistakes.map(([wrong, right, note]) => (
-            <div key={wrong} className="th-err">
-              <div className="th-wrong">✗ {wrong}</div>
-              <div className="th-right">✓ {right}</div>
-              <small>{note}</small>
-            </div>
-          ))}
+          {s.mistakes.map(([wrong, right, note], i) => {
+            const [bad, good] = s.mistakeDemos?.[i] ?? [null, null];
+            return (
+              <div key={wrong} className="th-err">
+                <div className="th-wrong">✗ {wrong}</div>
+                {bad && <DemoView d={bad} />}
+                <div className="th-right">✓ {right}</div>
+                {good && <DemoView d={good} />}
+                <small>{note}</small>
+              </div>
+            );
+          })}
         </div>
       )}
       {s.callout && (
