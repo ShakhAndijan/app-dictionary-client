@@ -4,6 +4,7 @@ export type AuthStackParamList = {
 };
 
 export type MainTabParamList = {
+  Asosiy: undefined;
   Baholash: undefined;
   Kurs: undefined;
   Sozlar: undefined;

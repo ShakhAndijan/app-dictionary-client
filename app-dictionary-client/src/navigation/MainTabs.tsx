@@ -4,6 +4,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MainTabParamList } from './types';
+import HomeScreen from '../screens/home/HomeScreen';
 import QuizScreen from '../screens/quiz/QuizScreen';
 import WordsScreen from '../screens/words/WordsScreen';
 import ProfileNavigator from './ProfileNavigator';
@@ -25,6 +26,7 @@ import { DEFAULT_MODULES, DIRECTIONS } from '../config/directions';
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
 const TAB_ICONS: Record<keyof MainTabParamList, [keyof typeof Ionicons.glyphMap, keyof typeof Ionicons.glyphMap]> = {
+  Asosiy: ['home', 'home-outline'],
   Baholash: ['checkmark-done-circle', 'checkmark-done-circle-outline'],
   Kurs: ['school', 'school-outline'],
   Sozlar: ['book', 'book-outline'],
@@ -79,6 +81,7 @@ export default function MainTabs() {
         },
       })}
     >
+      <Tab.Screen name="Asosiy" component={HomeScreen} options={{ title: 'Asosiy' }} />
       {has('words') && <Tab.Screen name="Baholash" component={QuizScreen} options={{ title: 'Baholash' }} />}
       {has('course', 'ielts') && <Tab.Screen name="Kurs" component={LearnNavigator} options={{ title: "Ingliz tili" }} />}
       {has('words') && <Tab.Screen name="Sozlar" component={WordsScreen} options={{ title: "So'zlar" }} />}
