@@ -2,6 +2,7 @@ import React, { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   Easing,
+  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -176,23 +177,9 @@ export function Reveal({ index = 0, children, style }: { index?: number; childre
 }
 
 export function BrandPill() {
-  const ping = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    const a = Animated.loop(Animated.timing(ping, { toValue: 1, duration: 2200, easing: Easing.out(Easing.quad), useNativeDriver: true }));
-    a.start();
-    return () => a.stop();
-  }, [ping]);
   return (
     <View style={s.pill}>
-      <View style={s.dotWrap}>
-        <Animated.View
-          style={[
-            s.ping,
-            { opacity: ping.interpolate({ inputRange: [0, 1], outputRange: [0.7, 0] }), transform: [{ scale: ping.interpolate({ inputRange: [0, 1], outputRange: [1, 3] }) }] },
-          ]}
-        />
-        <View style={s.dot} />
-      </View>
+      <Image source={require('../../assets/mark.png')} style={s.mark} accessible={false} />
       <Text style={s.pillText}>Qadam</Text>
     </View>
   );
@@ -441,9 +428,7 @@ const s = StyleSheet.create({
     borderColor: 'rgba(255,255,255,0.12)',
     backgroundColor: 'rgba(255,255,255,0.05)',
   },
-  dotWrap: { width: 8, height: 8, alignItems: 'center', justifyContent: 'center' },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: AU.cyan },
-  ping: { position: 'absolute', width: 8, height: 8, borderRadius: 4, backgroundColor: AU.cyan },
+  mark: { width: 18, height: 18 },
   pillText: { color: AU.text, fontWeight: '700', fontSize: 14, letterSpacing: 0.3 },
 
   stage: {

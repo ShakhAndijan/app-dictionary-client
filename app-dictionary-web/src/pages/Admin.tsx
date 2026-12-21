@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { adminApi, AdminInsights, AdminOverview, AdminUser, errorMessage } from '../api';
 import { useAuth } from '../auth';
+import { Mark } from '../Mark';
 import { useTheme } from '../theme';
 import { Button, Confirm, Field, Modal, Spinner } from '../ui';
 import { ActivityChart, AREAS } from './Activity';
@@ -44,7 +45,7 @@ export function AdminLayout() {
       <div className="bg-aurora" aria-hidden="true" />
       <aside className="adm-side">
         <div className="adm-brand">
-          <span className="dock-mark" />
+          <Mark className="dock-mark" />
           <div>
             <div className="adm-brand-name">Qadam</div>
             <div className="adm-brand-tag">Admin</div>

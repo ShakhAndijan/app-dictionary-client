@@ -3,6 +3,7 @@ import { Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-rou
 import { Achievement, Announcement, announcementsApi, progressApi } from './api';
 import { useAuth } from './auth';
 import { useTheme } from './theme';
+import { Mark } from './Mark';
 import { Spinner } from './ui';
 import Landing from './pages/Landing';
 import { AdminNotesPage } from './pages/AdminNotes';
@@ -133,7 +134,7 @@ function Layout() {
       <header className="dock-wrap">
         <div className="dock">
           <NavLink to="/" className="dock-brand" aria-label="Bosh sahifa">
-            <span className="dock-mark" />
+            <Mark className="dock-mark" />
             <span className="dock-name">Qadam</span>
           </NavLink>
           <nav className="dock-nav">

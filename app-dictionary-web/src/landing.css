@@ -66,6 +66,7 @@ html.lp-active, html.lp-active body, html.lp-active #root { height: auto; }
 
 /* nav */
 .lp-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px var(--lp-pad); background: linear-gradient(var(--lp-bg) 62%, rgba(10, 10, 12, 0)); }
+.lp-logo .qd-mark { --mark-step: #cdff3f; width: 0.78em; height: 0.78em; margin-right: 0.3em; vertical-align: -0.06em; }
 .lp-logo { font-family: var(--lp-serif); font-size: 30px; letter-spacing: -0.02em; }
 .lp-logo sup { font-size: 11px; margin-left: 2px; font-family: 'Inter Tight', sans-serif; }
 .lp-anchors { display: flex; gap: 28px; }

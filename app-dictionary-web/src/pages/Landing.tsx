@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+import { Mark } from '../Mark';
 import { speakEnglish } from '../util';
 import { LabRun, LabTest, runLab } from './devLab';
 import { PLAN, PLAN_GROUPS } from './devPlan';
@@ -512,7 +513,7 @@ export default function Landing() {
       </div>
 
       <header className="lp-nav">
-        <a href="#top" className="lp-logo">Qadam<sup>®</sup></a>
+        <a href="#top" className="lp-logo"><Mark />Qadam<sup>®</sup></a>
         <nav className="lp-anchors" aria-label="Sahifa bo'limlari">
           <a href="#lugat" className="lp-link">Lug'at</a>
           <a href="#ingliz" className="lp-link">Ingliz tili</a>

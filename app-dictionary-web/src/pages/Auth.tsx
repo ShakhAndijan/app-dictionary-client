@@ -2,6 +2,7 @@ import { FormEvent, InputHTMLAttributes, ReactNode, useEffect, useRef, useState 
 import { Link } from 'react-router-dom';
 import { errorMessage, errorStatus } from '../api';
 import { useAuth } from '../auth';
+import { Mark } from '../Mark';
 import '../auth.css';
 
 /* ------------------------------------------------------------- icons */
@@ -168,7 +169,7 @@ function AuthShell({ eyebrow, title, subtitle, children, footer }: { eyebrow: st
       <section className="au-story">
         <Lens />
         <Link to="/" className="au-mark">
-          Qadam<sup>®</sup>
+          <Mark />Qadam<sup>®</sup>
         </Link>
         <div className="au-copy">
           <h2 className="au-headline">
