@@ -1,36 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { WordSuggestion, wordsApi } from '../api';
 import { speakEnglish } from '../util';
-
-/** Splits a paragraph into words and the spaces and punctuation between them. */
-const tokens = (paragraph: string) => paragraph.split(/([A-Za-z]+(?:['’][A-Za-z]+)*)/).filter(Boolean);
-const isWord = (t: string) => /^[A-Za-z]/.test(t);
-
-/** Forms to try when the dictionary has no entry for the word as written (walked → walk, cities → city). */
-function baseForms(word: string): string[] {
-  const w = word.toLowerCase().replace(/['’]s$/, '');
-  const out = [w];
-  const add = (s: string) => s.length > 1 && !out.includes(s) && out.push(s);
-  if (w.endsWith('ies')) add(w.slice(0, -3) + 'y');
-  if (w.endsWith('es')) add(w.slice(0, -2));
-  if (w.endsWith('s')) add(w.slice(0, -1));
-  if (w.endsWith('ied')) add(w.slice(0, -3) + 'y');
-  if (w.endsWith('ed')) {
-    add(w.slice(0, -2));
-    add(w.slice(0, -1));
-    if (/(.)\1ed$/.test(w)) add(w.slice(0, -3));
-  }
-  if (w.endsWith('ing')) {
-    add(w.slice(0, -3));
-    add(w.slice(0, -3) + 'e');
-    if (/(.)\1ing$/.test(w)) add(w.slice(0, -4));
-  }
-  return out;
-}
+import { grow, isWord, knownKey, lookUpForms, markKnown, MAX_WORDS, rangeAt, rangeText, tokens, WordRange } from './phrases';
 
 async function lookUp(word: string): Promise<WordSuggestion | null> {
-  for (const form of baseForms(word)) {
+  for (const form of lookUpForms(word)) {
     try {
       const s = await wordsApi.suggest({ english: form });
       if (s && (s.uzbek || s.definition)) return { ...s, english: s.english || form };
@@ -44,13 +19,12 @@ async function lookUp(word: string): Promise<WordSuggestion | null> {
 /** The learner's own words (english → uzbek), shared by the reading pages and reloaded after a while. */
 let known: Promise<Map<string, string>> | null = null;
 let knownAt = 0;
-const knownKey = (english: string) => english.trim().toLowerCase().replace(/^to /, '');
 function loadKnown() {
   if (known && Date.now() - knownAt > 120_000) known = null;
   if (!known) knownAt = Date.now();
   known ??= wordsApi
     .list()
-    .then((list) => new Map(list.filter((w) => !/\s/.test(knownKey(w.english))).map((w) => [knownKey(w.english), w.uzbek])))
+    .then((list) => new Map(list.map((w) => [knownKey(w.english), w.uzbek])))
     .catch(() => {
       known = null;
       return new Map<string, string>();
@@ -71,16 +45,7 @@ function useKnownWords() {
     };
   }, []);
   const refresh = () => loadKnown().then((m) => setMap(new Map(m)));
-  /** The Uzbek meaning when the word, or its base form (walked → walk), is in the learner's dictionary. */
-  const find = (word: string) => {
-    if (!map.size) return null;
-    for (const f of baseForms(word)) {
-      const uz = map.get(f);
-      if (uz) return uz;
-    }
-    return null;
-  };
-  return { find, refresh };
+  return { map, refresh };
 }
 
 interface Tip {
@@ -109,23 +74,33 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 interface Picked {
-  word: string;
-  key: string;
+  range: WordRange;
   x: number;
   top: number;
   bottom: number;
 }
 
+/** Characters between the start of a paragraph and a point of the browser's selection. */
+function offsetIn(p: HTMLElement, node: Node, offset: number) {
+  const r = document.createRange();
+  r.selectNodeContents(p);
+  r.setEnd(node, offset);
+  return r.toString().length;
+}
+
 /**
- * Reading text whose words open a small menu on a double click or double tap:
- * translate the word (opens the translation window) or copy it.
+ * Reading text whose words open a small menu: translate (opens the translation window) or copy.
+ * A double click or double tap picks one word, which the menu can extend to its neighbours;
+ * with a mouse several words can be selected at once.
  */
 export function WordText({ text }: { text: string }) {
   const [picked, setPicked] = useState<Picked | null>(null);
-  const [translate, setTranslate] = useState<string | null>(null);
+  const [translate, setTranslate] = useState<{ text: string; range: WordRange } | null>(null);
   const [copied, setCopied] = useState(false);
   const last = useRef<{ key: string; at: number } | null>(null);
-  const { find, refresh } = useKnownWords();
+  const { map, refresh } = useKnownWords();
+  const paragraphs = useMemo(() => text.split(/\n\s*\n/).map(tokens), [text]);
+  const marks = useMemo(() => paragraphs.map((toks) => markKnown(toks, map)), [paragraphs, map]);
   const [tip, setTip] = useState<Tip | null>(null);
   const showTip = (el: HTMLElement, text: string, key: string) => {
     const r = el.getBoundingClientRect();
@@ -140,23 +115,54 @@ export function WordText({ text }: { text: string }) {
     return () => window.removeEventListener('scroll', hide, true);
   }, [tip]);
 
-  const tap = (e: React.MouseEvent<HTMLSpanElement>, word: string, key: string) => {
+  const open = (range: WordRange, r: DOMRect) => {
+    last.current = null;
+    setTip(null);
+    window.getSelection()?.removeAllRanges();
+    setCopied(false);
+    setPicked({ range, x: r.left + r.width / 2, top: r.top, bottom: r.bottom });
+  };
+
+  const tap = (e: React.MouseEvent<HTMLSpanElement>, p: number, j: number) => {
+    const key = `${p}-${j}`;
     const now = Date.now();
     const prev = last.current;
     last.current = { key, at: now };
     if (!prev || prev.key !== key || now - prev.at > 400) {
       // Touch screens have no hover: one tap on a dictionary word shows its meaning.
-      const uz = find(word);
-      if (uz) showTip(e.currentTarget, uz, key);
+      const mark = marks[p][j];
+      if (mark) showTip(e.currentTarget, mark.uz, key);
       return;
     }
-    last.current = null;
-    setTip(null);
-    const r = e.currentTarget.getBoundingClientRect();
-    window.getSelection()?.removeAllRanges();
-    setCopied(false);
-    setPicked({ word, key, x: r.left + r.width / 2, top: r.top, bottom: r.bottom });
+    open({ p, from: j, to: j }, e.currentTarget.getBoundingClientRect());
   };
+
+  // Words selected with the mouse open the same menu. A long passage stays an ordinary selection.
+  const selectWords = () => {
+    const pick = () => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+      const r = sel.getRangeAt(0);
+      const el = r.startContainer instanceof Element ? r.startContainer : r.startContainer.parentElement;
+      const p = el?.closest<HTMLElement>('[data-rw]');
+      if (!p || !p.contains(r.endContainer)) return;
+      const n = Number(p.dataset.rw);
+      const range = rangeAt(paragraphs[n], n, offsetIn(p, r.startContainer, r.startOffset), offsetIn(p, r.endContainer, r.endOffset));
+      if (range) open(range, r.getClientRects()[0] ?? r.getBoundingClientRect());
+    };
+    // The browser settles the selection just after the button is released.
+    window.addEventListener('mouseup', () => window.setTimeout(pick, 0), { once: true });
+  };
+
+  const pickedText = picked ? rangeText(paragraphs[picked.range.p], picked.range) : '';
+  const wider = (side: -1 | 1) => (picked ? grow(paragraphs[picked.range.p], picked.range, side) : null);
+  const widen = (side: -1 | 1) => {
+    const range = wider(side);
+    if (!picked || !range) return;
+    setCopied(false);
+    setPicked({ ...picked, range });
+  };
+  const active = picked?.range ?? translate?.range;
 
   // The menu belongs to the place it was opened at: scrolling or resizing closes it, so does Escape.
   useEffect(() => {
@@ -175,32 +181,34 @@ export function WordText({ text }: { text: string }) {
 
   const copy = async () => {
     if (!picked) return;
-    const ok = await copyText(picked.word);
+    const ok = await copyText(pickedText);
     setCopied(ok);
     if (ok) window.setTimeout(() => setPicked(null), 700);
   };
 
-  const above = picked ? picked.top > 70 : true;
+  const above = picked ? picked.top > 120 : true;
 
   return (
     <>
-      {text.split(/\n\s*\n/).map((p, i) => (
-        <p key={i}>
-          {tokens(p).map((t, j) => {
-            if (!isWord(t)) return t;
+      {paragraphs.map((toks, i) => (
+        <p key={i} data-rw={i} onMouseDown={selectWords}>
+          {toks.map((t, j) => {
+            const on = !!active && active.p === i && j >= active.from && j <= active.to;
+            const mark = marks[i][j];
+            const cls = `${mark ? ' known' : ''}${on ? ' on' : ''}`;
+            // The gaps inside a word group are painted too, so it reads as one piece.
+            if (!isWord(t)) return cls ? <span key={j} className={`rw-gap${cls}`}>{t}</span> : t;
             const key = `${i}-${j}`;
-            const on = picked?.key === key || (translate !== null && !picked && t.toLowerCase() === translate.toLowerCase());
-            const uz = find(t);
             return (
               <span
                 key={j}
-                className={`rw-word${uz ? ' known' : ''}${on ? ' on' : ''}`}
+                className={`rw-word${cls}`}
                 aria-describedby={tip?.key === key ? 'rw-tip' : undefined}
-                onMouseEnter={uz ? (e) => showTip(e.currentTarget, uz, key) : undefined}
-                onMouseLeave={uz ? () => setTip((v) => (v?.key === key ? null : v)) : undefined}
+                onMouseEnter={mark ? (e) => showTip(e.currentTarget, mark.uz, key) : undefined}
+                onMouseLeave={mark ? () => setTip((v) => (v?.key === key ? null : v)) : undefined}
                 // A double click would select the word; the menu replaces that.
                 onMouseDown={(e) => e.detail > 1 && e.preventDefault()}
-                onClick={(e) => tap(e, t, key)}
+                onClick={(e) => tap(e, i, j)}
               >
                 {t}
               </span>
@@ -226,17 +234,36 @@ export function WordText({ text }: { text: string }) {
             <div
               className={`rw-menu ${above ? 'up' : 'down'}`}
               role="menu"
-              aria-label={`«${picked.word}» so'zi`}
+              aria-label={`«${pickedText}»`}
               style={{
-                left: Math.min(Math.max(picked.x, 120), window.innerWidth - 120),
+                left: Math.min(Math.max(picked.x, 150), window.innerWidth - 150),
                 top: above ? picked.top - 10 : picked.bottom + 10,
               }}
             >
+              <div className="rw-pick">
+                <button role="menuitem" onClick={() => widen(-1)} disabled={!wider(-1)} aria-label="Chapdagi so'zni qo'shish" title="Chapdagi so'zni qo'shish">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 6l-6 6 6 6M13 12h8M17 8v8" />
+                  </svg>
+                </button>
+                <b lang="en" aria-live="polite">{pickedText}</b>
+                <button
+                  role="menuitem"
+                  onClick={() => widen(1)}
+                  disabled={!wider(1)}
+                  aria-label="O'ngdagi so'zni qo'shish"
+                  title={`O'ngdagi so'zni qo'shish (${MAX_WORDS} tagacha)`}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 6l6 6-6 6M11 12H3M7 8v8" />
+                  </svg>
+                </button>
+              </div>
               <button
                 role="menuitem"
                 autoFocus
                 onClick={() => {
-                  setTranslate(picked.word);
+                  setTranslate({ text: pickedText, range: picked.range });
                   setPicked(null);
                 }}
               >
@@ -257,7 +284,7 @@ export function WordText({ text }: { text: string }) {
           document.body,
         )}
 
-      <WordModal word={translate} onClose={() => setTranslate(null)} onSaved={refresh} />
+      <WordModal word={translate?.text ?? null} onClose={() => setTranslate(null)} onSaved={refresh} />
     </>
   );
 }
@@ -324,7 +351,7 @@ function WordModal({ word, onClose, onSaved }: { word: string | null; onClose: (
         {state === 'loading' ? (
           <div className="rw-wait" aria-live="polite">Tarjima qidirilmoqda…</div>
         ) : state === 'missing' ? (
-          <p className="rw-missing">Bu so'z uchun tarjima topilmadi.</p>
+          <p className="rw-missing">Tarjima topilmadi.</p>
         ) : (
           <div className="rw-info">
             {info?.uzbek && <b className="rw-uz">{info.uzbek}</b>}

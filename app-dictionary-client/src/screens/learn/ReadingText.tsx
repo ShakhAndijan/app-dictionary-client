@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, GestureResponderEvent, Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -9,9 +9,11 @@ import * as wordsApi from '../../api/wordsApi';
 import { WordSuggestion } from '../../api/wordsApi';
 import { speakEnglish } from '../../services/speech';
 import { SERIF } from './learnUi';
+import { grow, isWord, knownKey, lookUpForms, markKnown, rangeText, tokens, WordRange } from './phrases';
 
 const TEXT_SIZES = [15, 17, 19, 21];
 const SIZE_KEY = 'reading_size';
+const DOUBLE_TAP_MS = 320;
 
 /** The letter size the learner picked for texts, kept on the phone. */
 function useTextSize() {
@@ -31,20 +33,15 @@ function useTextSize() {
   return [size, change] as const;
 }
 
-/** Splits a paragraph into words (tappable) and the spaces and punctuation between them. */
-function tokens(paragraph: string) {
-  return paragraph.split(/([A-Za-z]+(?:['’][A-Za-z]+)*)/).filter(Boolean);
-}
-const isWord = (t: string) => /^[A-Za-z]/.test(t);
-
 interface Picked {
-  word: string;
-  key: string;
+  /** The paragraph's words and gaps, and which of them are picked. */
+  toks: string[];
+  range: WordRange;
   x: number;
   y: number;
 }
 
-/** The text with every English word answering a double tap; the picked word stays highlighted. */
+/** The text with every English word answering a double tap; the picked words stay highlighted. */
 export function TappableText({
   text,
   fontSize,
@@ -55,49 +52,51 @@ export function TappableText({
 }: {
   text: string;
   fontSize: number;
-  active: string | null;
+  active: WordRange | null;
   onWord: (p: Picked) => void;
-  /** The Uzbek meaning when the word is in the learner's dictionary; such words are marked. */
-  known?: (word: string) => string | null;
+  /** The learner's dictionary (english → uzbek); its words and word groups are marked. */
+  known: Map<string, string>;
   /** One tap on a dictionary word: show its meaning. */
-  onKnown?: (p: Picked & { text: string }) => void;
+  onKnown: (p: Picked & { text: string }) => void;
 }) {
   const last = useRef<{ key: string; at: number } | null>(null);
-  const tap = (e: GestureResponderEvent, word: string, key: string) => {
+  // The meaning waits for a possible second tap: its window would otherwise catch that tap.
+  const tipTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(tipTimer.current), []);
+  const paragraphs = useMemo(() => text.split(/\n\s*\n/).map(tokens), [text]);
+  const marks = useMemo(() => paragraphs.map((toks) => markKnown(toks, known)), [paragraphs, known]);
+  const tap = (e: GestureResponderEvent, p: number, j: number) => {
+    const key = `${p}-${j}`;
+    clearTimeout(tipTimer.current);
     const now = Date.now();
     const prev = last.current;
     last.current = { key, at: now };
-    if (!prev || prev.key !== key || now - prev.at > 400) {
-      const uz = known?.(word);
-      if (uz) onKnown?.({ word, key, x: e.nativeEvent.pageX, y: e.nativeEvent.pageY, text: uz });
+    const at = { toks: paragraphs[p], x: e.nativeEvent.pageX, y: e.nativeEvent.pageY };
+    if (!prev || prev.key !== key || now - prev.at > DOUBLE_TAP_MS) {
+      const mark = marks[p][j];
+      if (mark) {
+        tipTimer.current = setTimeout(() => onKnown({ ...at, range: { p, from: mark.from, to: mark.to }, text: mark.uz }), DOUBLE_TAP_MS);
+      }
       return;
     }
     last.current = null;
-    onWord({ word, key, x: e.nativeEvent.pageX, y: e.nativeEvent.pageY });
+    onWord({ ...at, range: { p, from: j, to: j } });
   };
   return (
     <>
-      {text.split(/\n\s*\n/).map((p, i) => (
+      {paragraphs.map((toks, i) => (
         <Text key={i} style={[styles.paragraph, { fontSize, lineHeight: Math.round(fontSize * 1.7) }]}>
-          {tokens(p).map((t, j) =>
-            isWord(t) ? (
-              <Text
-                key={j}
-                onPress={(e) => tap(e, t, `${i}-${j}`)}
-                style={
-                  active === `${i}-${j}` || (active && t.toLowerCase() === active)
-                    ? styles.wordOn
-                    : known?.(t)
-                      ? styles.wordKnown
-                      : undefined
-                }
-              >
+          {toks.map((t, j) => {
+            const on = !!active && active.p === i && j >= active.from && j <= active.to;
+            const style = on ? styles.wordOn : marks[i][j] ? styles.wordKnown : undefined;
+            // The gaps inside a word group are painted too, so it reads as one piece.
+            if (!isWord(t)) return style ? <Text key={j} style={style}>{t}</Text> : t;
+            return (
+              <Text key={j} onPress={(e) => tap(e, i, j)} style={style}>
                 {t}
               </Text>
-            ) : (
-              t
-            ),
-          )}
+            );
+          })}
         </Text>
       ))}
     </>
@@ -107,14 +106,13 @@ export function TappableText({
 /** The learner's own words (english → uzbek), shared by the reading pages and reloaded after a while. */
 let knownWords: Promise<Map<string, string>> | null = null;
 let knownAt = 0;
-const knownKey = (english: string) => english.trim().toLowerCase().replace(/^to /, '');
 function loadKnown() {
   if (knownWords && Date.now() - knownAt > 120_000) knownWords = null;
   if (!knownWords) {
     knownAt = Date.now();
     knownWords = wordsApi
       .getWords()
-      .then((list) => new Map(list.filter((w) => !/\s/.test(knownKey(w.english))).map((w) => [knownKey(w.english), w.uzbek] as [string, string])))
+      .then((list) => new Map(list.map((w) => [knownKey(w.english), w.uzbek] as [string, string])))
       .catch(() => {
         knownWords = null;
         return new Map<string, string>();
@@ -138,28 +136,20 @@ function useKnownWords() {
       setMap(new Map(m));
     });
   };
-  /** The Uzbek meaning when the word, or its base form (walked → walk), is in the learner's dictionary. */
-  const find = (word: string) => {
-    if (!map.size) return null;
-    for (const f of baseForms(word)) {
-      const uz = map.get(f);
-      if (uz) return uz;
-    }
-    return null;
-  };
-  return { find, add };
+  return { map, add };
 }
 
 /**
  * What a double-tapped word offers: a small menu next to it with "Tarjima" (opens the translation sheet)
- * and "Nusxa olish" (copies the word). Returns the props for TappableText and the elements to render.
+ * and "Nusxa olish" (copies it), and arrows that add the neighbouring words, for phrases like "get up".
+ * Returns the props for TappableText and the elements to render.
  */
 function useWordActions() {
   const [picked, setPicked] = useState<Picked | null>(null);
-  const [word, setWord] = useState<string | null>(null);
+  const [word, setWord] = useState<{ text: string; range: WordRange } | null>(null);
   const [copied, setCopied] = useState(false);
   const { width, height } = useWindowDimensions();
-  const { find, add } = useKnownWords();
+  const { map, add } = useKnownWords();
   const [tip, setTip] = useState<(Picked & { text: string }) | null>(null);
   useEffect(() => {
     if (!tip) return;
@@ -170,10 +160,19 @@ function useWordActions() {
   const tipLeft = tip ? Math.min(Math.max(tip.x - TIP_W / 2, 12), width - TIP_W - 12) : 0;
   const tipTop = tip ? (tip.y > 110 ? tip.y - 82 : tip.y + 26) : 0;
 
+  const pickedText = picked ? rangeText(picked.toks, picked.range) : '';
+  const wider = (side: -1 | 1) => (picked ? grow(picked.toks, picked.range, side) : null);
+  const widen = (side: -1 | 1) => {
+    const range = wider(side);
+    if (!picked || !range) return;
+    setCopied(false);
+    setPicked({ ...picked, range });
+  };
+
   const copy = async () => {
     if (!picked) return;
     try {
-      await Clipboard.setStringAsync(picked.word);
+      await Clipboard.setStringAsync(pickedText);
       setCopied(true);
       setTimeout(() => setPicked(null), 700);
     } catch {
@@ -181,31 +180,41 @@ function useWordActions() {
     }
   };
 
-  const MENU_W = 236;
+  const MENU_W = 264;
+  const MENU_H = 112;
   const left = picked ? Math.min(Math.max(picked.x - MENU_W / 2, 12), width - MENU_W - 12) : 0;
-  const top = picked ? (picked.y > 110 ? picked.y - 74 : Math.min(picked.y + 26, height - 80)) : 0;
+  const top = picked ? (picked.y > MENU_H + 60 ? picked.y - MENU_H - 22 : Math.min(picked.y + 26, height - MENU_H - 20)) : 0;
 
   const elements = (
     <>
       <Modal visible={!!picked} transparent animationType="fade" onRequestClose={() => setPicked(null)} statusBarTranslucent>
         <Pressable style={StyleSheet.absoluteFill} onPress={() => setPicked(null)} accessibilityLabel="Yopish" />
         <View style={[styles.menu, { left, top, width: MENU_W }]} accessibilityRole="menu">
-          <Pressable
-            style={({ pressed }) => [styles.menuItem, pressed && styles.menuPressed]}
-            accessibilityRole="menuitem"
-            onPress={() => {
-              setWord(picked!.word);
-              setPicked(null);
-            }}
-          >
-            <Ionicons name="language" size={18} color={colors.primary} />
-            <Text style={styles.menuText}>Tarjima</Text>
-          </Pressable>
-          <View style={styles.menuSep} />
-          <Pressable style={({ pressed }) => [styles.menuItem, pressed && styles.menuPressed]} accessibilityRole="menuitem" onPress={copy}>
-            <Ionicons name={copied ? 'checkmark' : 'copy-outline'} size={18} color={copied ? colors.greenText : colors.primary} />
-            <Text style={styles.menuText}>{copied ? 'Nusxa olindi' : 'Nusxa olish'}</Text>
-          </Pressable>
+          <View style={styles.pickRow}>
+            <WidenButton side={-1} disabled={!wider(-1)} onPress={() => widen(-1)} />
+            <Text style={styles.pickText} numberOfLines={2} accessibilityLiveRegion="polite">
+              {pickedText}
+            </Text>
+            <WidenButton side={1} disabled={!wider(1)} onPress={() => widen(1)} />
+          </View>
+          <View style={styles.menuRow}>
+            <Pressable
+              style={({ pressed }) => [styles.menuItem, pressed && styles.menuPressed]}
+              accessibilityRole="menuitem"
+              onPress={() => {
+                if (picked) setWord({ text: pickedText, range: picked.range });
+                setPicked(null);
+              }}
+            >
+              <Ionicons name="language" size={18} color={colors.primary} />
+              <Text style={styles.menuText}>Tarjima</Text>
+            </Pressable>
+            <View style={styles.menuSep} />
+            <Pressable style={({ pressed }) => [styles.menuItem, pressed && styles.menuPressed]} accessibilityRole="menuitem" onPress={copy}>
+              <Ionicons name={copied ? 'checkmark' : 'copy-outline'} size={18} color={copied ? colors.greenText : colors.primary} />
+              <Text style={styles.menuText}>{copied ? 'Nusxa olindi' : 'Nusxa olish'}</Text>
+            </Pressable>
+          </View>
         </View>
       </Modal>
       <Modal visible={!!tip} transparent animationType="fade" onRequestClose={() => setTip(null)} statusBarTranslucent>
@@ -215,47 +224,42 @@ function useWordActions() {
           <Text style={styles.tipText}>{tip?.text}</Text>
         </View>
       </Modal>
-      <WordSheet word={word} onClose={() => setWord(null)} onSaved={add} />
+      <WordSheet word={word?.text ?? null} onClose={() => setWord(null)} onSaved={add} />
     </>
   );
 
   return {
-    active: picked?.key ?? tip?.key ?? word?.toLowerCase() ?? null,
+    active: picked?.range ?? tip?.range ?? word?.range ?? null,
     onWord: (p: Picked) => {
       setTip(null);
       setCopied(false);
       setPicked(p);
     },
-    known: find,
+    known: map,
     onKnown: setTip,
     elements,
   };
 }
 
-/** Forms to try when the dictionary has no entry for the word as written (walked → walk, cities → city). */
-function baseForms(word: string): string[] {
-  const w = word.toLowerCase().replace(/['’]s$/, '');
-  const out = [w];
-  const add = (s: string) => s.length > 1 && !out.includes(s) && out.push(s);
-  if (w.endsWith('ies')) add(w.slice(0, -3) + 'y');
-  if (w.endsWith('es')) add(w.slice(0, -2));
-  if (w.endsWith('s')) add(w.slice(0, -1));
-  if (w.endsWith('ied')) add(w.slice(0, -3) + 'y');
-  if (w.endsWith('ed')) {
-    add(w.slice(0, -2));
-    add(w.slice(0, -1));
-    if (/(.)\1ed$/.test(w)) add(w.slice(0, -3));
-  }
-  if (w.endsWith('ing')) {
-    add(w.slice(0, -3));
-    add(w.slice(0, -3) + 'e');
-    if (/(.)\1ing$/.test(w)) add(w.slice(0, -4));
-  }
-  return out;
+/** Adds the word on the left or on the right to the picked ones. */
+function WidenButton({ side, disabled, onPress }: { side: -1 | 1; disabled: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      style={({ pressed }) => [styles.pickBtn, disabled && styles.off, pressed && styles.menuPressed]}
+      disabled={disabled}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={side < 0 ? "Chapdagi so'zni qo'shish" : "O'ngdagi so'zni qo'shish"}
+    >
+      {side > 0 ? <Ionicons name="add" size={16} color={colors.primary} /> : null}
+      <Ionicons name={side < 0 ? 'chevron-back' : 'chevron-forward'} size={20} color={colors.primary} />
+      {side < 0 ? <Ionicons name="add" size={16} color={colors.primary} /> : null}
+    </Pressable>
+  );
 }
 
 async function lookUp(word: string): Promise<WordSuggestion | null> {
-  for (const form of baseForms(word)) {
+  for (const form of lookUpForms(word)) {
     try {
       const s = await wordsApi.suggestWord({ english: form });
       if (s && (s.uzbek || s.definition)) return { ...s, english: s.english || form };
@@ -338,7 +342,7 @@ export function WordSheet({
             <ActivityIndicator color={colors.primary} />
           </View>
         ) : state === 'missing' ? (
-          <Text style={styles.missing}>Bu so'z uchun tarjima topilmadi.</Text>
+          <Text style={styles.missing}>Tarjima topilmadi.</Text>
         ) : (
           <View style={{ gap: 10 }}>
             {info?.uzbek ? <Text style={styles.uzbek}>{info.uzbek}</Text> : null}
@@ -465,7 +469,7 @@ export default function ReadingText({ text, number, total, questions, onQuestion
 
       <View style={styles.hint}>
         <Ionicons name="finger-print" size={15} color={colors.textMuted} />
-        <Text style={styles.hintText}>Sariq so'zlar lug'atingizda bor: bir marta bosing, tarjimasi chiqadi. Istalgan so'zni ikki marta bossangiz, tarjima qilish yoki nusxa olish mumkin.</Text>
+        <Text style={styles.hintText}>Sariq so'zlar lug'atingizda bor: bir marta bosing, tarjimasi chiqadi. Istalgan so'zni ikki marta bossangiz, tarjima qilish yoki nusxa olish mumkin. Birikma uchun menyudagi strelkalar bilan qo'shni so'zlarni qo'shing.</Text>
       </View>
 
       <Pressable style={({ pressed }) => [styles.more, pressed && { opacity: 0.88 }]} onPress={onQuestions}>
@@ -634,10 +638,20 @@ const styles = themed(() =>
       borderTopColor: colors.border,
     },
     backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
-    menu: {
-      position: 'absolute',
+    menuRow: { flexDirection: 'row', alignItems: 'center' },
+    pickRow: {
       flexDirection: 'row',
       alignItems: 'center',
+      gap: 4,
+      minHeight: 48,
+      marginBottom: 4,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.border,
+    },
+    pickBtn: { flexDirection: 'row', width: 48, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 12 },
+    pickText: { flex: 1, color: colors.text, fontSize: 16, lineHeight: 20, fontWeight: '700', fontFamily: SERIF, textAlign: 'center' },
+    menu: {
+      position: 'absolute',
       padding: 4,
       borderRadius: 16,
       borderWidth: 1,

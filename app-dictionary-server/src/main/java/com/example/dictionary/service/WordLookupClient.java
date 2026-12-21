@@ -6,6 +6,7 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.util.HtmlUtils;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -329,6 +330,10 @@ public class WordLookupClient {
         return words;
     }
 
+    /**
+     * MyMemory's own best match may be a line of somebody's subtitles ("Get up!" with stray quotes), so its
+     * machine translation of exactly this text goes first when there is one.
+     */
     static Optional<String> parseTranslation(String source, Map<?, ?> body) {
         List<String> candidates = new ArrayList<>();
         if (body.get("responseData") instanceof Map<?, ?> data && data.get("translatedText") instanceof String text) {
@@ -337,12 +342,17 @@ public class WordLookupClient {
         if (body.get("matches") instanceof List<?> matches) {
             for (Object m : matches) {
                 if (m instanceof Map<?, ?> match && match.get("translation") instanceof String t) {
-                    candidates.add(t);
+                    boolean exact = match.get("segment") instanceof String seg && seg.trim().equalsIgnoreCase(source.trim());
+                    if (exact && "MT!".equals(match.get("created-by"))) {
+                        candidates.add(0, t);
+                    } else {
+                        candidates.add(t);
+                    }
                 }
             }
         }
         for (String candidate : candidates) {
-            String cleaned = candidate.trim();
+            String cleaned = tidy(candidate);
             if (cleaned.isEmpty()
                     || cleaned.equalsIgnoreCase(source.trim())
                     || cleaned.toUpperCase().contains("MYMEMORY WARNING")
@@ -357,6 +367,12 @@ public class WordLookupClient {
             return Optional.of(cleaned);
         }
         return Optional.empty();
+    }
+
+    /** Plain text without HTML entities, wrapping quotes and sentence marks: a dictionary entry, not a sentence. */
+    private static String tidy(String text) {
+        return HtmlUtils.htmlUnescape(text)
+                .replaceAll("^[\\s\"“”«»]+|[\\s\"“”«».,!?…]+$", "");
     }
 
     private static String phoneticFromList(Object phonetics) {

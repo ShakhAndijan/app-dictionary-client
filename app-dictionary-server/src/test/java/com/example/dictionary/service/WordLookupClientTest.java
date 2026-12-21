@@ -50,6 +50,22 @@ class WordLookupClientTest {
     }
 
     @Test
+    void prefersTheExactMachineTranslationAndTidiesIt() {
+        Map<?, ?> body = Map.of(
+                "responseData", Map.of("translatedText", "\"O'rindan turish! "),
+                "matches", List.of(
+                        Map.of("segment", "“Get up! ", "translation", "\"O'rindan turish! ", "created-by", "MateCat"),
+                        Map.of("segment", "get up", "translation", "o&#39;rnidan turish", "created-by", "MT!")));
+        assertThat(WordLookupClient.parseTranslation("get up", body)).contains("o'rnidan turish");
+    }
+
+    @Test
+    void dropsStrayQuotesAndSentenceMarks() {
+        Map<?, ?> body = Map.of("responseData", Map.of("translatedText", "\"O'rindan turish! "), "matches", List.of());
+        assertThat(WordLookupClient.parseTranslation("get up", body)).contains("o'rindan turish");
+    }
+
+    @Test
     void returnsNothingWhenNoCandidateIsUsable() {
         Map<?, ?> body = Map.of("responseData", Map.of("translatedText", "apple"), "matches", List.of());
         assertThat(WordLookupClient.parseTranslation("apple", body)).isEmpty();

@@ -880,7 +880,7 @@ function ReadingText({ text, number, onQuestions }: { text: string; number: numb
       </header>
       <div className="rd-body" lang="en" style={{ fontSize: TEXT_SIZES[size] }}>
         <WordText text={text} />
-        <p className="rw-hint">Sariq belgili so'zlar lug'atingizda bor: ustiga olib borsangiz tarjimasi chiqadi. Istalgan so'zni ikki marta bossangiz, tarjima qilish yoki nusxa olish mumkin.</p>
+        <p className="rw-hint">Sariq belgili so'zlar lug'atingizda bor: ustiga olib borsangiz tarjimasi chiqadi. Istalgan so'zni ikki marta bossangiz, tarjima qilish yoki nusxa olish mumkin. So'z birikmasini sichqoncha bilan belgilang yoki menyudagi strelkalar bilan qo'shni so'zlarni qo'shing.</p>
         <button className="rd-more" onClick={onQuestions}>Savollarga o'tish</button>
       </div>
     </article>
