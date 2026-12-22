@@ -15,6 +15,7 @@ import ExerciseView, { Context, ExerciseData } from './ExerciseView';
 import PageGroupView, { pageGroups } from './PageGroupView';
 import ReadingPages, { textTitles } from './ReadingPages';
 import TheoryView, { parseTheory } from './TheoryView';
+import WritingView, { sourceOf } from './WritingView';
 import { Bar, CourseStatusBar, INDIGO, INK, IconBadge, PASS_MARK, SKILL_FILL, SKILL_ICON, Stairs, Steps, courseStyles, lessonText } from './learnUi';
 
 type Props = NativeStackScreenProps<LearnStackParamList, 'LearnPlay'>;
@@ -66,12 +67,13 @@ export default function LearnPlayScreen({ route, navigation }: Props) {
   // Reading and listening show one text or audio with all its questions, as on the website.
   const pages = useMemo(() => (lesson && items ? pageGroups(lesson.skill, items) : null), [lesson, items]);
   const reading = stage === 'play' && !!pages && lesson?.skill === 'READING';
+  const writing = stage === 'play' && !exam && lesson?.skill === 'WRITING';
   const [pageTitle, setPageTitle] = useState('');
 
   // The lesson opens on its skill's colour, which runs up into the header; the exercises stay neutral,
   // except reading, whose texts keep the colour as their cover.
-  const cover = lesson && (stage === 'intro' || reading) ? SKILL_FILL[lesson.skill] : null;
-  const coverTitle = reading ? pageTitle : '';
+  const cover = lesson && (stage === 'intro' || reading || writing) ? SKILL_FILL[lesson.skill] : null;
+  const coverTitle = reading ? pageTitle : writing && items ? `${index + 1}-gap, jami ${items.length} ta` : '';
   useEffect(() => {
     navigation.setOptions({
       headerStyle: { backgroundColor: cover ?? colors.background },
@@ -79,6 +81,9 @@ export default function LearnPlayScreen({ route, navigation }: Props) {
       headerTitle: cover ? coverTitle : undefined,
     });
   }, [cover, coverTitle, navigation]);
+
+  // What was written for each sentence, to show it next to the right answer at the end.
+  const given = useMemo(() => new Map(answers.map((a) => [a.key, a.answer])), [answers]);
 
   // The tab bar is hidden during a lesson, so the lesson itself keeps clear of the system's bottom bar.
   const { bottom } = useSafeAreaInsets();
@@ -220,9 +225,16 @@ export default function LearnPlayScreen({ route, navigation }: Props) {
               <Text style={styles.h2}>Xatolar ustida ishlang</Text>
               {wrong.map((w) => {
                 const it = lesson?.items.find((i) => i.id === w.itemId);
+                const mine = lesson?.skill === 'WRITING' ? given.get(w.itemId) : undefined;
                 return (
                   <View key={w.itemId} style={[courseStyles.surface, styles.reviewRow]}>
-                    <Text style={styles.reviewPrompt}>{it?.prompt}</Text>
+                    <Text style={styles.reviewPrompt}>{lesson?.skill === 'WRITING' && it ? sourceOf(it.prompt) : it?.prompt}</Text>
+                    {mine && mine !== '-' ? (
+                      <View style={styles.reviewAnswer}>
+                        <Ionicons name="close-circle" size={18} color={colors.danger} />
+                        <Text style={styles.mine}>{mine}</Text>
+                      </View>
+                    ) : null}
                     <View style={styles.reviewAnswer}>
                       <Ionicons name="checkmark-circle" size={18} color={colors.secondary} />
                       <Text style={styles.answer}>{w.answer}</Text>
@@ -256,6 +268,24 @@ export default function LearnPlayScreen({ route, navigation }: Props) {
   }
 
   const item = items[index];
+  if (writing) {
+    return (
+      <View style={flex}>
+        <WritingView
+          key={item.id}
+          item={item}
+          index={index}
+          total={items.length}
+          marks={marks}
+          last={index + 1 === items.length}
+          check={(answer) => learnApi.checkAnswer(code, item.id, answer)}
+          onChecked={(ok) => setMarks((p) => { const n = [...p]; n[index] = ok; return n; })}
+          onDone={onDone}
+        />
+        {error ? <Text style={[styles.error, { padding: 12 }]}>{error}</Text> : null}
+      </View>
+    );
+  }
   return (
     <View style={flex}>
       <View style={styles.topBar}>
@@ -335,6 +365,7 @@ const styles = themed(() =>
     reviewRow: { padding: 14, gap: 8 },
     reviewPrompt: { color: colors.text, fontSize: 15, lineHeight: 22 },
     reviewAnswer: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    mine: { color: colors.textMuted, fontSize: 15, flex: 1, textDecorationLine: 'line-through' },
     answer: { color: colors.greenText, fontWeight: '700', fontSize: 15, flex: 1 },
   }),
 );

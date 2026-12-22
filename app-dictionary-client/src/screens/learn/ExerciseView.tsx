@@ -143,7 +143,7 @@ export default function ExerciseView({ item, last, instant, onDone, onChecked }:
   const parts = item.kind === 'CHOICE' || item.kind === 'FILL' ? shown.split('___') : null;
   const hasBlank = !!parts && parts.length > 1;
   const diff =
-    feedback && !feedback.correct && (item.kind === 'FILL' || item.kind === 'ORDER') && feedback.answer.trim().split(/s+/).length >= 2
+    feedback && !feedback.correct && (item.kind === 'FILL' || item.kind === 'ORDER') && feedback.answer.trim().split(/\s+/).length >= 2
       ? diffSentence(answer, feedback.answer)
       : null;
   const slotColor = locked ? (feedback!.correct ? colors.secondary : colors.danger) : colors.primary;
